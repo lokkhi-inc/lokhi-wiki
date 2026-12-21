@@ -1,0 +1,5 @@
+# the statements never leave this machine
+*.pdf
+.venv/
+__pycache__/
+.DS_Store

@@ -1,0 +1,308 @@
+---
+import { getCollection } from 'astro:content';
+import Hairline from '../../layouts/Hairline.astro';
+import { STATEMENT_QUESTIONS, answersFor, answeredCount } from '../../lib/statement-questions.ts';
+
+// Number of category buttons shown before the rest go into the "More" menu.
+const TOP_FILTERS = 5;
+
+const categories = (await getCollection('statementCategories')).map((c) => c.data);
+const title = Object.fromEntries(categories.map((c) => [c.id, c.title]));
+const orderOf = Object.fromEntries(categories.map((c) => [c.id, c.order]));
+// The loader does not keep file order: sort by the founders' category order, then by id with numbers compared as numbers.
+const statements = (await getCollection('statements'))
+  .map((s) => s.data)
+  .sort((a, b) => orderOf[a.categories[0]] - orderOf[b.categories[0]] || a.id.localeCompare(b.id, undefined, { numeric: true }));
+
+// Ranked by how many statements use the category, ties in the founders' order, so new categories land in "More".
+const counted = categories
+  .map((c) => ({ ...c, count: statements.filter((s) => s.categories.includes(c.id)).length }))
+  .sort((a, b) => b.count - a.count || a.order - b.order);
+const top = counted.slice(0, TOP_FILTERS);
+const more = counted.slice(TOP_FILTERS);
+const analyzed = statements.filter((s) => answeredCount(s) > 0).length;
+---
+
+<Hairline
+  title="User problem statements"
+  description="Problems users face with personal finance, in their own words."
+  crumbs={[{ label: 'Problems we see', href: '/problems-we-see' }, { label: 'User problem statements' }]}
+  wide
+>
+  <h1>User problem statements</h1>
+  <p class="lede">
+    What users say is hard about their money, in their voice. Each statement carries category tags and six questions
+    from the COM-B and avoidance analysis. Hover or focus a statement to see them.
+  </p>
+  <ul class="stats">
+    <li><b>{statements.length}</b><span class="s">Statements</span></li>
+    <li><b>{categories.length}</b><span class="s">Categories</span></li>
+    <li><b>{analyzed}</b><span class="s">With any analysis</span></li>
+  </ul>
+
+  <div data-filter-root>
+    <div class="bar" data-bar hidden>
+      <button type="button" class="chip" data-all aria-pressed="true">All · {statements.length}</button>
+      {top.map((c) => <button type="button" class="chip" data-cat={c.id} aria-pressed="false">{c.title} · {c.count}</button>)}
+      {
+        more.length > 0 && (
+          <div class="more">
+            <button type="button" class="chip" data-more aria-expanded="false" aria-haspopup="true" aria-controls="more-menu">
+              <span data-more-label>More</span> ▾
+            </button>
+            <div class="menu" id="more-menu" data-menu hidden>
+              {more.map((c) => (
+                <button type="button" class="row" data-cat={c.id} aria-pressed="false">
+                  <span class="box" aria-hidden="true"></span>
+                  <span class="name">{c.title}</span>
+                  <span class="n">{c.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      <span class="shown" data-shown aria-live="polite">Showing {statements.length} of {statements.length}</span>
+    </div>
+
+    <ul class="grid">
+      {
+        statements.map((s) => {
+          const done = answeredCount(s);
+          return (
+            <li class="item" data-statement={s.id} data-cats={s.categories.join(' ')}>
+              <article class="card" tabindex="0">
+                <p>{s.text}</p>
+              </article>
+              <div class="panel">
+                <div class="tags">
+                  {s.categories.map((c) => <span class="tag">{title[c]}</span>)}
+                  <span class="tag status">{done === 0 ? 'Not yet analyzed' : `${done} of ${STATEMENT_QUESTIONS.length} answered`}</span>
+                </div>
+                <p class="stmt" aria-hidden="true">{s.text}</p>
+                <dl class="qa">
+                  {STATEMENT_QUESTIONS.map((q) => {
+                    const a = answersFor(s, q.key);
+                    return (
+                      <div class="qrow">
+                        <dt>{q.label}</dt>
+                        <dd>{a.length ? a.join('; ') : 'Not yet analyzed'}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Hairline>
+
+<style>
+  h1 { margin-top: 56px; font-size: clamp(40px, 5vw, 60px); line-height: 0.95; }
+  [hidden] { display: none !important; }
+
+  .bar {
+    margin-top: 56px;
+    padding: 14px 0;
+    border-top: 1px solid var(--hairline-stroke);
+    border-bottom: 1px solid var(--hairline-stroke);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .chip {
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--hairline-stroke);
+    border-radius: 999px;
+    padding: 5px 12px;
+    background: transparent;
+    color: var(--hairline-stroke);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip[aria-pressed='true'] { background: var(--hairline-stroke); color: var(--hairline-plate); }
+  .more { position: relative; }
+  .more .chip[data-more].has-selection { background: var(--hairline-stroke); color: var(--hairline-plate); }
+  .menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 50;
+    min-width: 280px;
+    padding: 6px 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--hairline-plate);
+    border: 1px solid var(--hairline-stroke);
+    border-radius: var(--r-input);
+  }
+  .row {
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    padding: 10px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--hairline-stroke);
+    cursor: pointer;
+  }
+  .row:hover, .row:focus-visible { background: var(--hairline-lo); }
+  .row .box { width: 12px; height: 12px; flex: none; border: 1px solid var(--hairline-stroke); border-radius: 999px; }
+  .row[aria-pressed='true'] .box { background: var(--hairline-stroke); }
+  .row .name { flex: 1; }
+  .row .n { font-size: 12px; color: var(--hairline-hi); }
+  .shown { margin-left: auto; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hairline-hi); }
+
+  .grid {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .item { position: relative; z-index: 1; }
+  .item:hover, .item:focus-within { z-index: 20; }
+  .card {
+    height: 100%;
+    min-height: 120px;
+    padding: 16px 18px;
+    border: 1px solid var(--hairline-stroke);
+    border-radius: var(--r-card);
+  }
+  .card p { margin: 0; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+
+  /* The panel stays in the document, so keyboard and screen-reader users get it; it is only invisible until hover or focus. */
+  .panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max(100%, 300px);
+    min-height: 100%;
+    padding: 16px 18px 18px;
+    background: var(--hairline-stroke);
+    color: var(--hairline-plate);
+    border-radius: var(--r-card);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 130ms ease;
+  }
+  .item.flip .panel { left: auto; right: 0; }
+  .item:hover .panel, .item:focus-within .panel { opacity: 1; pointer-events: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--hairline-plate);
+    color: var(--hairline-stroke);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tag.status {
+    background: transparent;
+    color: var(--hairline-plate);
+    border: 1px solid color-mix(in srgb, var(--hairline-plate) 50%, transparent);
+    padding: 2px 10px;
+  }
+  .stmt { margin: 12px 0 0; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+  .qa { margin: 12px 0 0; display: flex; flex-direction: column; }
+  .qrow { border-top: 1px solid color-mix(in srgb, var(--hairline-plate) 25%, transparent); padding: 8px 0; display: flex; flex-direction: column; gap: 2px; }
+  .qrow dt { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--hairline-plate) 70%, transparent); }
+  .qrow dd { margin: 0; font-size: 14px; color: color-mix(in srgb, var(--hairline-plate) 60%, transparent); }
+</style>
+
+<script>
+  // Filtering and the "More" menu. Without JS the filter bar stays hidden and every statement is shown.
+  const root = document.querySelector<HTMLElement>('[data-filter-root]');
+  if (root) {
+    const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+    bar.hidden = false;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-statement]')];
+    const allBtn = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    const catBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const moreBtn = root.querySelector<HTMLButtonElement>('[data-more]');
+    const moreLabel = root.querySelector<HTMLElement>('[data-more-label]');
+    const menu = root.querySelector<HTMLElement>('[data-menu]');
+    const shown = root.querySelector<HTMLElement>('[data-shown]')!;
+    const selected = new Set<string>();
+
+    const setMenu = (open: boolean, refocus = false) => {
+      if (!menu || !moreBtn) return;
+      menu.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', String(open));
+      if (!open && refocus) moreBtn.focus();
+    };
+
+    const update = () => {
+      let count = 0;
+      for (const item of items) {
+        const show = selected.size === 0 || item.dataset.cats!.split(' ').some((c) => selected.has(c));
+        item.hidden = !show;
+        if (show) count++;
+      }
+      allBtn.setAttribute('aria-pressed', String(selected.size === 0));
+      for (const b of catBtns) b.setAttribute('aria-pressed', String(selected.has(b.dataset.cat!)));
+      const hiddenSelected = menu ? [...menu.querySelectorAll<HTMLElement>('[data-cat]')].filter((b) => selected.has(b.dataset.cat!)).length : 0;
+      if (moreLabel && moreBtn) {
+        moreLabel.textContent = hiddenSelected ? `More · ${hiddenSelected}` : 'More';
+        moreBtn.classList.toggle('has-selection', hiddenSelected > 0);
+      }
+      shown.textContent = `Showing ${count} of ${items.length}`;
+    };
+
+    allBtn.addEventListener('click', () => {
+      selected.clear();
+      setMenu(false);
+      update();
+    });
+    for (const b of catBtns) {
+      b.addEventListener('click', () => {
+        const id = b.dataset.cat!;
+        if (selected.has(id)) selected.delete(id);
+        else selected.add(id);
+        update();
+      });
+    }
+    moreBtn?.addEventListener('click', () => setMenu(menu!.hidden === true));
+    document.addEventListener('click', (e) => {
+      if (menu && !menu.hidden && !(e.target as Element).closest('.more')) setMenu(false);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (!menu || menu.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMenu(false, true);
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const rows = [...menu.querySelectorAll<HTMLButtonElement>('.row')];
+        const i = rows.indexOf(document.activeElement as HTMLButtonElement);
+        if (i === -1 && document.activeElement !== moreBtn) return;
+        e.preventDefault();
+        const next = e.key === 'ArrowDown' ? i + 1 : i - 1;
+        rows[(next + rows.length) % rows.length].focus();
+      }
+    });
+
+    // Keep the hover panel on screen: open it leftwards when it would run past the right edge.
+    const place = (item: HTMLElement) => {
+      item.classList.remove('flip');
+      const r = item.getBoundingClientRect();
+      if (r.left + Math.max(r.width, 300) > window.innerWidth - 12) item.classList.add('flip');
+    };
+    for (const item of items) {
+      item.addEventListener('pointerenter', () => place(item));
+      item.addEventListener('focusin', () => place(item));
+    }
+    update();
+  }
+</script>

@@ -1,0 +1,23 @@
+---
+// A small monospace label. `kind` picks the style from the value, so
+// unverified and assumed things always look flagged.
+interface Props {
+  value: string;
+  kind: 'verification' | 'evidence' | 'mvp' | 'stance' | 'status' | 'plain';
+  prefix?: string;
+}
+const { value, kind, prefix } = Astro.props;
+
+const styles: Record<string, Record<string, string>> = {
+  verification: { verified: 'ok', secondary: '', unverified: 'flag' },
+  evidence: { verified: 'ok', secondary: '', model: '', stated: 'flag', assumed: 'flag' },
+  mvp: { in: 'strong', candidate: 'ok', later: '', no: 'quiet' },
+  stance: { undecided: 'flag' },
+  status: { draft: 'flag', reviewed: '', agreed: 'ok' },
+  plain: {},
+};
+// Free-text evidence (not one of the known values) is flagged too.
+const cls = styles[kind][value] ?? (kind === 'evidence' ? 'flag' : '');
+---
+
+<span class:list={['badge', cls]}>{prefix && <span class="visually-hidden">{prefix}: </span>}{value}</span>

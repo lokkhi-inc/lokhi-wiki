@@ -1,0 +1,24 @@
+---
+import { url } from '../../../lib/url';
+import Hairline from '../../../layouts/Hairline.astro';
+import HairBox from '../../../components/HairBox.astro';
+---
+
+<Hairline
+  title="Pre-existing solutions"
+  description="Solutions that already exist in the market, grouped by what they do."
+  crumbs={[{ label: 'Solution space', href: '/solution-space' }, { label: 'Pre-existing solutions' }]}
+>
+  <h1 class="sr-only">Pre-existing solutions</h1>
+  <div class="stack">
+    <HairBox n="03.1" title="PRE-EXISTING SOLUTIONS" sub="WHAT ALREADY EXISTS IN THE MARKET" />
+    <div class="conn plain" aria-hidden="true"></div>
+    <HairBox
+      n="03.1.1"
+      title="PROVISIONING"
+      sub="SETTING MONEY ASIDE FOR WHAT IS COMING"
+      href={url('/solution-space/pre-existing-solutions/provisioning')}
+      stubs={false}
+    />
+  </div>
+</Hairline>

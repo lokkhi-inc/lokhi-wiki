@@ -1,0 +1,46 @@
+name: Deploy wiki to GitHub Pages
+
+# Manual only. The site is normally published with `make deploy` (gh-pages branch).
+# To publish from Actions instead: set Settings > Pages > Source to "GitHub Actions",
+# re-add `push: { branches: [main] }` below, and stop using `make deploy`.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: lokhi-atlas/package-lock.json
+      - name: Atlas tests
+        run: npm ci && npm test
+        working-directory: lokhi-atlas
+      - name: Build site (base path = /<repo>)
+        run: scripts/build.sh "/${{ github.event.repository.name }}"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

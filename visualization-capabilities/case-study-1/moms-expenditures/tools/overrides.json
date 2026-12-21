@@ -1,0 +1,6 @@
+{
+  "_help": "Name as shown in the table (bank-truncated) -> category slug from tools/rules.py CATEGORIES, an optional label and note. Add \"ref\": \"4804\" (the last digits of the UPI reference) to change just one payment. Several rules for one name: use a list. Re-run `make parse`.",
+  "_example": {"category": "groceries", "label": "Vegetable vendor"},
+  "Boman M": {"category": "people"},
+  "Pooja": {"category": "travel", "ref": "4804", "label": "Pooja (travel)", "note": "UPI · travel"}
+}

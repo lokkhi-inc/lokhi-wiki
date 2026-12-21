@@ -1,0 +1,11 @@
+{
+  "_help": "aliases: one person who shows up under several labels (bank-truncated names, a Wise credit, an account-number handle). Their money in and out is then netted as one. groups: named sets of those people (shown together in the income story). Re-run `make parse`.",
+  "aliases": {
+    "Kabir": ["Kabir", "Wise Pay"],
+    "Tara": ["Tara"],
+    "Meera": []
+  },
+  "groups": {
+    "Children": ["Kabir", "Meera", "Tara"]
+  }
+}

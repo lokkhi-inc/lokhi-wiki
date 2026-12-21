@@ -1,0 +1,127 @@
+---
+// A radial hairline graph in the style of the reference: a solid square at the centre, hairlines out to labels.
+// Primary nodes get bold caps labels and darker lines; secondary ones are faint with tiny gray labels.
+// Built at build time: one SVG for wide screens, one for phones.
+export interface GraphNode {
+  label: string;
+  href?: string;
+  angle: number; // degrees, 0 = right, clockwise
+  length: number;
+}
+export interface SecondaryNode {
+  label: string;
+  angle: number;
+  length: number;
+}
+interface Props {
+  centre: string;
+  nodes: GraphNode[];
+  secondary?: SecondaryNode[];
+  // Phone layout: where each node's line ends, in the same order as `nodes` and then `secondary`.
+  compact: { nodes: [number, number][]; secondary: [number, number][] };
+}
+const { centre, nodes, secondary = [], compact } = Astro.props;
+// Labels are stored uppercase; the display serif is set in sentence case.
+const sc = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+
+// The canvas is as wide as the page's content column, so labels render near their true size.
+const W = 1040, H = 560, CX = 520, CY = 280, GAP = 12;
+const rad = (d: number) => (d * Math.PI) / 180;
+const place = (angle: number, length: number) => {
+  const c = Math.cos(rad(angle)), s = Math.sin(rad(angle));
+  return { x: CX + c * length, y: CY + s * length, c, s };
+};
+// Labels sit just past the end of their line, on the side the line points to.
+const labelAt = (p: { x: number; y: number; c: number; s: number }) => ({
+  x: p.x + p.c * GAP,
+  y: p.y + p.s * GAP + 5,
+  anchor: p.c > 0.3 ? 'start' : p.c < -0.3 ? 'end' : 'middle',
+});
+const wide = nodes.map((n) => ({ ...n, p: place(n.angle, n.length) })).map((n) => ({ ...n, t: labelAt(n.p) }));
+const wideSec = secondary.map((n) => ({ ...n, p: place(n.angle, n.length) })).map((n) => ({ ...n, t: labelAt(n.p) }));
+
+// Phone layout: the square sits top left and the lines fan down to labels on the right.
+const MW = 360, MH = 380, MX = 26, MY = 30;
+const narrow = nodes.map((n, i) => ({ ...n, p: compact.nodes[i] }));
+// Faint secondary lines are only drawn on the phone layout when it gives them a spot.
+const narrowSec = secondary.slice(0, compact.secondary.length).map((n, i) => ({ ...n, p: compact.secondary[i] }));
+---
+
+<figure class="graph">
+  <svg class="g-wide" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${centre}: ${nodes.map((n) => n.label).join(', ')}`} focusable="false">
+    <g aria-hidden="true">
+      {wideSec.map((n) => (
+        <>
+          <line class="ln lo" x1={CX} y1={CY} x2={n.p.x} y2={n.p.y} />
+          <text class="s" x={n.t.x} y={n.t.y} text-anchor={n.t.anchor}>{n.label}</text>
+        </>
+      ))}
+    </g>
+    {wide.map((n) => {
+      const body = (
+        <>
+          <line class="ln hit" x1={CX} y1={CY} x2={n.p.x} y2={n.p.y} />
+          <line class="ln main" x1={CX} y1={CY} x2={n.p.x} y2={n.p.y} />
+          <text class="p" x={n.t.x} y={n.t.y} text-anchor={n.t.anchor}>{sc(n.label)}</text>
+        </>
+      );
+      return n.href ? <a class="node link" href={n.href} aria-label={n.label}>{body}</a> : <g class="node">{body}</g>;
+    })}
+    <rect class="sq" x={CX - 5} y={CY - 5} width="10" height="10" transform={`rotate(45 ${CX} ${CY})`} />
+    <text class="s centre" x={CX} y={CY + 30} text-anchor="middle" aria-hidden="true">{centre}</text>
+  </svg>
+
+  <svg class="g-narrow" viewBox={`0 0 ${MW} ${MH}`} role="group" aria-label={`${centre}: ${nodes.map((n) => n.label).join(', ')}`} focusable="false">
+    <g aria-hidden="true">
+      {narrowSec.map((n) => (
+        <>
+          <line class="ln lo" x1={MX} y1={MY} x2={n.p[0]} y2={n.p[1]} />
+          <text class="s" x={n.p[0] + 8} y={n.p[1] + 4}>{n.label}</text>
+        </>
+      ))}
+    </g>
+    {narrow.map((n) => {
+      const body = (
+        <>
+          <line class="ln hit" x1={MX} y1={MY} x2={n.p[0]} y2={n.p[1]} />
+          <line class="ln main" x1={MX} y1={MY} x2={n.p[0]} y2={n.p[1]} />
+          <text class="p" x={n.p[0] + 10} y={n.p[1] + 6}>{sc(n.label)}</text>
+        </>
+      );
+      return n.href ? <a class="node link" href={n.href} aria-label={n.label}>{body}</a> : <g class="node">{body}</g>;
+    })}
+    <rect class="sq" x={MX - 5} y={MY - 5} width="10" height="10" transform={`rotate(45 ${MX} ${MY})`} />
+    <text class="s centre" x={MX + 14} y={MY + 4} aria-hidden="true">{centre}</text>
+  </svg>
+</figure>
+
+<style>
+  .graph { margin: 12px 0 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .g-narrow { display: none; }
+  .ln { fill: none; vector-effect: non-scaling-stroke; }
+  .main { stroke: var(--hairline-stroke); stroke-width: 1; }
+  .lo { stroke: var(--ink-muted); stroke-width: 1; }
+  .hit { stroke: transparent; stroke-width: 22; }
+  .sq { fill: var(--hairline-stroke); }
+  text.p { font-size: 24px; fill: var(--hairline-stroke); text-transform: none; }
+  text.p::first-letter { text-transform: none; }
+  text.s { font-size: 11px; fill: var(--hairline-hi); }
+  .node.link { cursor: pointer; }
+  .node.link:focus { outline: none; }
+  .node.link:focus-visible .main { stroke-width: 1; }
+  .node.link:focus-visible text { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* The only interaction effect, as in the loop: the node under the pointer or focus goes full ink, the rest dim. */
+  .node:hover .main, .node.link:focus-visible .main { stroke-width: 1; }
+  .graph:has(.node:hover) .node:not(:hover),
+  .graph:has(.node.link:focus-visible) .node:not(:focus-visible) { opacity: 0.4; }
+  .node.link:hover text { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 860px) {
+    .g-wide { display: none; }
+    .g-narrow { display: block; max-width: 420px; }
+    text.p { font-size: 20px; }
+    text.s { font-size: 11px; }
+  }
+</style>

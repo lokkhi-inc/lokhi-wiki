@@ -1,0 +1,244 @@
+---
+import { url } from '../../../lib/url';
+import Hairline from '../../../layouts/Hairline.astro';
+
+interface Shot { src: string; w: number; h: number; alt: string; caption: string }
+interface Service { name: string; kind: string; points: string[]; shots: Shot[] }
+
+const banks = [
+  { bank: 'Docomo SMTB Net Bank', service: 'Purpose-specific accounts', accounts: '10' },
+  { bank: 'MATSUI Bank', service: 'Purpose-specific accounts', accounts: '10', note: '*1' },
+  { bank: 'Mitsui Sumitomo Trust NEOBANK', service: 'Purpose-specific accounts', accounts: '10', note: '*1' },
+  { bank: 'GMO Aozora Net Bank', service: 'Accounts for different purposes', accounts: '10' },
+  { bank: "Everyone's Bank (みんなの銀行)", service: 'Box', accounts: '20' },
+];
+
+const purposeAccounts: Service[] = [
+  {
+    name: 'Docomo SMTB Net Bank',
+    kind: 'Purpose-specific accounts (目的別口座)',
+    points: [
+      'Up to 10 purpose accounts under one name, each named by the user, such as car, reward, overseas travel or home.',
+      'Each has a target amount and a target date. The goal screen shows the balance, the amount to go, the percent reached and a pace rating (A: at or above the target pace).',
+      'Money cannot be withdrawn directly from a purpose account; ATM and transfers work from the main account only.',
+      'A fixed amount can move from the main account on a schedule.',
+    ],
+    shots: [{
+      src: '/solutions/docomo-smtb-purpose-accounts.png', w: 420, h: 747,
+      alt: 'Docomo SMTB Net Bank app: up to 10 purpose accounts, with car, reward, overseas travel and home goals, and a car savings goal showing 650,000 yen of a 2,000,000 yen target, 32.5 percent reached.',
+      caption: 'Up to 10 purpose accounts; a goal at 32.5% of target',
+    }],
+  },
+  {
+    name: "Everyone's Bank (みんなの銀行)",
+    kind: 'Box (ボックス)',
+    points: [
+      'Up to 20 boxes, each a virtual account linked to the savings deposit.',
+      'Each box has a name, a target amount and a target date.',
+      'Money moves in by swipe from the main account, or on a daily, weekly, monthly or yearly schedule, and can move back out or to another box.',
+    ],
+    shots: [{
+      src: '/solutions/minna-no-ginko-boxes.png', w: 420, h: 747,
+      alt: "Everyone's Bank app: a banking screen showing the main account and savings boxes, under the line 'save money for your purposes, enjoyably'.",
+      caption: 'Banking screen with the main account and savings boxes',
+    }],
+  },
+  {
+    name: 'GMO Aozora Net Bank',
+    kind: 'Accounts for different purposes (つかいわけ口座)',
+    points: [
+      'Up to 10 accounts for different purposes, each with its own branch name and account number.',
+      'The debit card can be tied to one of them to limit spending.',
+    ],
+    shots: [{
+      src: '/solutions/gmo-aozora-app-home.png', w: 420, h: 747,
+      alt: 'GMO Aozora Net Bank app home screen: the main yen account balance, time deposits, foreign currency deposits and a total balance.',
+      caption: 'App home: main account, deposits and total balance',
+    }],
+  },
+];
+
+const budgeting: Service[] = [
+  {
+    name: 'Goodbudget',
+    kind: 'Envelope budgeting',
+    points: [
+      'Income is put into envelopes, and the money for each month’s expenses is divided between them.',
+      'Each envelope shows what is left against what was set aside: groceries, eating out, rent, car and so on.',
+      'A big expense, such as a vacation, gets its own envelope that is filled over time.',
+    ],
+    shots: [
+      {
+        src: '/solutions/goodbudget-envelopes.png', w: 420, h: 747,
+        alt: 'Goodbudget app: an envelopes list with Food, Fun, Bills and Car groups, each envelope with a balance and a bar, and one over budget in red.',
+        caption: 'Envelopes with a balance and a bar each',
+      },
+      {
+        src: '/solutions/goodbudget-save-big-expenses.png', w: 420, h: 747,
+        alt: 'Goodbudget app: a Vacation envelope with 2,000 saved so far and a list of fills from the available balance.',
+        caption: 'A vacation envelope filled over time',
+      },
+    ],
+  },
+];
+
+const uk: Service[] = [
+  {
+    name: 'Monzo',
+    kind: 'Savings pots',
+    points: [
+      'A savings pot is picked by how easy the money is to reach: Instant Access, Select Access (a higher rate for two or fewer withdrawals a year) or Fixed Rate (money set aside for a set time).',
+      'An ISA option is offered on each. Select Access and Fixed Rate have a £500 minimum deposit.',
+      'A pot can carry a savings goal and shows progress against it.',
+    ],
+    shots: [
+      {
+        src: '/solutions/monzo-savings-pots.png', w: 600, h: 600,
+        alt: 'Monzo app: Pick a Savings Pot, listing Instant Access, Select Access and Fixed Rate, each with a short description.',
+        caption: 'Pick a Savings Pot: three ways to hold the money',
+      },
+      {
+        src: '/solutions/monzo-savings-goal.png', w: 420, h: 747,
+        alt: 'Monzo app: a Holiday Fund savings pot with 1,200 pounds and a savings goal bar.',
+        caption: 'A pot with a savings goal',
+      },
+    ],
+  },
+  {
+    name: 'Starling Bank',
+    kind: 'Spaces',
+    points: [
+      'Spaces organize money into budgets inside the account, split into Spending and Saving, each with a name and a progress bar.',
+      'A Space can hold money for bills separately, such as a Monthly Bills Space that the bills are paid from.',
+      'Goals can be named with a target, and spare change can be rounded up into a Space.',
+    ],
+    shots: [
+      {
+        src: '/solutions/starling-spaces.png', w: 420, h: 747,
+        alt: 'Starling app: Spaces split into Spending and Saving, with a Santorini Spending space at 380 pounds and 60 percent, The Big Shop, and Monthly Bills.',
+        caption: 'Spaces: Spending and Saving, each with a progress bar',
+      },
+      {
+        src: '/solutions/starling-bills-space.png', w: 420, h: 747,
+        alt: 'Starling app: a Monthly Bills space of 136.90 pounds with council tax, water and car services payments listed.',
+        caption: 'A Monthly Bills Space',
+      },
+    ],
+  },
+  {
+    name: 'Revolut',
+    kind: 'Savings and automations',
+    points: [
+      'A savings account shows the balance and the estimated daily interest, with a move-money action from the main account.',
+      'Automations include a recurring transfer, a rule that sorts income when payday arrives (for example £12 on payday), and spare change.',
+    ],
+    shots: [
+      {
+        src: '/solutions/revolut-savings.png', w: 419, h: 910,
+        alt: 'Revolut app: a House deposit savings account of 5,120 pounds with the estimated daily interest and a transfer from the personal account.',
+        caption: 'A savings account with daily interest',
+      },
+      {
+        src: '/solutions/revolut-automations.png', w: 419, h: 910,
+        alt: 'Revolut app: automations listing a recurring transfer, a sort-your-income rule active on payday, and spare change.',
+        caption: 'Automations: recurring transfer, sort income on payday',
+      },
+    ],
+  },
+];
+
+const groups = [
+  { id: 'jp', label: 'Bank accounts for a purpose', title: 'Purpose accounts at Japanese banks', services: purposeAccounts },
+  { id: 'env', label: 'Budgeting', title: 'Envelope budgeting', services: budgeting },
+  { id: 'uk', label: 'UK banks and apps', title: 'Pots, Spaces and automations', services: uk },
+];
+---
+
+<Hairline
+  title="Provisioning solutions"
+  description="Existing services that help people set money aside."
+  crumbs={[
+    { label: 'Solution space', href: '/solution-space' },
+    { label: 'Pre-existing solutions', href: '/solution-space/pre-existing-solutions' },
+    { label: 'Provisioning' },
+  ]}
+  wide
+>
+  <h1>Provisioning solutions</h1>
+  <p class="lede">Services that let people set money aside for a purpose, with how each one works and what it looks like.</p>
+  <p class="source s">
+    The model behind this: <a href={url('/models/provisioning')}>Provisioning, the treasury department</a>. Images are from
+    each service's own app listing or website.
+  </p>
+
+  {groups.map((g) => (
+    <section class="sec" aria-labelledby={g.id}>
+      <span class="s">{g.label}</span>
+      <h2 id={g.id}>{g.title}</h2>
+      {g.id === 'jp' && (
+        <>
+          <p class="intro">
+            Five banks compared by service name, how many accounts you can create, and whether automatic savings is
+            available. Automatic savings is marked ○ for all five.
+          </p>
+          <div class="tablewrap">
+            <table class="grid">
+              <thead>
+                <tr><th>Bank</th><th>Service name</th><th>Accounts you can create</th><th>Automatic savings</th></tr>
+              </thead>
+              <tbody>
+                {banks.map((b) => (
+                  <tr>
+                    <td>{b.bank}{b.note && <sup>{b.note}</sup>}</td>
+                    <td>{b.service}</td>
+                    <td>{b.accounts}</td>
+                    <td aria-label="Marked available">○</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="source s">
+            *1 MATSUI Bank and Mitsui Sumitomo Trust NEOBANK are bank brands affiliated with Docomo SMTB Net Bank, and
+            the same services as Docomo SMTB Net Bank's purpose-specific accounts are available.
+          </p>
+        </>
+      )}
+      {g.services.map((s) => (
+        <article class="svc">
+          <div class="shots">
+            {s.shots.map((sh) => (
+              <figure class="fig">
+                <img src={url(sh.src)} width={sh.w} height={sh.h} loading="lazy" alt={sh.alt} />
+                <figcaption class="s">{sh.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div class="body">
+            <span class="s">{s.kind}</span>
+            <h3>{s.name}</h3>
+            <ul>
+              {s.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+</Hairline>
+
+<style>
+  .tablewrap { overflow-x: auto; margin-top: 24px; }
+  .grid { border-collapse: collapse; width: 100%; min-width: 560px; }
+  .grid th, .grid td { border: 1px solid var(--hairline-stroke); padding: 10px 14px; text-align: left; vertical-align: top; }
+  .grid th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .svc { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--hairline-stroke); align-items: start; }
+  .shots { display: flex; gap: 16px; flex-wrap: wrap; }
+  .fig { margin: 0; width: 200px; max-width: 100%; }
+  .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline-stroke); border-radius: var(--r-input); background: #fff; }
+  .fig figcaption { margin-top: 8px; }
+  .body h3 { margin: 6px 0 0; font-size: 30px; font-family: var(--display); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.1; }
+  .body ul { margin: 16px 0 0; padding-left: 20px; max-width: 60ch; line-height: 1.55; }
+  .body li + li { margin-top: 8px; }
+  @media (max-width: 720px) { .svc { grid-template-columns: 1fr; gap: 20px; } }
+</style>

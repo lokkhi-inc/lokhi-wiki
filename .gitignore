@@ -1,0 +1,8 @@
+_site/
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.pdf
+.venv/
+__pycache__/

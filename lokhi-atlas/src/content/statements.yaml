@@ -1,0 +1,123 @@
+# User problem statements, verbatim from the founders' list, in the user's voice.
+# Labels (comb, avoidance, nudges, models, paths_out, behavior_change) stay empty until the analysis is done.
+# Never fill a label without a basis; see CLAUDE.md.
+- id: understanding-my-money-1
+  text: "I don't know how much money I have across all my accounts."
+  categories: [understanding-my-money]
+- id: understanding-my-money-2
+  text: "I don't know how much I am spending each month or where my money goes."
+  categories: [understanding-my-money]
+- id: understanding-my-money-3
+  text: "I don't know how much I am actually worth."
+  categories: [understanding-my-money]
+- id: understanding-my-money-4
+  text: "I don't know how much money I have left after all my commitments."
+  categories: [understanding-my-money]
+- id: managing-cash-flow-1
+  text: "I run out of money before my next payday."
+  categories: [managing-cash-flow]
+- id: managing-cash-flow-2
+  text: "I don't know whether I can afford a purchase."
+  categories: [managing-cash-flow]
+- id: managing-cash-flow-3
+  text: "My income and expenses don't always line up."
+  categories: [managing-cash-flow]
+- id: managing-cash-flow-4
+  text: "I don't know how much money I should keep aside for upcoming expenses."
+  categories: [managing-cash-flow]
+- id: saving-money-1
+  text: "I struggle to save money consistently."
+  categories: [saving-money]
+- id: saving-money-2
+  text: "I don't know how much I should be saving."
+  categories: [saving-money]
+- id: saving-money-3
+  text: "I keep spending money that I intended to save."
+  categories: [saving-money]
+- id: saving-money-4
+  text: "I don't have enough money set aside for emergencies."
+  categories: [saving-money]
+- id: managing-debt-1
+  text: "I don't know how much I owe in total."
+  categories: [managing-debt]
+- id: managing-debt-2
+  text: "I struggle to keep track of all my loan and credit card payments."
+  categories: [managing-debt]
+- id: managing-debt-3
+  text: "I am paying too much interest."
+  categories: [managing-debt]
+- id: managing-debt-4
+  text: "I don't know which debt I should pay off first."
+  categories: [managing-debt]
+- id: growing-wealth-1
+  text: "I don't know where or how to invest my money."
+  categories: [growing-wealth]
+- id: growing-wealth-2
+  text: "I don't know if my investments are performing well."
+  categories: [growing-wealth]
+- id: growing-wealth-3
+  text: "I don't know if my money is invested in the right places."
+  categories: [growing-wealth]
+- id: growing-wealth-4
+  text: "I don't know how to build wealth over the long term."
+  categories: [growing-wealth]
+- id: planning-for-future-1
+  text: "I don't know how much I need to save for my future goals."
+  categories: [planning-for-future]
+- id: planning-for-future-2
+  text: "I don't know if I am on track for retirement."
+  categories: [planning-for-future]
+- id: planning-for-future-3
+  text: "I don't know if I can afford a house or other big purchases."
+  categories: [planning-for-future]
+- id: planning-for-future-4
+  text: "I don't know how today's spending affects my future."
+  categories: [planning-for-future]
+- id: financial-obligations-1
+  text: "I didn't know my tax payment was coming."
+  categories: [financial-obligations]
+- id: financial-obligations-2
+  text: "I forget about bills and upcoming payments."
+  categories: [financial-obligations]
+- id: financial-obligations-3
+  text: "I get caught off guard by annual or irregular expenses."
+  categories: [financial-obligations]
+- id: financial-obligations-4
+  text: "I don't know what financial commitments are coming up."
+  categories: [financial-obligations]
+- id: financial-decisions-1
+  text: "I don't know whether I am making the right financial decisions."
+  categories: [financial-decisions]
+- id: financial-decisions-2
+  text: "I find financial products and advice confusing."
+  categories: [financial-decisions]
+- id: financial-decisions-3
+  text: "I don't know what I should prioritize with my money."
+  categories: [financial-decisions]
+- id: financial-decisions-4
+  text: "I wish someone could tell me what I should do next."
+  categories: [financial-decisions]
+- id: staying-on-top-1
+  text: "Managing my finances takes too much time and effort."
+  categories: [staying-on-top]
+- id: staying-on-top-2
+  text: "I have to check too many apps to understand my finances."
+  categories: [staying-on-top]
+- id: staying-on-top-3
+  text: "I forget to review my finances regularly."
+  categories: [staying-on-top]
+- id: staying-on-top-4
+  text: "I struggle to stick to the financial habits I set for myself."
+  categories: [staying-on-top]
+- id: financial-security-1
+  text: "I worry about not having enough money."
+  categories: [financial-security]
+- id: financial-security-2
+  text: "I don't know if I am financially prepared for unexpected events."
+  categories: [financial-security]
+- id: financial-security-3
+  text: "I don't know if I have enough insurance."
+  categories: [financial-security]
+- id: financial-security-4
+  text: "I feel like I am not in control of my financial future."
+  categories: [financial-security]

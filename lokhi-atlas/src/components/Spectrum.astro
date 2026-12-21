@@ -1,0 +1,274 @@
+---
+import type { Problem } from '../lib/schema.ts';
+import { isoDate } from '../lib/git.ts';
+import Badge from './Badge.astro';
+
+interface Props {
+  problem: Problem;
+}
+const { spectrum, lokhi } = Astro.props.problem;
+const { levels, solutions } = spectrum;
+const at = lokhi.stands_at;
+const inRange = (i: number) => !!at && i >= at.from && i <= at.to;
+const placed = levels.map((_, i) => solutions.filter((s) => s.level === i));
+const unplaced = solutions.filter((s) => s.level === null);
+const rangeText = (r: { from: number; to: number }) =>
+  r.from === r.to ? `level ${r.from}, ${levels[r.from]}` : `levels ${r.from} to ${r.to}, ${levels[r.from]} to ${levels[r.to]}`;
+const history = lokhi.history.map((h) => ({
+  date: isoDate(h.date),
+  from: h.stands_at.from,
+  to: h.stands_at.to,
+  note: h.note,
+  text: rangeText(h.stands_at),
+}));
+---
+
+<figure class="spectrum" data-spectrum data-history={JSON.stringify(history)}>
+  <figcaption>
+    <span class="label">axis</span>
+    <span class="axis">{spectrum.axis}</span>
+  </figcaption>
+
+  {
+    levels.length === 0 ? (
+      <p class="muted">No levels defined yet.</p>
+    ) : (
+      <div class="grid" style={`--levels: ${levels.length}`}>
+        {levels.map((name, i) => (
+          <section class:list={['level', { 'in-range': inRange(i) }]} data-level={i} style={`grid-column: ${i + 1}`}>
+            <h4>
+              <span class="label">{i}</span> {name}
+              <span class="lokhi-tag label" aria-hidden="true">lokhi</span>
+            </h4>
+            {placed[i].length === 0 ? (
+              <p class="empty label">no known solution</p>
+            ) : (
+              <ul>
+                {placed[i].map((s) => (
+                  <li class="marker">
+                    <a href={`#${s.source}`}>{s.name}</a> <Badge kind="verification" value={s.verification} prefix="verification" />
+                    <p><span class="label">solves</span> {s.solves}</p>
+                    <p><span class="label">limits</span> {s.limits}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+        {at && (
+          <div class="bar" data-bar style={`grid-column: ${at.from + 1} / ${at.to + 2}`}>
+            <span>lokhi</span>
+            <span class="visually-hidden" data-bar-text>stands at {rangeText(at)}</span>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  {
+    unplaced.length > 0 && (
+      <div class="unplaced">
+        <h4>Not placed on the axis</h4>
+        <ul>
+          {unplaced.map((s) => (
+            <li class="marker">
+              <a href={`#${s.source}`}>{s.name}</a> <Badge kind="verification" value={s.verification} prefix="verification" />
+              <p><span class="label">solves</span> {s.solves}</p>
+              <p><span class="label">limits</span> {s.limits}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</figure>
+
+<div class="stance">
+  <p class="label">
+    lokhi stance <Badge kind="stance" value={lokhi.stance} />
+    {lokhi.decided ? <span class="badge ok">decided</span> : <span class="badge flag">not decided</span>}
+    {at ? <span>stands at {rangeText(at)}</span> : <span>not placed</span>}
+  </p>
+  <p>{lokhi.rationale}</p>
+  {
+    lokhi.not_taking.length > 0 && (
+      <p>
+        <span class="label">not taking</span> {lokhi.not_taking.join('; ')}
+      </p>
+    )
+  }
+
+  {
+    history.length > 1 && (
+      <div class="scrubber">
+        <label for="history-scrubber" class="label">position over time</label>
+        <input
+          id="history-scrubber"
+          type="range"
+          min="0"
+          max={history.length - 1}
+          step="1"
+          value={history.length - 1}
+          aria-valuetext={`${history.at(-1)!.date}: ${history.at(-1)!.text}`}
+          data-scrubber
+        />
+        <output for="history-scrubber" data-scrubber-out aria-live="polite">
+          {history.at(-1)!.date}: {history.at(-1)!.note}
+        </output>
+      </div>
+    )
+  }
+
+  {
+    history.length > 0 && (
+      <>
+        <h4>History</h4>
+        <ol class="history">
+          {history.map((h, i) => (
+            <li data-history-item={i} aria-current={i === history.length - 1 ? 'step' : undefined}>
+              <span class="label">{h.date}</span> {h.text}. {h.note}
+            </li>
+          ))}
+        </ol>
+      </>
+    )
+  }
+</div>
+
+<script>
+  type Entry = { date: string; from: number; to: number; note: string; text: string };
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-spectrum]')) {
+    const history: Entry[] = JSON.parse(fig.dataset.history ?? '[]');
+    const input = document.querySelector<HTMLInputElement>('[data-scrubber]');
+    const out = document.querySelector<HTMLOutputElement>('[data-scrubber-out]');
+    const bar = fig.querySelector<HTMLElement>('[data-bar]');
+    if (!input || !out || !bar || history.length < 2) continue;
+    input.addEventListener('input', () => {
+      const i = Number(input.value);
+      const h = history[i];
+      bar.style.gridColumn = `${h.from + 1} / ${h.to + 2}`;
+      bar.querySelector('[data-bar-text]')!.textContent = `stands at ${h.text}`;
+      for (const lvl of fig.querySelectorAll<HTMLElement>('[data-level]')) {
+        const n = Number(lvl.dataset.level);
+        lvl.classList.toggle('in-range', n >= h.from && n <= h.to);
+      }
+      for (const li of document.querySelectorAll<HTMLElement>('[data-history-item]')) {
+        if (Number(li.dataset.historyItem) === i) li.setAttribute('aria-current', 'step');
+        else li.removeAttribute('aria-current');
+      }
+      out.textContent = `${h.date}: ${h.note}`;
+      input.setAttribute('aria-valuetext', `${h.date}: ${h.text}`);
+    });
+  }
+</script>
+
+<style>
+  .spectrum {
+    margin: 1rem 0 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-input);
+    padding: 1rem;
+  }
+  figcaption {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .axis {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--levels), minmax(0, 1fr));
+    column-gap: 0.75rem;
+    position: relative;
+  }
+  /* The axis line with an arrowhead runs under the level headings. */
+  .grid::before {
+    content: '';
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: start;
+    margin-top: 2.6rem;
+    border-top: 1px solid var(--muted);
+    pointer-events: none;
+  }
+  .grid::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: calc(2.6rem - 4px);
+    border: 4px solid transparent;
+    border-left: 7px solid var(--muted);
+  }
+  .level {
+    grid-row: 1;
+    min-width: 0;
+    padding: 0 0 0.75rem;
+    border-radius: var(--r-input);
+  }
+  .level h4 {
+    font-size: 0.95rem;
+    min-height: 2.6rem;
+    margin: 0 0 0.75rem;
+    padding: 0 4px 0.25rem;
+  }
+  .level.in-range { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+  .lokhi-tag { display: none; }
+  .level ul,
+  .unplaced ul {
+    list-style: none;
+    padding: 0 4px;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .marker {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    border-left: 1px solid var(--line);
+    padding-left: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+  .marker a { color: var(--ink); }
+  .marker p { margin: 0.2rem 0 0; color: var(--muted); }
+  .empty { padding: 0 4px; margin: 0; }
+  .bar {
+    grid-row: 2;
+    margin-top: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    font: 0.75rem/1 var(--mono);
+    border-radius: 999px;
+    padding: 6px 10px;
+    transition: grid-column 0.2s;
+  }
+  .unplaced {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+  }
+  .unplaced h4 { font-size: 0.95rem; }
+  .stance { margin-top: 1rem; max-width: 70ch; }
+  .stance > .label { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .scrubber { display: grid; gap: 0.25rem; margin: 1rem 0; max-width: 28rem; }
+  .scrubber input { width: 100%; accent-color: var(--accent); }
+  .history { padding-left: 1.2em; }
+  .history [aria-current='step'] { }
+
+  /* On narrow screens the axis runs top to bottom and in-range levels carry the Lokhi mark. */
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; row-gap: 0.5rem; }
+    .grid::before,
+    .grid::after,
+    .bar { display: none; }
+    .level { grid-column: 1 !important; grid-row: auto; border-left: 1px solid var(--line); padding-left: 0.5rem; }
+    .level.in-range { border-left-color: var(--accent); }
+    .level.in-range .lokhi-tag { display: inline; margin-left: 0.5rem; color: var(--accent); }
+    .level h4 { min-height: 0; }
+  }
+</style>

@@ -1,0 +1,114 @@
+{
+  "_help": "Money that passed through her for something other people paid for: it is left out of income, expenses and netting. Key = a category slug from tools/rules.py with flow 'pass'. 'pays' = the payment(s) she made; 'funds' = the credits sent to her to cover it. Each entry must match exactly one row (date, who as shown in the table, gross amount). Add \"count\": N when an entry stands for N identical rows (same day, same ATM, same amount). Add \"part\": N when only N rupees of a bigger credit were for this; the rest stays normal income. Re-run `make parse`. Add \"ids\": [\"P166\"] to pick specific rows when identical ones exist (then count is implied).",
+  "ac": {
+    "short": "AC money",
+    "pays": [
+      {
+        "date": "2026-10-08",
+        "who": "Rhea S",
+        "amount": 29995
+      },
+      {
+        "date": "2026-10-07",
+        "who": "Tara",
+        "amount": 30000
+      }
+    ],
+    "funds": [
+      {
+        "date": "2026-10-08",
+        "who": "Kabir",
+        "amount": 12000
+      },
+      {
+        "date": "2026-10-13",
+        "who": "Kabir",
+        "amount": 8000
+      },
+      {
+        "date": "2026-10-15",
+        "who": "Kabir",
+        "amount": 5140
+      },
+      {
+        "date": "2026-10-07",
+        "who": "Meera",
+        "amount": 50000
+      }
+    ]
+  },
+  "seva": {
+    "short": "Sewa money",
+    "pay_note": "cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",
+    "fund_note": "sent to her to give on",
+    "pays": [
+      {
+        "date": "2026-09-22",
+        "who": "G T Road",
+        "amount": 10000,
+        "count": 2
+      },
+      {
+        "date": "2026-09-24",
+        "who": "Pnb Hospital Garha",
+        "amount": 5000,
+        "count": 5
+      },
+      {
+        "date": "2026-03-31",
+        "who": "Punjab Sind Bank",
+        "amount": 5000,
+        "ids": [
+          "P193"
+        ]
+      }
+    ],
+    "funds": [
+      {
+        "date": "2026-08-08",
+        "who": "Kabir",
+        "amount": 10000
+      },
+      {
+        "date": "2026-09-18",
+        "who": "Kabir",
+        "amount": 10000
+      },
+      {
+        "date": "2026-03-06",
+        "who": "Meera",
+        "amount": 10000
+      },
+      {
+        "date": "2026-08-11",
+        "who": "Meera",
+        "amount": 20000
+      }
+    ]
+  },
+  "loan": {
+    "short": "Loan",
+    "pay_note": "lent for a few months from the matured FD, paid back on 14 Sep",
+    "fund_note": "the loan paid back",
+    "pays": [
+      {
+        "date": "2026-06-25",
+        "who": "Indraj",
+        "amount": 50000,
+        "ids": [
+          "P373"
+        ]
+      }
+    ],
+    "funds": [
+      {
+        "date": "2026-09-14",
+        "who": "Indraj",
+        "amount": 50000,
+        "ids": [
+          "P583"
+        ]
+      }
+    ]
+  }
+}

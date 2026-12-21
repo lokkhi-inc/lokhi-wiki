@@ -1,0 +1,31 @@
+# Categories for user problem statements, in display order (the `order` field is what the pages sort by). Titles are the founders' own wording.
+- id: understanding-my-money
+  title: "Understanding my money"
+  order: 1
+- id: managing-cash-flow
+  title: "Managing my cash flow"
+  order: 2
+- id: saving-money
+  title: "Saving money"
+  order: 3
+- id: managing-debt
+  title: "Managing debt"
+  order: 4
+- id: growing-wealth
+  title: "Growing my wealth"
+  order: 5
+- id: planning-for-future
+  title: "Planning for the future"
+  order: 6
+- id: financial-obligations
+  title: "Managing financial obligations"
+  order: 7
+- id: financial-decisions
+  title: "Making financial decisions"
+  order: 8
+- id: staying-on-top
+  title: "Staying on top of my finances"
+  order: 9
+- id: financial-security
+  title: "Feeling financially secure"
+  order: 10

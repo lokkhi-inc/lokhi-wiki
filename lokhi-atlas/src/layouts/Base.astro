@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { url, wikiHome } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Internal atlas of user problems, solutions and where Lokhi stands.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') + '/';
+const nav = [
+  { href: url('/'), label: 'loop' },
+  { href: wikiHome(), label: 'wiki' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <title>{title === 'Lokhi atlas' ? title : `${title} · Lokhi atlas`}</title>
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url('/')}>Lokhi atlas</a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle>theme: system</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+      const order = ['system', 'light', 'dark'] as const;
+      const root = document.documentElement;
+      const show = () => (btn.textContent = `theme: ${root.dataset.theme ?? 'system'}`);
+      show();
+      btn.addEventListener('click', () => {
+        const next = order[(order.indexOf((root.dataset.theme ?? 'system') as never) + 1) % order.length];
+        if (next === 'system') delete root.dataset.theme;
+        else root.dataset.theme = next;
+        try {
+          if (next === 'system') localStorage.removeItem('theme');
+          else localStorage.setItem('theme', next);
+        } catch {}
+        show();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+import { url } from '../../lib/url';
+import { getCollection } from 'astro:content';
+import Hairline from '../../layouts/Hairline.astro';
+import HairBox from '../../components/HairBox.astro';
+
+const statements = await getCollection('statements');
+const categories = await getCollection('statementCategories');
+---
+
+<Hairline title="Problems we see" description="Observed symptoms, by life event." crumbs={[{ label: 'Problems we see' }]}>
+  <h1 class="sr-only">Problems we see</h1>
+  <div class="stack">
+    <HairBox n="01" title="PROBLEMS WE SEE" sub="OBSERVED SYMPTOMS, BY LIFE EVENT" terminal start />
+    <div class="conn plain" aria-hidden="true"></div>
+    <HairBox
+      n="01.1"
+      title="USER PROBLEM STATEMENTS"
+      sub={`${statements.length} STATEMENTS IN ${categories.length} CATEGORIES`}
+      href={url('/problems-we-see/user-problem-statements')}
+      stubs={false}
+    />
+  </div>
+</Hairline>

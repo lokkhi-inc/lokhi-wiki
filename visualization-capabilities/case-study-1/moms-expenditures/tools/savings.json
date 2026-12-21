@@ -1,0 +1,4 @@
+{
+  "_help": "The bank only says 'deposit matured', not how much of it was interest. Where a matured deposit is followed within 14 days by a smaller new deposit, the difference is taken as interest (principal re-invested, interest not rolled over). For any other maturity set the interest yourself, keyed by the credit's date, e.g. {\"interest\": {\"2026-06-23\": 13000}}. Re-run `make parse`.",
+  "interest": {}
+}

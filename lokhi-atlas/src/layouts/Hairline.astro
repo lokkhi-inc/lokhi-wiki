@@ -1,0 +1,36 @@
+---
+import '../styles/hairline.css';
+import { url, wikiHome } from '../lib/url';
+
+interface Crumb { label: string; href?: string }
+interface Props { title: string; description?: string; crumbs?: Crumb[]; wide?: boolean }
+const { title, description = 'Lokhi atlas', crumbs = [], wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <title>{title} · Lokhi atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class:list={['wrap', { wide }]}>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={wikiHome()}>Lokhi wiki</a></li>
+          <li><a href={url('/')}>Atlas loop</a></li>
+          {crumbs.map((c) => (
+            <li>{c.href ? <a href={url(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+      <slot />
+    </main>
+  </body>
+</html>

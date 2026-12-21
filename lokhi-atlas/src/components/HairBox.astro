@@ -1,0 +1,38 @@
+---
+// A hairline block like the ones in the loop diagram. `terminal` gives it a corner glow.
+
+interface Props {
+  title: string;
+  sub?: string;
+  n?: string;
+  href?: string;
+  terminal?: boolean;
+  // Entry and exit lines for blocks that sit in the process flow. Off for a block with no flow of its own.
+  stubs?: boolean;
+  // A short bar before the entry line marks where the world feeds into the loop (block 01 only).
+  start?: boolean;
+  // Ruled rows under the descriptor, as in the Models block of the loop diagram.
+  rows?: string[];
+}
+const { title, sub, n, href, terminal = false, stubs = true, start = false, rows = [] } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class:list={['hbox', { tall: rows.length > 0, terminal }]} href={href}>
+  {
+    stubs && (
+      <>
+        <svg class="stub in" viewBox="0 0 56 16" aria-hidden="true" focusable="false">
+          <path class="ln" d={start ? 'M0 2V14M0 8H56M48 2L56 8L48 14' : 'M0 8H56M48 2L56 8L48 14'} />
+        </svg>
+        <svg class="stub out" viewBox="0 0 56 16" aria-hidden="true" focusable="false">
+          <path class="ln" d="M0 8H56" />
+        </svg>
+      </>
+    )
+  }
+  {n && <span class="n s">{n}</span>}
+  <span class="t p">{title}</span>
+  {sub && <span class="sub s">{sub}</span>}
+  {rows.length > 0 && <span class="rows">{rows.map((r) => <span class="r s">{r}</span>)}</span>}
+</Tag>

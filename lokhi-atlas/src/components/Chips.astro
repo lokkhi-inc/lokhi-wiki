@@ -1,0 +1,31 @@
+---
+export interface Chip {
+  text: string;
+  tone?: 'ok' | 'flag' | 'strong' | 'quiet';
+}
+interface Props {
+  chips: Chip[];
+}
+const { chips } = Astro.props;
+---
+
+{
+  chips.length > 0 && (
+    <ul class="chips">
+      {chips.map((c) => (
+        <li class:list={['badge', c.tone]}>{c.text}</li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0.4rem 0 0;
+    padding: 0;
+  }
+</style>

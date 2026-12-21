@@ -1,0 +1,3 @@
+{
+  "_help": "UPI payments to / from another bank account of her own. The statement shows only the payee name and bank (BKID = Bank of India's IFSC prefix), so they look like a person. Both directions are filed as moves between her own accounts, so they count as neither income nor spending, and neither is netted as a person. 'who' = the name as shown in the table, 'via' = the payee bank code. Re-run `make parse`. (Empty now: the Bank of India account turned out to be a relative's, a repaid loan: see 'loan' in tools/passthrough.json.)"
+}

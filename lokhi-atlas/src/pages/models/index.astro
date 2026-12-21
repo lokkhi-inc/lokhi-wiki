@@ -1,0 +1,123 @@
+---
+import { url } from '../../lib/url';
+import Hairline from '../../layouts/Hairline.astro';
+import ModelGraph from '../../components/ModelGraph.astro';
+import ComB from '../../components/ComB.astro';
+import HairBox from '../../components/HairBox.astro';
+
+// The three roles of modeling, as named in the loop diagram (atlas-loop.html).
+const objectives = [
+  { name: 'Explain', note: 'The why', text: 'Why users face the problems we see.' },
+  { name: 'Frame', note: 'The lens', text: 'The lens we use to look at the behavior behind each problem.' },
+  { name: 'Prescribe', note: 'The levers', text: 'The levers we can pull to change that behavior.' },
+];
+---
+
+<Hairline
+  title="Models"
+  description="What we are modeling, what modeling is for, and the COM-B model."
+  crumbs={[{ label: 'Models' }]}
+>
+  <h1 class="sr-only">Models</h1>
+  <ModelGraph
+    centre="Models"
+    nodes={[
+      { label: 'BEHAVIOR CHANGE MODELS', href: '#comb', angle: -155, length: 290 },
+      { label: 'ARCHETYPAL MODELS', angle: -28, length: 320 },
+      { label: 'CASHFLOW DATA MODELS', angle: 22, length: 300 },
+      { label: 'FINANCIAL HEALTH MODELS', angle: 150, length: 280 },
+    ]}
+    secondary={[
+      { label: 'COM-B', angle: -178, length: 190 },
+      { label: 'BEHAVIOR CHANGE WHEEL', angle: -130, length: 240 },
+    ]}
+    compact={{ nodes: [[50, 110], [62, 190], [74, 270], [86, 350]], secondary: [] }}
+  />
+  <p class="source s graph-note">
+    Behavior change models is written up below. The other three are next.
+  </p>
+
+  <section class="sec" aria-labelledby="meta">
+    <span class="s">Meta level</span>
+    <h2 id="meta">What we are modeling</h2>
+    <ul class="cards">
+      <li class="pbox">
+        <span class="badge">Stated by founders</span>
+        <span class="s">What we believe</span>
+        <p class="big">We think financial health is a fundamental part of public health.</p>
+      </li>
+      <li class="pbox">
+        <span class="badge">Stated by founders</span>
+        <span class="s">What the app is for</span>
+        <p class="big">The role of the app is to support attitude and behavior change toward the betterment of financial health.</p>
+      </li>
+    </ul>
+    <p class="intro">
+      So what we model is how people's attitudes and behaviors around money shape their financial health, and what
+      changes them. <span class="badge">Draft wording</span>
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="objectives">
+    <span class="s">Meta level</span>
+    <h2 id="objectives">What modeling is for</h2>
+    <p class="intro">
+      Modeling gives the loop its three jobs, the same three named in the Models block above. Each one moves us from
+      the problems we see toward something we can build. <span class="badge">Draft wording</span>
+    </p>
+    <ul class="cards">
+      {objectives.map((o, i) => (
+        <li class="pbox">
+          <span class="s">{String(i + 1).padStart(2, '0')} · {o.note}</span>
+          <h3>{o.name}</h3>
+          <p>{o.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="comb">
+    <span class="s">Behavior change models</span>
+    <h2 id="comb">The COM-B model</h2>
+    <p class="intro">
+      COM-B proposes that a behavior needs three things: the capability to do it, the opportunity to do it, and the
+      motivation to do it. Change any one of them and the behavior can change.
+    </p>
+    <p class="intro">
+      Capability is a person's psychological and physical ability to take part in an activity. Opportunity is
+      everything outside the person that makes the behavior possible, from the physical environment to social
+      surroundings. Motivation is the conscious and unconscious thinking that directs and drives change: reflective
+      motivation is about making plans, automatic motivation is about impulses and inhibition.
+    </p>
+    <ComB />
+    <p class="intro">
+      Susan Michie, Maartje van Stralen and Robert West developed COM-B in 2011. It is often used together with their
+      Behavior Change Wheel (2014), which connects a COM-B analysis to types of intervention and policy.
+    </p>
+    <p class="source s">
+      Source:{' '}
+      <a href="https://thedecisionlab.com/reference-guide/organizational-behavior/the-com-b-model-for-behavior-change" rel="noopener noreferrer">
+        The Decision Lab, "The COM-B Model for Behavior Change" (May 30, 2021)
+      </a>{' '}
+      <span class="badge src">Secondary source</span>
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="next">
+    <span class="s">Where this goes next</span>
+    <h2 id="next">COM-B applied to each problem</h2>
+    <p class="intro">
+      Each <a href={url('/problems-we-see/user-problem-statements')}>user problem statement</a> carries the questions COM-B
+      lets us ask: which components describe it, what nudges COM-B prescribes, and where avoidance gets in the way.
+      They stay "Not yet analyzed" until that work is done.
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="subpages">
+    <span class="s">Sub pages</span>
+    <h2 id="subpages">Models in more depth</h2>
+    <div class="stack">
+      <HairBox n="02.1" title="PROVISIONING" sub="THE TREASURY DEPARTMENT" href={url('/models/provisioning')} stubs={false} />
+    </div>
+  </section>
+</Hairline>

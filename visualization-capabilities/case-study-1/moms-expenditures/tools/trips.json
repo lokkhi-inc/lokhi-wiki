@@ -1,0 +1,9 @@
+{
+  "_help": "Cash taken out at ATMs in a place she travelled to, shown as its own bar on the money-flow chart. 'places' maps text found in the ATM description (upper case) to the town name. Visits closer together than 'gap_days' count as one trip. Re-run `make parse`.",
+  "punjab": {
+    "label": "Punjab trips",
+    "category": "cash",
+    "gap_days": 7,
+    "places": {"PATARA": "Patara", "KAPU": "Kapurthala", "PUNJAB SIND BANK": "Kapurthala", "PHAGWARA": "Phagwara", "JALAN": "Jalandhar", "HOSIARPUR": "Hoshiarpur", "HOSHIARPUR": "Hoshiarpur"}
+  }
+}

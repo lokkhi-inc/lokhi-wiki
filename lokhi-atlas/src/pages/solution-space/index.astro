@@ -1,0 +1,20 @@
+---
+import { url } from '../../lib/url';
+import Hairline from '../../layouts/Hairline.astro';
+import HairBox from '../../components/HairBox.astro';
+---
+
+<Hairline title="Solution space" description="Existing options and Lokhi designs." crumbs={[{ label: 'Solution space' }]}>
+  <h1 class="sr-only">Solution space</h1>
+  <div class="stack">
+    <HairBox n="03" title="SOLUTION SPACE" sub="EXISTING OPTIONS AND LOKHI DESIGNS" />
+    <div class="conn plain" aria-hidden="true"></div>
+    <HairBox
+      n="03.1"
+      title="PRE-EXISTING SOLUTIONS"
+      sub="WHAT ALREADY EXISTS IN THE MARKET"
+      href={url('/solution-space/pre-existing-solutions')}
+      stubs={false}
+    />
+  </div>
+</Hairline>

@@ -1,0 +1,57 @@
+---
+// COM-B: three components, each split in two, all needed for a behavior to occur.
+// Content follows The Decision Lab's reference guide (a secondary source); see the page for the citation.
+const parts = [
+  { key: 'C', name: 'Capability', rows: ['Psychological capability', 'Physical capability'] },
+  { key: 'O', name: 'Opportunity', rows: ['Physical opportunity', 'Social opportunity'] },
+  { key: 'M', name: 'Motivation', rows: ['Reflective motivation', 'Automatic motivation'] },
+];
+---
+
+<figure class="comb" aria-label="COM-B model: capability, opportunity and motivation all feed behavior">
+  <ul class="parts">
+    {parts.map((p) => (
+      <li class="part">
+        <div class="box">
+          <span class="s">{p.key}</span>
+          <h3>{p.name}</h3>
+          <ul class="sub">{p.rows.map((r) => <li class="s">{r}</li>)}</ul>
+        </div>
+        <span class="arrow" aria-hidden="true"></span>
+      </li>
+    ))}
+  </ul>
+  <div class="behavior"><span class="s">B</span><h3>Behavior</h3></div>
+</figure>
+
+<style>
+  .comb { margin: 28px 0 0; }
+  .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .part { display: flex; flex-direction: column; }
+  .box { border: 1px solid var(--hairline-stroke); border-radius: var(--r-card); padding: 22px 20px 0; flex: 1; overflow: hidden; }
+  .box h3 { margin: 6px 0 16px; font-size: 30px; font-family: var(--display); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.1; }
+  .sub { list-style: none; margin: 0 -20px; padding: 0; }
+  .sub li { padding: 10px 20px; border-top: 1px solid var(--hairline-stroke); color: var(--hairline-stroke); }
+  /* Each component flows down into Behavior: a line with an open chevron at the bottom. */
+  .arrow { position: relative; display: block; height: 44px; }
+  .arrow::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--hairline-stroke); }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 10px;
+    height: 10px;
+    border-right: 1px solid var(--hairline-stroke);
+    border-bottom: 1px solid var(--hairline-stroke);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .behavior { border: 1px solid var(--hairline-stroke); border-radius: var(--r-card); padding: 22px 20px; background: radial-gradient(85% 75% at 100% 110%, #ffe1a1 0%, rgba(255,225,161,0) 70%), #fff; }
+  .behavior h3 { margin: 6px 0 0; font-size: 30px; font-family: var(--display); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.1; }
+  @media (max-width: 640px) {
+    .parts { grid-template-columns: 1fr; gap: 0; }
+    .part + .part { margin-top: 12px; }
+    .arrow { display: none; }
+    .behavior { margin-top: 12px; }
+  }
+</style>

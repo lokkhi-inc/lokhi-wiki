@@ -1,0 +1,7 @@
+# Categories for problem cards. Each card's `category` must match an id here.
+- id: budgeting
+  title: Budgeting
+  description: Allocating, setting aside and tracking money.
+- id: psychology
+  title: Psychology
+  description: Behavior, habits and feelings around money.

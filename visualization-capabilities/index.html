@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualization Capabilities · Lokhi wiki</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../logo/lokhi-mark.png">
+  <link rel="stylesheet" href="../assets/wiki.css?v=1797843570">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="../" aria-label="Lokhi wiki home"><img class="logo" src="../logo/lokhi-mark.png" alt="Lokhi" width="36" height="36"><span>Lokhi</span></a>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">WIKI</a> / VISUALIZATION CAPABILITIES</nav>
+  </header>
+  <main class="frame">
+    <nav class="tabs-top" aria-label="Case studies">
+      <a class="tab" aria-current="page" href="./">Case Study 1</a>
+      <a class="tab" href="case-study-2/">Case Study 2</a>
+    </nav>
+
+    <div class="page-head" style="padding-bottom:0">
+      <h1 class="display-xl" style="text-align:left">Case Study 1</h1>
+      <p class="prose">Mom's expenditures: how one retired mom's money came in and where it went over a year.</p>
+    </div>
+
+    <div class="grid flip" style="margin-top:32px">
+      <section class="card glow-amber">
+        <div class="card-head label"><span>WHO SHE IS</span></div>
+        <div class="chips"><span class="chip">AGE 55</span><span class="chip">MOM</span><span class="chip">RETIRED</span></div>
+        <p class="prose">Her income comes from fixed deposits and her pension.</p>
+      </section>
+      <section class="card glow-rose">
+        <div class="card-head label"><span>THE DATA</span><span class="muted">2 BANK STATEMENTS</span></div>
+        <div class="rows">
+          <div class="row"><span class="tick"></span><span class="text">SBI</span><span class="muted">INCOME ACCOUNT</span></div>
+          <div class="row"><span class="tick"></span><span class="text">PNB</span><span class="muted">SPENDING ACCOUNT</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="fullscreen" aria-label="Mom's expenditures">
+    <iframe id="cs1" src="case-study-1/moms-expenditures/site/index.html" title="Case Study 1: Mom's expenditures" scrolling="no"></iframe>
+  </section>
+
+  <main class="frame" style="padding-top:0">
+    <p class="micro" style="margin-top:16px"><a class="go" href="case-study-1/moms-expenditures/site/index.html">OPEN IN ITS OWN PAGE <i class="icon i-arrow"></i></a></p>
+
+    <footer><span>LOKHI · INTERNAL</span><a href="../">WIKI HOME</a></footer>
+  </main>
+  <script>
+    // The case study is a same-origin page. Size its frame to the content so the whole page scrolls as one document.
+    (function () {
+      var f = document.getElementById('cs1');
+      if (!f) return;
+      var ro;
+      function fit() {
+        try {
+          var d = f.contentDocument;
+          if (!d || !d.body) return;
+          f.style.height = Math.ceil(d.documentElement.getBoundingClientRect().height) + 'px';
+        } catch (e) { /* cross-origin: keep the CSS fallback height */ }
+      }
+      f.addEventListener('load', function () {
+        fit();
+        try {
+          if (ro) ro.disconnect();
+          ro = new ResizeObserver(fit);
+          ro.observe(f.contentDocument.documentElement);
+          ro.observe(f.contentDocument.body);
+        } catch (e) {}
+      });
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+</body>
+</html>

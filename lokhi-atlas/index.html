@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokhi atlas loop</title>
+<meta name="description" content="Lokhi's problem-to-outcome loop: problems, models, solution space, implementation, output, and the feedback that returns to problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+  /* Hairline Almanac tokens (docs/Design.md). One stroke weight, ink on white; colour lives only in the blooms. */
+  :root {
+    --hairline-plate: #ffffff;
+    --hairline-hi: #666666;                  /* secondary text */
+    --hairline-edge: #111111;                /* feedback connectors */
+    --hairline-mid: #666666;                 /* Atlas bracket */
+    --hairline-lo: #666666;                  /* constraint gate */
+    --hairline-stroke: #111111;
+    --accent: #e2559a;
+    --display: 'Cormorant Garamond', Georgia, serif;
+    --font: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--hairline-plate); }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--hairline-plate);
+    color: var(--hairline-stroke);
+    font-family: var(--font);
+    position: relative;
+  }
+  /* Page wash: colour rises from the bottom edge, behind everything. */
+  body::before {
+    content: ''; position: absolute; inset: auto 0 0 0; height: 520px; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60% 90% at 15% 110%, #ff78b4 0%, rgba(255,120,180,0) 70%),
+      radial-gradient(55% 80% at 60% 115%, #ffb3c8 0%, rgba(255,179,200,0) 70%),
+      radial-gradient(50% 90% at 95% 110%, #ffe1a1 0%, rgba(255,225,161,0) 70%);
+  }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 48px) 16px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .diagram { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* Every stroke keeps its pixel width at any zoom or container size. */
+  .ln, .box { fill: none; vector-effect: non-scaling-stroke; }
+  .box { fill: #fff; stroke: var(--hairline-stroke); stroke-width: 1; }
+  .box.glow-rose { fill: url(#glow-rose); }
+  .box.glow-amber { fill: url(#glow-amber); }
+  .spine { stroke: var(--hairline-stroke); stroke-width: 1; }
+  .fb { stroke: var(--hairline-edge); stroke-width: 1; }
+  .atlas { stroke: var(--hairline-mid); stroke-width: 1; }
+  .gate { stroke: var(--hairline-lo); stroke-width: 1; stroke-dasharray: 4 4; }
+  .dash { stroke-dasharray: 4 4; }
+  .dot { fill: var(--hairline-stroke); }
+  .hit { fill: transparent; stroke: none; }
+
+  .p, .s, .n { font-family: var(--font); text-transform: uppercase; }
+  .p {
+    fill: var(--hairline-stroke);
+    font-family: var(--display);
+    font-size: var(--ps, 24px);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .s, .n {
+    fill: var(--hairline-hi);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+  }
+  .n { font-size: 10px; }
+  .term { fill: var(--hairline-stroke); } /* text on the shaded terminals goes full ink for contrast */
+  .diagram[data-mode="v"] .n { font-size: 11px; } /* phone layout keeps every label at 11px or larger */
+  .meter { opacity: 0; pointer-events: none; }
+
+  .ring { fill: transparent; stroke: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .stage a { outline: none; cursor: pointer; }
+  .stage a:focus-visible .ring { stroke: var(--accent); }
+
+  /* The only interaction effect: the active box and its feedback connectors go full ink at 1px,
+     the other boxes dim. Connectors never dim, so nothing in the process drops below 35%. */
+  .diagram.has-active .stage:not(.is-active) .boxg { opacity: 0.55; }
+  .stage.is-active .box { stroke-width: 1; }
+  .stage.is-active .conn .ln { stroke: var(--hairline-stroke); stroke-width: 1; }
+  .stage.is-active .s,
+  .stage.is-active .n { fill: var(--hairline-stroke); }
+
+.wiki-back{position:fixed;top:14px;left:18px;z-index:20;font:400 11px/1.6 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+</style>
+<script>window.ATLAS_LOOP_LINKS = ["/lokhi-wiki/lokhi-atlas/problems-we-see","/lokhi-wiki/lokhi-atlas/models","/lokhi-wiki/lokhi-atlas/solution-space",null,null];</script>
+</head>
+<body>
+<a class="wiki-back" href="/lokhi-wiki/">&larr; Lokhi wiki</a>
+<main id="wrap">
+  <h1 class="sr-only">Lokhi atlas: the problem-to-outcome loop</h1>
+  <svg id="loop" class="diagram" role="group" aria-label="Lokhi's loop from problems to output, with feedback gathering that returns to problems"></svg>
+  <noscript><p>This diagram needs JavaScript. The five stages are: problems we see, models, solution space, implementation, output.</p></noscript>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Config: stages, labels, links and the Atlas span all live here. ----
+  const CONFIG = {
+    viewBox: { w: 1200, h: 600 },
+    breakpoint: 720,
+    atlas: { from: 1, to: 5, label: 'ATLAS' }, // stage numbers the bracket spans (Atlas shows the whole loop)
+    stages: [
+      { n: '01', title: 'PROBLEMS WE SEE', sub: 'OBSERVED SYMPTOMS, BY LIFE EVENT', href: '#part-1', terminal: true, glow: 'glow-rose', question: 'RE-FRAMES PROBLEMS' },
+      { n: '02', title: 'MODELS', sub: 'WHY, LENS, LEVERS', href: '#part-2', question: 'IS THE MODEL TRUE?', dashed: true,
+        rows: ['EXPLAIN (THE WHY)', 'FRAME (THE LENS)', 'PRESCRIBE (THE LEVERS)'] },
+      { n: '03', title: 'SOLUTION SPACE', sub: 'EXISTING OPTIONS AND LOKHI DESIGNS', href: '#part-3', question: 'DOES THE LEVER WORK?', dashed: true },
+      { n: '04', title: 'IMPLEMENTATION', sub: 'SCENARIOS AND CHOICES', href: '#part-4', question: 'DO PEOPLE ADOPT IT?', dashed: true },
+      { n: '05', title: 'OUTPUT', sub: "CHANGE IN USER'S FINANCIAL HEALTH", href: '#part-5', question: 'DID HEALTH IMPROVE?', dashed: false, terminal: true, glow: 'glow-amber' },
+    ],
+    gate: { between: [3, 4], label: ['CONSTRAINT FILTERS', 'TIER 0, PERSONA, JURISDICTION'] },
+    feedback: { title: 'FEEDBACK GATHERING' }, // output flows in; feedback flows back into every stage, 01 included
+  };
+  // A host page can set window.ATLAS_LOOP_LINKS = ['/a', null, ...] to point stages elsewhere.
+  (window.ATLAS_LOOP_LINKS || []).forEach(function (href, i) {
+    if (href && CONFIG.stages[i]) CONFIG.stages[i].href = href;
+  });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const BOX_W = 180, BOX_H = 110, MODEL_H = 178, FB_H = 70;
+  const svg = document.getElementById('loop');
+  const wrap = document.getElementById('wrap');
+  let meter = null;
+  let lastKey = '';
+  let dotPlayed = false;
+
+  // ---- Small SVG helpers. ----
+  function S(tag, attrs, parent) {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function path(parent, d, cls) { return S('path', { d: d, class: 'ln ' + cls }, parent); }
+  function chevron(parent, x, y, dir, cls) {
+    const d = {
+      left: 'M' + (x + 8) + ' ' + (y - 6) + 'L' + x + ' ' + y + 'L' + (x + 8) + ' ' + (y + 6),
+      right: 'M' + (x - 8) + ' ' + (y - 6) + 'L' + x + ' ' + y + 'L' + (x - 8) + ' ' + (y + 6),
+      up: 'M' + (x - 6) + ' ' + (y + 8) + 'L' + x + ' ' + y + 'L' + (x + 6) + ' ' + (y + 8),
+      down: 'M' + (x - 6) + ' ' + (y - 8) + 'L' + x + ' ' + y + 'L' + (x + 6) + ' ' + (y - 8),
+    }[dir];
+    return path(parent, d, cls);
+  }
+  function textWidth(str, cls) {
+    meter.setAttribute('class', 'meter ' + cls);
+    meter.textContent = str;
+    return meter.getComputedTextLength();
+  }
+  // Greedy word wrap using the real rendered font, so labels never overlap whatever font loads.
+  function wrapText(str, cls, maxW) {
+    const lines = [];
+    let cur = '';
+    str.split(' ').forEach(function (w) {
+      const next = cur ? cur + ' ' + w : w;
+      if (!cur || textWidth(next, cls) <= maxW) cur = next;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function block(parent, lines, x, y, lh, cls, anchor) {
+    const t = S('text', { x: x, y: y, class: cls, 'text-anchor': anchor || 'start' }, parent);
+    lines.forEach(function (line, i) {
+      const ts = S('tspan', { x: x, dy: i ? lh : 0 }, t);
+      ts.textContent = line;
+    });
+    return t;
+  }
+  function label(parent, str, x, y, anchor) { return block(parent, [str], x, y, 0, 's', anchor); }
+  // Titles are stored uppercase and set in the display serif in sentence case.
+  function sc(t) { return t.charAt(0) + t.slice(1).toLowerCase(); }
+  function boxHeight(st) { return st.rows ? MODEL_H : BOX_H; }
+  // Wrapped title and descriptor, and the box height they need (never less than the spec size).
+  function boxMetrics(st, w) {
+    const inner = w - 24, tl = wrapText(sc(st.title), 'p', inner), dl = wrapText(st.sub, 's', inner);
+    const hb = 48 + (tl.length - 1) * 26 + 18 + (dl.length - 1) * 13;
+    const rt0 = st.rows ? Math.max(74, hb + 8) : 0;
+    return { tl: tl, dl: dl, rt0: rt0, h: st.rows ? rt0 + 110 : Math.max(BOX_H, hb + 16) };
+  }
+
+  // ---- A hairline box with numeral, title, descriptor and (for Models) three ruled rows. ----
+  function drawBox(a, st, left, top, w, h) {
+    S('rect', { class: 'ring', x: left - 4, y: top - 4, width: w + 8, height: h + 8, rx: 32 }, a);
+    S('rect', { class: 'box' + (st.glow ? ' ' + st.glow : ''), x: left, y: top, width: w, height: h, rx: 28 }, a);
+    const m = boxMetrics(st, w);
+    const tc = st.terminal ? ' term' : '';
+    block(a, [st.n], left + 12, top + 22, 0, 'n' + tc);
+    block(a, m.tl, left + 12, top + 48, 26, 'p');
+    block(a, m.dl, left + 12, top + 48 + (m.tl.length - 1) * 22 + 18, 13, 's' + tc);
+    if (st.rows) {
+      st.rows.forEach(function (row, k) {
+        const rt = top + m.rt0 + k * 34;
+        path(a, 'M' + left + ' ' + rt + 'H' + (left + w), 'spine');
+        block(a, row.split(' (').map(function (p, j) { return j ? '(' + p : p; }), left + 12, rt + 14, 12, 's');
+      });
+    }
+  }
+  function newStage(i) {
+    const st = CONFIG.stages[i];
+    const g = S('g', { class: 'stage', 'data-i': i }, svg);
+    const boxg = S('g', { class: 'boxg' }, g);
+    const aria = st.n + ' ' + st.title.toLowerCase() + ': ' + st.sub.toLowerCase() +
+      (st.rows ? '. ' + st.rows.join(', ').toLowerCase() : '') +
+      (st.question ? '. Feedback: ' + st.question.toLowerCase() : '');
+    const a = S('a', { href: st.href, 'aria-label': aria }, boxg);
+    const conn = S('g', { class: 'conn', 'aria-hidden': 'true' }, g);
+    return { st: st, a: a, conn: conn };
+  }
+  function feedbackNode(parent, left, top, w) {
+    S('rect', { class: 'box', x: left, y: top, width: w, height: FB_H, rx: 28 }, parent);
+    const lines = wrapText(sc(CONFIG.feedback.title), 'p', w - 24);
+    block(parent, lines, left + w / 2, top + (FB_H - (lines.length - 1) * 26) / 2 + 6, 26, 'p', 'middle');
+  }
+
+  // ---- Horizontal layout (viewBox 1200 x 600). ----
+  function buildH() {
+    const W = CONFIG.viewBox.w, H = CONFIG.viewBox.h;
+    const X = [140, 380, 620, 860, 1100], Y = 240, RAIL = 520;
+    const gateX = (X[2] + X[3]) / 2;
+    const fbL = gateX - BOX_W / 2, fbR = fbL + BOX_W, fbT = RAIL - FB_H / 2;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('data-mode', 'h');
+    svg.style.height = '';
+
+    const rest = S('g', { class: 'rest', 'aria-hidden': 'true' }, svg);
+
+    // Spine runs in the gaps: it enters each box's left edge and leaves its right edge.
+    // A short bar marks where the world feeds in.
+    path(rest, 'M20 ' + (Y - 7) + 'V' + (Y + 7), 'spine');
+    [[20, 50], [230, 290], [470, 530], [710, 770], [950, 1010]].forEach(function (g) {
+      path(rest, 'M' + g[0] + ' ' + Y + 'H' + g[1], 'spine');
+      chevron(rest, g[1], Y, 'right', 'spine');
+    });
+
+    // Constraint gate between the configured stages.
+    path(rest, 'M' + gateX + ' ' + (Y - 90) + 'V' + (Y + 90), 'gate');
+    block(rest, CONFIG.gate.label, gateX, Y - 116, 14, 's', 'middle');
+
+    // Atlas bracket over the configured stage span.
+    const ax1 = X[CONFIG.atlas.from - 1] - BOX_W / 2, ax2 = X[CONFIG.atlas.to - 1] + BOX_W / 2;
+    path(rest, 'M' + ax1 + ' 70V60H' + ax2 + 'V70', 'atlas');
+    label(rest, CONFIG.atlas.label, (ax1 + ax2) / 2, 48, 'middle');
+
+    feedbackNode(rest, fbL, fbT, BOX_W);
+
+    // Feedback flows up from the top of its box into the bottoms of boxes 02-05. Bends and
+    // exit points are ordered so no connector crosses another.
+    const exit = [0, 676, 716, 764, 804], bend = [0, 420, 380, 380, 420], into = [0, 380, 620, 860, 1070];
+    const qpos = [null, [392, 414, 'start'], [612, 345, 'end'], [868, 345, 'start'], [1058, 414, 'end']];
+
+    CONFIG.stages.forEach(function (_, i) {
+      const s = newStage(i), h = boxHeight(s.st);
+      drawBox(s.a, s.st, X[i] - BOX_W / 2, Y - h / 2, BOX_W, h);
+      if (!s.st.question) return;
+      const bottom = Y + h / 2;
+      if (i === 0) {  // feedback re-frames the problems: left from the feedback box, then up into box 01
+        path(s.conn, 'M' + fbL + ' ' + RAIL + 'H' + X[0] + 'V' + bottom, 'fb');
+        chevron(s.conn, X[0], bottom, 'up', 'fb');
+        label(s.conn, s.st.question, X[0] + 12, RAIL - 6, 'start');
+        return;
+      }
+      path(s.conn, 'M' + exit[i] + ' ' + fbT + 'V' + bend[i] + 'H' + into[i] + 'V' + bottom, 'fb' + (s.st.dashed ? ' dash' : ''));
+      chevron(s.conn, into[i], bottom, 'up', 'fb');
+      label(s.conn, s.st.question, qpos[i][0], qpos[i][1], qpos[i][2]);
+      if (i === 4) {  // Output flows into Feedback from the right
+        path(s.conn, 'M1150 ' + bottom + 'V' + RAIL + 'H' + fbR, 'fb');
+        chevron(s.conn, fbR, RAIL, 'left', 'fb');
+      }
+    });
+
+    return { dotPath: 'M20 ' + Y + 'H1150V' + RAIL + 'H' + fbL + 'H' + X[0] + 'V' + (Y + BOX_H / 2) };
+  }
+
+  // ---- Vertical layout (below the breakpoint): 1 unit = 1 px, so text stays at 11px or larger. ----
+  function buildV(W) {
+    const x0 = 52, bw = Math.max(140, Math.min(BOX_W, W - x0 - 128));
+    const E = x0 + bw, cx = x0 + bw / 2, T0 = 48;
+    const n = CONFIG.stages.length;
+    svg.setAttribute('data-mode', 'v');
+
+    // Shrink titles (never below 14px) until the longest word fits the box.
+    svg.style.setProperty('--ps', '24px');
+    let widest = 0;
+    CONFIG.stages.forEach(function (st) {
+      sc(st.title).split(' ').forEach(function (word) { widest = Math.max(widest, textWidth(sc(word), 'p')); });
+    });
+    svg.style.setProperty('--ps', Math.max(16, Math.min(24, Math.floor(24 * (bw - 24) / widest))) + 'px');
+    const M = CONFIG.stages.map(function (st) { return boxMetrics(st, bw); });
+
+    // Box tops, with extra room in the gap that holds the constraint gate's label.
+    const gateAt = CONFIG.gate.between[0] - 1;
+    const T = [], cy = [];
+    CONFIG.stages.forEach(function (st, i) {
+      T[i] = i === 0 ? T0 : T[i - 1] + M[i - 1].h + (i - 1 === gateAt ? 168 : 56);
+      cy[i] = T[i] + M[i].h / 2;
+    });
+    const bottom = function (i) { return T[i] + M[i].h; };
+    const fbT = bottom(n - 1) + 56;
+    const H = fbT + FB_H + 46;
+    // Outer connectors run furthest right and leave the feedback box lowest, so none cross.
+    const vx = [0, E + 120, E + 108, E + 96, E + 84];
+    const exitY = [0, fbT + 51, fbT + 38, fbT + 25, fbT + 12];
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.height = H + 'px';
+
+    const rest = S('g', { class: 'rest', 'aria-hidden': 'true' }, svg);
+    path(rest, 'M' + (cx - 7) + ' ' + (T0 - 22) + 'H' + (cx + 7), 'spine');
+    path(rest, 'M' + cx + ' ' + (T0 - 22) + 'V' + T0, 'spine');
+    chevron(rest, cx, T0, 'down', 'spine');
+    for (let i = 1; i < n; i++) {
+      path(rest, 'M' + cx + ' ' + bottom(i - 1) + 'V' + T[i], 'spine');
+      chevron(rest, cx, T[i], 'down', 'spine');
+    }
+
+    // Constraint gate crosses the spine in the widened gap; its label sits left of the spine.
+    const gy = (bottom(gateAt) + T[gateAt + 1]) / 2;
+    path(rest, 'M' + (cx - 90) + ' ' + gy + 'H' + Math.min(E, cx + 90), 'gate');
+    const gl = [];
+    CONFIG.gate.label.forEach(function (l) { wrapText(l, 's', cx - 12 - 34).forEach(function (x) { gl.push(x); }); });
+    block(rest, gl, cx - 12, gy - 8 - (gl.length - 1) * 14, 14, 's', 'end');
+
+    // Atlas bracket on the left edge.
+    const a1 = T[CONFIG.atlas.from - 1], a2 = bottom(CONFIG.atlas.to - 1);
+    path(rest, 'M14 ' + a1 + 'H8V' + a2 + 'H14', 'atlas');
+    label(rest, CONFIG.atlas.label, 2, a1 - 8, 'start');
+
+    feedbackNode(rest, x0, fbT, bw);
+
+    CONFIG.stages.forEach(function (_, i) {
+      const s = newStage(i);
+      drawBox(s.a, s.st, x0, T[i], bw, M[i].h);
+      if (!s.st.question) return;
+      if (i === 0) {  // feedback re-frames the problems: out of the feedback box's bottom-left, up the left edge, into box 01
+        path(s.conn, 'M' + (x0 + 16) + ' ' + (fbT + FB_H) + 'V' + (fbT + FB_H + 22) + 'H20V' + cy[0] + 'H' + x0, 'fb');
+        chevron(s.conn, x0, cy[0], 'right', 'fb');
+        label(s.conn, s.st.question, x0 + 28, fbT + FB_H + 18, 'start');
+        return;
+      }
+      path(s.conn, 'M' + E + ' ' + exitY[i] + 'H' + vx[i] + 'V' + cy[i] + 'H' + E, 'fb' + (s.st.dashed ? ' dash' : ''));
+      chevron(s.conn, E, cy[i], 'left', 'fb');
+      const ql = wrapText(s.st.question, 's', vx[i] - E - 18);
+      block(s.conn, ql, E + 14, cy[i] - 8 - (ql.length - 1) * 14, 14, 's');
+      if (i === n - 1) {  // Output flows into Feedback from the bottom
+        path(s.conn, 'M' + cx + ' ' + bottom(i) + 'V' + fbT, 'fb');
+        chevron(s.conn, cx, fbT, 'down', 'fb');
+      }
+    });
+
+    return { dotPath: 'M' + cx + ' ' + (T0 - 22) + 'V' + (fbT + FB_H / 2) + 'H' + (x0 + 16) + 'V' + (fbT + FB_H + 22) + 'H20V' + cy[0] + 'H' + x0 };
+  }
+
+  // ---- One small square travels the spine then the return path, once, if motion is welcome. ----
+  function addDot(d) {
+    if (dotPlayed || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    dotPlayed = true;
+    const dot = S('path', { class: 'dot', d: 'M0 -4.5L4.5 0L0 4.5L-4.5 0Z', opacity: 0, 'aria-hidden': 'true' }, svg);
+    const move = S('animateMotion', { path: d, dur: '12s', begin: 'indefinite', fill: 'freeze', calcMode: 'linear' }, dot);
+    const fade = S('animate', {
+      attributeName: 'opacity', values: '0;1;1;0', keyTimes: '0;0.02;0.97;1',
+      dur: '12s', begin: 'indefinite', fill: 'freeze',
+    }, dot);
+    move.beginElement();
+    fade.beginElement();
+  }
+
+  // ---- Highlight: hover or keyboard focus on a stage. ----
+  let active = null;
+  function setActive(g) {
+    if (active === g) return;
+    if (active) active.classList.remove('is-active');
+    active = g;
+    if (g) g.classList.add('is-active');
+    svg.classList.toggle('has-active', !!g);
+  }
+  svg.addEventListener('pointerover', function (e) { setActive(e.target.closest('.stage')); });
+  svg.addEventListener('pointerleave', function () { setActive(null); });
+  svg.addEventListener('focusin', function (e) { setActive(e.target.closest('.stage')); });
+  svg.addEventListener('focusout', function () { setActive(null); });
+
+  // Corner glows for the two terminal boxes: colour rises from a bottom corner and thins out before the type.
+  function defs() {
+    const d = S('defs', {}, svg);
+    [['glow-rose', 0, 'ff78b4', 0.45], ['glow-amber', 1, 'ffe1a1', 1]].forEach(function (g) {
+      const rg = S('radialGradient', { id: g[0], cx: g[1], cy: 1.1, r: 0.85, fx: g[1], fy: 1.1 }, d);
+      S('stop', { offset: 0, 'stop-color': '#' + g[2], 'stop-opacity': g[3] }, rg);
+      S('stop', { offset: 0.7, 'stop-color': '#' + g[2], 'stop-opacity': 0 }, rg);
+    });
+  }
+  function render() {
+    const vertical = window.innerWidth < CONFIG.breakpoint;
+    const w = Math.max(300, Math.round(wrap.clientWidth - 32));
+    const key = vertical ? 'v' + w : 'h';
+    if (key === lastKey) return;
+    lastKey = key;
+    active = null;
+    svg.classList.remove('has-active');
+    svg.replaceChildren();
+    meter = S('text', { class: 'meter', 'aria-hidden': 'true', x: 0, y: 0 }, svg);
+    defs();
+    const info = vertical ? buildV(w) : buildH();
+    meter.remove();
+    addDot(info.dotPath);
+  }
+
+  // Wait for the font so wrapping is measured with the real glyphs, but never block for long.
+  const fontsReady = Promise.race([
+    Promise.all([document.fonts.load('400 24px "Cormorant Garamond"'), document.fonts.load('400 11px "IBM Plex Mono"')]),
+    new Promise(function (r) { setTimeout(r, 2500); }),
+  ]).catch(function () {});
+  fontsReady.then(function () {
+    render();
+    new ResizeObserver(render).observe(wrap);
+  });
+})();
+</script>
+</body>
+</html>

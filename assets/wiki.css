@@ -1,0 +1,209 @@
+@import url("tab.css?v=1797843570");
+/* Lokhi wiki — Hairline Almanac (docs/Design.md). Tokens first; components use only these. */
+:root {
+  --ink: #111111;
+  --ink-muted: #666666;
+  --paper: #ffffff;
+  --wash: #f4f4f4;
+  --accent: #e2559a;
+  --bloom-rose: #ff78b4;
+  --bloom-blush: #ffb3c8;
+  --bloom-amber: #ffe1a1;
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --r-card: 28px;
+  --r-input: 14px;
+  --r-pill: 999px;
+  --hair: 1px solid var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font: 400 12px/1.7 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: pretty;
+  position: relative;
+}
+h1, h2, h3, p { margin: 0; font-weight: 400; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Page wash — bottom edge, behind everything. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 520px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 90% at 15% 110%, #ff78b4 0%, rgba(255,120,180,0) 70%),
+    radial-gradient(55% 80% at 60% 115%, #ffb3c8 0%, rgba(255,179,200,0) 70%),
+    radial-gradient(50% 90% at 95% 110%, #ffe1a1 0%, rgba(255,225,161,0) 70%);
+}
+
+.frame { max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 72px; }
+
+/* Header: 56px, one hairline, no shadow. */
+.top {
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: var(--hair);
+  background: var(--paper);
+  position: sticky; top: 0; z-index: 100;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+.wordmark { font: italic 400 26px/1 var(--serif); letter-spacing: 0; text-transform: none; display: inline-flex; align-items: center; gap: 12px; }
+.logo { height: 36px; width: auto; display: block; }
+.crumbs { font-size: 11px; letter-spacing: 0.12em; color: var(--ink-muted); }
+.crumbs a { color: var(--ink); }
+.crumbs a:hover { color: var(--accent); }
+
+/* Greeting: flex rule · diamond · line · diamond · flex rule. */
+.greeting { display: flex; align-items: center; gap: 20px; padding: 56px 0 44px; }
+.greeting .rule { flex: 1; height: 1px; background: var(--ink); }
+.diamond { width: 9px; height: 9px; background: var(--ink); transform: rotate(45deg); flex: none; }
+.display-xl {
+  font: 400 clamp(34px, 4.4vw, 56px)/1.1 var(--serif);
+  letter-spacing: 0; text-transform: none; text-wrap: balance; text-align: center;
+}
+.display-lg { font: 400 clamp(32px, 3vw, 44px)/1.05 var(--serif); letter-spacing: 0; text-transform: none; text-wrap: balance; }
+.display-sm { font: 400 22px/1.2 var(--serif); letter-spacing: 0; text-transform: none; }
+.verdict { font: italic 400 36px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.label { font-size: 12px; line-height: 1.4; letter-spacing: 0.1em; }
+.micro { font-size: 11px; line-height: 1.6; letter-spacing: 0.12em; }
+.muted { color: var(--ink-muted); }
+.prose { max-width: 46ch; }
+
+/* Grid: asymmetric, never three equal columns. */
+.grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 720px) {
+  .grid { grid-template-columns: 1.6fr 1fr; align-items: stretch; }
+  .grid .span-all { grid-column: 1 / -1; }
+}
+
+/* Card: 1px ink, radius 28, paper. */
+.card {
+  border: var(--hair);
+  border-radius: var(--r-card);
+  background: var(--paper);
+  padding: 28px;
+  display: flex; flex-direction: column; gap: 20px;
+  color: inherit;
+}
+.card-head { display: flex; justify-content: space-between; gap: 16px; }
+.card .push { margin-top: auto; }
+a.card:hover { color: inherit; }
+a.card:hover .go { background: var(--wash); }
+
+/* Bloom card — the one hero panel per screen. Gradient centres sit below the box. */
+.bloom {
+  background:
+    radial-gradient(80% 70% at 10% 100%, #ffa8cc 0%, rgba(255,168,204,0) 70%),
+    radial-gradient(70% 70% at 100% 100%, #ffe1a1 0%, rgba(255,225,161,0) 70%),
+    #fff;
+  min-height: 340px;
+}
+/* Corner glows cycle rose → amber → blush. */
+.glow-amber { background: radial-gradient(85% 75% at 100% 110%, #ffe1a1 0%, rgba(255,225,161,0) 70%), #fff; }
+.glow-rose  { background: radial-gradient(85% 75% at 0% 110%, rgba(255,120,180,0.45) 0%, rgba(255,120,180,0) 70%), #fff; }
+.glow-blush { background: radial-gradient(85% 75% at 100% 110%, rgba(255,179,200,0.7) 0%, rgba(255,179,200,0) 70%), #fff; }
+
+/* Ghost "button" affordance inside a linked card. */
+.go {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  border: var(--hair); border-radius: var(--r-pill);
+  padding: 11px 16px; background: var(--paper);
+  font-size: 11px; line-height: 1.6; letter-spacing: 0.12em;
+  transition: background 160ms ease-out;
+}
+.go:hover { background: var(--wash); }
+.icon {
+  width: 18px; height: 18px; background: currentColor; flex: none;
+  -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat;
+}
+.i-arrow { --src: url("icons/arrow-right.svg"); }
+.i-file { --src: url("icons/file-text.svg"); }
+.i-user { --src: url("icons/user.svg"); }
+.i-trend { --src: url("icons/trending-up.svg"); }
+
+.chip {
+  display: inline-block; border: var(--hair); border-radius: var(--r-pill);
+  padding: 5px 12px; font-size: 11px; line-height: 1.6; letter-spacing: 0.12em; background: var(--paper);
+}
+
+/* List rows — the quiet layer. Plain paper, no glow. */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 56px 0 20px; }
+.display-md { font: 400 28px/1.1 var(--serif); letter-spacing: 0; text-transform: none; }
+.rows { display: grid; gap: 12px; }
+.row {
+  display: flex; align-items: center; gap: 16px;
+  border: var(--hair); border-radius: var(--r-pill); padding: 18px 24px;
+  background: var(--paper); transition: background 160ms ease-out;
+}
+.row:hover { background: var(--wash); color: inherit; }
+.row .text { flex: 1; }
+.row .tick { width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); flex: none; }
+.row.empty { border-style: dashed; color: var(--ink-muted); }
+.row.empty:hover { background: var(--paper); }
+
+/* Placeholder page. */
+.page-head { padding: 56px 0 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 40px 0; }
+.empty-state .line { display: flex; align-items: center; gap: 16px; width: 100%; }
+.empty-state .line i.rule { flex: 1; height: 1px; background: var(--ink); }
+.empty-state .go { align-self: center; }
+
+footer { margin-top: 56px; display: flex; gap: 16px; justify-content: space-between; padding-top: 16px; color: var(--ink-muted); font-size: 11px; letter-spacing: 0.12em; }
+
+/* Entry: fade + 12px rise, 220ms, stagger 60ms. */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 220ms ease-out both; }
+.rise:nth-child(2) { animation-delay: 60ms; }
+.rise:nth-child(3) { animation-delay: 120ms; }
+.rise:nth-child(4) { animation-delay: 180ms; }
+.rise:nth-child(5) { animation-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation-name: fade; transform: none; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Second row of cards flips the proportions so the grid never reads as a table. */
+.grid + .grid { margin-top: 24px; }
+@media (min-width: 720px) { .grid.flip { grid-template-columns: 1fr 1.6fr; } }
+
+/* Section pages with an index in the left panel. */
+.with-side { display: grid; gap: 32px; grid-template-columns: 1fr; padding-top: 40px; }
+@media (min-width: 900px) { .with-side { grid-template-columns: 260px minmax(0, 1fr); align-items: start; } }
+.side { border: var(--hair); border-radius: var(--r-card); background: var(--paper); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 900px) { .side { position: sticky; top: 80px; } }
+.side .rows { gap: 8px; }
+.side .row { padding: 12px 18px; }
+.side .row[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.side .row[aria-current="page"] .muted { color: var(--paper); }
+.side .row[aria-current="page"] .tick { background: var(--paper); }
+.main-col { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.embed { border: var(--hair); border-radius: var(--r-card); overflow: hidden; background: var(--paper); }
+.embed iframe { display: block; width: 100%; height: 78dvh; min-height: 520px; border: 0; }
+
+/* Case-study switcher: pill buttons along the top; the current one is ink on paper inverted. */
+.tabs-top { display: flex; flex-wrap: wrap; gap: 12px; padding: 32px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* The embedded project flows with the page: the frame is sized to its content by a small script on the page.
+   The height here is only the fallback before that runs (or without JS). */
+.fullscreen { width: 100%; margin-top: 24px; background: var(--paper); }
+.fullscreen iframe { display: block; width: 100%; height: 80dvh; border: 0; overflow: hidden; }
+
+/* Phones: keep the header on one line. The logo mark stays, the wordmark text and long crumbs give way. */
+.top { gap: 12px; }
+.crumbs { min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { .wordmark span { display: none; } }

@@ -1,0 +1,1035 @@
+date,bank,dir,amount,net,flow,category,who,party,group,ac,interest,trip,place,note,channel,conf,balance
+2026-01-01,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,108000.64
+2026-01-01,PNB,out,359.68,359.68,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,6058.71
+2026-01-01,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,31058.71
+2026-01-01,PNB,out,799.0,799.0,expense,people,Bhuvan P,Bhuvan P,,,,,,UPI to a person,UPI,guess,30259.71
+2026-01-01,PNB,out,700.0,700.0,expense,shops,Touch Me,,,,,,,Shop QR / merchant handle,UPI,guess,29559.71
+2026-01-01,PNB,out,1750.0,1750.0,expense,shops,Nadeem K,,,,,,,Shop QR / merchant handle,UPI,guess,27809.71
+2026-01-01,PNB,out,150.0,150.0,expense,shops,Agrawal,,,,,,,Shop QR / merchant handle,UPI,guess,27659.71
+2026-01-01,PNB,out,55.0,55.0,expense,people,Anvi,Anvi,,,,,,UPI to a person,UPI,guess,27604.71
+2026-01-01,PNB,out,799.0,0.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,26805.71
+2026-01-02,PNB,out,515.0,515.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,26290.71
+2026-01-03,PNB,out,177.0,177.0,expense,fees,PNB,,,,,,,Debit-card annual fee,Bank,sure,26113.71
+2026-01-03,PNB,out,204.0,204.0,expense,people,Charu Z,Charu Z,,,,,,UPI to a person,UPI,guess,25909.71
+2026-01-04,PNB,in,183.0,183.0,income,received,Paytm pa,Paytm pa,,,,,,UPI in,UPI,guess,26092.71
+2026-01-04,PNB,out,838.33,838.33,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,25254.38
+2026-01-06,PNB,out,17.7,17.7,expense,fees,PNB,,,,,,,SMS charge,Bank,sure,25236.68
+2026-01-06,PNB,out,600.0,600.0,expense,online-shopping,Dev,,,,,,,Online checkout,UPI,guess,24636.68
+2026-01-06,PNB,in,600.0,600.0,income,received,Dev,Dev,,,,,,UPI in,UPI,guess,25236.68
+2026-01-06,PNB,out,12000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,13236.68
+2026-01-06,PNB,out,600.0,600.0,expense,online-shopping,Dev,,,,,,,Online checkout,UPI,guess,12636.68
+2026-01-06,PNB,in,300.0,300.0,income,received,Trisha,Trisha,,,,,,UPI in,UPI,guess,12936.68
+2026-01-07,PNB,out,500.0,500.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,12436.68
+2026-01-07,PNB,out,385.0,385.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,12051.68
+2026-01-07,PNB,out,800.0,800.0,expense,shops,Arshad C,,,,,,,Shop QR / merchant handle,UPI,guess,11251.68
+2026-01-08,PNB,out,1064.19,1064.19,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,10187.49
+2026-01-08,PNB,out,740.0,740.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,9447.49
+2026-01-09,PNB,out,539.75,539.75,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,8907.74
+2026-01-09,PNB,in,539.75,539.75,income,refunds,Google I,,,,,,,Refund / cashback,UPI,likely,9447.49
+2026-01-09,PNB,out,539.75,539.75,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,8907.74
+2026-01-09,PNB,out,553.0,553.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,8354.74
+2026-01-09,PNB,out,192.0,192.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,8162.74
+2026-01-10,PNB,out,46.0,46.0,expense,people,Yuvan C,Yuvan C,,,,,,UPI to a person,UPI,guess,8116.74
+2026-01-10,PNB,out,1000.0,1000.0,expense,shops,Rifat Ja,,,,,,,Shop QR / merchant handle,UPI,guess,7116.74
+2026-01-10,PNB,out,700.0,700.0,expense,shops,Eshaan,,,,,,,Shop QR / merchant handle,UPI,guess,6416.74
+2026-01-10,PNB,out,515.0,515.0,expense,shops,Chadhas,,,,,,,Shop QR / merchant handle,UPI,guess,5901.74
+2026-01-11,PNB,out,3022.0,3022.0,expense,online-shopping,Courier,,,,,,,UPI payment,UPI,likely,2879.74
+2026-01-11,PNB,out,800.0,800.0,expense,people,Eklavya,Eklavya,,,,,,UPI to a person,UPI,guess,2079.74
+2026-01-12,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,103000.64
+2026-01-12,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,7079.74
+2026-01-13,SBI,out,5000.0,5000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,98000.64
+2026-01-13,PNB,out,358.0,358.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,6721.74
+2026-01-13,PNB,out,178.0,178.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,6543.74
+2026-01-13,PNB,out,149.0,149.0,expense,groceries,Zepto,,,,,,,UPI payment,UPI,likely,6394.74
+2026-01-13,PNB,out,1682.0,1682.0,expense,shops,Mahadev,,,,,,,Shop QR / merchant handle,UPI,guess,4712.74
+2026-01-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,88000.64
+2026-01-15,PNB,out,625.2,625.2,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,4087.54
+2026-01-15,PNB,out,359.0,359.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3728.54
+2026-01-16,PNB,out,1000.0,1000.0,expense,shops,Osama Sh,,,,,,,Shop QR / merchant handle,UPI,guess,2728.54
+2026-01-17,PNB,out,9.0,9.0,expense,apps,Creator,,,,,,,UPI payment,UPI,likely,2719.54
+2026-01-17,PNB,out,169.0,169.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2550.54
+2026-01-18,PNB,out,189.0,189.0,expense,bills,Jio recharge,,,,,,,UPI payment,UPI,likely,2361.54
+2026-01-18,PNB,out,500.0,500.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,1861.54
+2026-01-18,PNB,out,999.0,999.0,expense,people,Cyrus S,Cyrus S,,,,,,UPI to a person,UPI,guess,862.54
+2026-01-19,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,83000.64
+2026-01-19,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5862.54
+2026-01-19,PNB,out,2370.0,2370.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,3492.54
+2026-01-19,PNB,out,2530.0,2530.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,962.54
+2026-01-20,PNB,out,500.0,500.0,expense,shops,Mo Iqbal,,,,,,,Shop QR / merchant handle,UPI,guess,462.54
+2026-01-21,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,78000.64
+2026-01-21,PNB,out,109.76,109.76,expense,food,Magicpin,,,,,,,UPI payment,UPI,likely,352.78
+2026-01-21,PNB,out,295.25,295.25,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,57.53
+2026-01-21,PNB,in,25.0,0.0,income,received,Chaya K,Chaya K,,,,,,UPI in,UPI,guess,82.53
+2026-01-21,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5082.53
+2026-01-22,PNB,out,489.78,489.78,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,4592.75
+2026-01-22,PNB,out,233.0,233.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,4359.75
+2026-01-23,SBI,out,5000.0,5000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,73000.64
+2026-01-23,PNB,out,853.0,853.0,expense,people,Jhanvi,Jhanvi,,,,,,UPI to a person,UPI,guess,3506.75
+2026-01-23,PNB,out,703.82,703.82,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,2802.93
+2026-01-23,PNB,in,200.0,200.0,income,received,Farhan S,Farhan S,,,,,,UPI in,UPI,guess,3002.93
+2026-01-25,PNB,out,140.0,140.0,expense,people,Pihu,Pihu,,,,,,UPI to a person,UPI,guess,2862.93
+2026-01-26,PNB,out,58.0,58.0,expense,people,Gagan M,Gagan M,,,,,,UPI to a person,UPI,guess,2804.93
+2026-01-27,PNB,out,476.82,476.82,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,2328.11
+2026-01-28,SBI,in,56959.0,56959.0,income,pension,Pension,,,,,,,Jan 2026,Pension,sure,129959.64
+2026-01-28,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,104959.64
+2026-01-28,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,27328.11
+2026-01-30,PNB,out,993.0,993.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,26335.11
+2026-01-30,PNB,in,40.0,40.0,income,received,PayU,PayU,,,,,,UPI in,UPI,guess,26375.11
+2026-01-30,PNB,out,743.3,743.3,expense,groceries,Reliance,,,,,,,UPI payment,UPI,likely,25631.81
+2026-01-30,PNB,in,28.0,28.0,income,received,PayU,PayU,,,,,,UPI in,UPI,guess,25659.81
+2026-01-30,PNB,out,304.38,304.38,expense,food,Magicpin,,,,,,,UPI payment,UPI,likely,25355.43
+2026-01-31,PNB,out,10000.0,10000.0,expense,people,Laksh S,Laksh S,,,,,,UPI to a person,UPI,guess,15355.43
+2026-02-01,PNB,out,344.15,344.15,expense,food,Magicpin,,,,,,,UPI payment,UPI,likely,15011.28
+2026-02-02,SBI,out,5360.0,5360.0,expense,home,Bhairav Residency,,,,,,,IMPS · “Transfer”,IMPS,likely,99599.64
+2026-02-03,SBI,in,25000.0,25000.0,income,borrowed,Meera,Meera,Children,,,,,IMPS · “Borrowed”,IMPS,likely,124599.64
+2026-02-03,PNB,out,287.52,287.52,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,14723.76
+2026-02-03,PNB,out,8000.0,8000.0,expense,people,Lakshya,Lakshya,,,,,,UPI to a person,UPI,guess,6723.76
+2026-02-04,SBI,in,25000.0,25000.0,income,borrowed,Meera,Meera,Children,,,,,IMPS · “Borrowed”,IMPS,likely,149599.64
+2026-02-04,PNB,out,440.0,440.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,6283.76
+2026-02-05,PNB,out,178.0,178.0,expense,people,Fiza K,Fiza K,,,,,,UPI to a person,UPI,guess,6105.76
+2026-02-06,PNB,out,671.0,671.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,5434.76
+2026-02-06,PNB,out,2320.0,2320.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,3114.76
+2026-02-06,PNB,out,1501.0,1501.0,expense,online-shopping,Ajio,,,,,,,UPI payment,UPI,likely,1613.76
+2026-02-06,PNB,out,100.0,100.0,expense,shops,Kapil Ku,,,,,,,Shop QR / merchant handle,UPI,guess,1513.76
+2026-02-06,PNB,out,333.0,333.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1180.76
+2026-02-06,PNB,out,500.0,500.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,680.76
+2026-02-07,PNB,out,250.0,250.0,expense,people,Ishaan,Ishaan,,,,,,UPI to a person,UPI,guess,430.76
+2026-02-08,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,144599.64
+2026-02-08,PNB,out,272.0,272.0,expense,shops,Vinod Ku,,,,,,,Shop QR / merchant handle,UPI,guess,158.76
+2026-02-08,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5158.76
+2026-02-08,PNB,out,1100.0,1075.0,expense,people,Chaya K,Chaya K,,,,,,UPI to a person,UPI,guess,4058.76
+2026-02-08,PNB,out,993.0,993.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3065.76
+2026-02-09,PNB,out,270.0,270.0,expense,shops,Abs Xero,,,,,,,Shop QR / merchant handle,UPI,guess,2795.76
+2026-02-11,PNB,out,671.0,671.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,2124.76
+2026-02-11,PNB,out,227.55,227.55,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,1897.21
+2026-02-11,PNB,in,689.0,689.0,income,refunds,Ajio,,,,,,,Refund / cashback,UPI,likely,2586.21
+2026-02-11,PNB,in,783.0,783.0,income,refunds,Ajio,,,,,,,Refund / cashback,UPI,likely,3369.21
+2026-02-11,PNB,out,445.01,445.01,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,2924.2
+2026-02-12,PNB,out,500.0,500.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,2424.2
+2026-02-13,PNB,out,980.01,980.01,expense,clothes,Demifine,,,,,,,UPI payment,UPI,likely,1444.19
+2026-02-14,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,119599.64
+2026-02-14,SBI,out,10000.0,10000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,109599.64
+2026-02-14,SBI,out,10000.0,10000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,99599.64
+2026-02-14,PNB,out,298.07,298.07,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,1146.12
+2026-02-14,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,26146.12
+2026-02-14,PNB,out,439.85,439.85,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,25706.27
+2026-02-14,PNB,out,947.0,947.0,expense,online-shopping,Courier,,,,,,,UPI payment,UPI,likely,24759.27
+2026-02-14,PNB,out,260.0,260.0,expense,shops,Market P,,,,,,,Shop QR / merchant handle,UPI,guess,24499.27
+2026-02-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,89599.64
+2026-02-15,PNB,out,899.1,899.1,expense,online-shopping,Sanfe,,,,,,,Online checkout,UPI,guess,23600.17
+2026-02-15,PNB,out,2520.0,2520.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,21080.17
+2026-02-15,PNB,out,1500.0,1500.0,expense,people,Saanvi S,Saanvi S,,,,,,UPI to a person,UPI,guess,19580.17
+2026-02-15,PNB,out,995.0,995.0,expense,shops,Aaa Mega,,,,,,,Shop QR / merchant handle,UPI,guess,18585.17
+2026-02-15,PNB,out,1445.6,1445.6,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,17139.57
+2026-02-15,PNB,in,454.89,454.89,income,received,Dslr Tec,Dslr Tec,,,,,,UPI in,UPI,guess,17594.46
+2026-02-16,PNB,out,1298.0,1298.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,16296.46
+2026-02-16,PNB,out,339.0,339.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,15957.46
+2026-02-16,PNB,out,5000.0,2726.0,expense,people,Uday,Uday,,,,,,UPI to a person,UPI,guess,10957.46
+2026-02-16,PNB,in,200.0,200.0,income,received,PayU,PayU,,,,,,UPI in,UPI,guess,11157.46
+2026-02-17,PNB,out,544.0,544.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10613.46
+2026-02-17,PNB,out,252.0,252.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10361.46
+2026-02-17,PNB,out,650.0,650.0,expense,shops,Vilayat,,,,,,,Shop QR / merchant handle,UPI,guess,9711.46
+2026-02-17,PNB,out,799.0,799.0,expense,clothes,Shoe Kra,,,,,,,UPI payment,UPI,likely,8912.46
+2026-02-18,SBI,out,236.0,236.0,expense,fees,SBI,,,,,,,Debit-card annual fee,Bank,sure,89363.64
+2026-02-18,PNB,out,124.0,124.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,8788.46
+2026-02-18,PNB,out,184.0,184.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,8604.46
+2026-02-19,PNB,out,470.51,470.51,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,8133.95
+2026-02-19,PNB,out,5000.0,5000.0,expense,people,Mohan C,Mohan C,,,,,,UPI to a person,UPI,guess,3133.95
+2026-02-19,PNB,out,2000.0,2000.0,expense,people,Esha A,Esha A,,,,,,UPI to a person,UPI,guess,1133.95
+2026-02-19,PNB,out,899.0,899.0,expense,bills,Jio recharge,,,,,,,UPI payment,UPI,likely,234.95
+2026-02-19,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10234.95
+2026-02-20,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,79363.64
+2026-02-20,PNB,out,519.0,519.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,9715.95
+2026-02-20,PNB,in,519.0,519.0,income,refunds,Flipkart,,,,,,,Refund / cashback,UPI,likely,10234.95
+2026-02-20,PNB,out,525.0,525.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,9709.95
+2026-02-20,PNB,out,199.0,199.0,expense,health,Medika O,,,,,,,UPI payment,UPI,likely,9510.95
+2026-02-20,PNB,in,1100.0,1100.0,income,received,Kavya,Kavya,,,,,,UPI in,UPI,guess,10610.95
+2026-02-20,PNB,in,12000.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,22610.95
+2026-02-20,PNB,out,400.0,400.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,22210.95
+2026-02-22,PNB,out,165.0,165.0,expense,shops,Alauddin,,,,,,,Shop QR / merchant handle,UPI,guess,22045.95
+2026-02-24,PNB,out,800.0,800.0,expense,people,Harsh P,Harsh P,,,,,,UPI to a person,UPI,guess,21245.95
+2026-02-25,SBI,in,56959.0,56959.0,income,pension,Pension,,,,,,,Feb 2026,Pension,sure,136322.64
+2026-02-25,PNB,out,850.0,850.0,expense,people,Diya V,Diya V,,,,,,UPI to a person,UPI,guess,20395.95
+2026-02-25,PNB,out,50.0,50.0,expense,people,Diya V,Diya V,,,,,,UPI to a person,UPI,guess,20345.95
+2026-02-26,PNB,out,340.0,340.0,expense,shops,Man Mand,,,,,,,Shop QR / merchant handle,UPI,guess,20005.95
+2026-02-26,PNB,out,160.0,160.0,expense,shops,Man Mand,,,,,,,Shop QR / merchant handle,UPI,guess,19845.95
+2026-02-26,PNB,out,452.0,452.0,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,19393.95
+2026-02-27,PNB,out,6000.0,0.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,13393.95
+2026-02-28,PNB,out,175.0,175.0,expense,people,Utkarsh,Utkarsh,,,,,,UPI to a person,UPI,guess,13218.95
+2026-02-28,PNB,out,5660.0,5660.0,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,7558.95
+2026-02-28,PNB,out,145.0,145.0,expense,shops,Agrawal,,,,,,,Shop QR / merchant handle,UPI,guess,7413.95
+2026-03-01,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,111322.64
+2026-03-01,PNB,out,700.0,700.0,expense,people,Mr Lalit,Mr Lalit,,,,,,UPI to a person,UPI,guess,6713.95
+2026-03-01,PNB,in,225.0,225.0,income,interest,PNB,,,,,,,Interest 01-12 → 28-02,Bank,sure,6938.95
+2026-03-01,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,31938.95
+2026-03-01,PNB,out,7500.0,7500.0,expense,shops,Being Ce,,,,,,,Shop QR / merchant handle,UPI,guess,24438.95
+2026-03-01,PNB,out,1296.0,1296.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,23142.95
+2026-03-02,PNB,in,7500.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,30642.95
+2026-03-02,PNB,out,371.0,371.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,30271.95
+2026-03-02,PNB,out,457.18,457.18,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,29814.77
+2026-03-02,PNB,out,1097.0,1097.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,28717.77
+2026-03-02,PNB,out,399.0,399.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,28318.77
+2026-03-02,PNB,out,1150.0,1150.0,expense,shops,Anmol Fa,,,,,,,Shop QR / merchant handle,UPI,guess,27168.77
+2026-03-02,PNB,out,798.0,798.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,26370.77
+2026-03-02,PNB,out,269.14,269.14,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,26101.63
+2026-03-02,PNB,out,448.72,448.72,expense,food,Samast T,,,,,,,UPI payment,UPI,likely,25652.91
+2026-03-03,PNB,out,250.0,250.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,25402.91
+2026-03-03,PNB,out,114.0,114.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,25288.91
+2026-03-04,PNB,in,3000.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,28288.91
+2026-03-04,PNB,out,3000.0,3000.0,expense,people,Bkid0000,Bkid0000,,,,,,UPI to a person,UPI,guess,25288.91
+2026-03-04,PNB,in,5100.0,5100.0,income,received,Parth D,Parth D,,,,,,UPI in,UPI,guess,30388.91
+2026-03-04,PNB,out,2.0,2.0,expense,apps,Google P,,,,,,,UPI payment,UPI,likely,30386.91
+2026-03-04,PNB,in,2.0,2.0,income,refunds,Google P,,,,,,,Refund / cashback,UPI,likely,30388.91
+2026-03-05,PNB,out,900.0,0.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,29488.91
+2026-03-05,PNB,out,9000.0,9000.0,expense,people,Laksh S,Laksh S,,,,,,UPI to a person,UPI,guess,20488.91
+2026-03-05,PNB,in,5000.0,5000.0,income,received,Navya,Navya,,,,,,UPI in,UPI,guess,25488.91
+2026-03-06,SBI,in,10000.0,10000.0,pass,seva,Meera,,,,,,,IMPS · “Family” · sent to her to give on,IMPS,sure,121322.64
+2026-03-06,PNB,in,500.0,500.0,income,received,Naveen,Naveen,,,,,,UPI in,UPI,guess,25988.91
+2026-03-08,SBI,out,10000.0,10000.0,expense,cash,Patara Pata,,,,,punjab,Patara,Cash from ATM,ATM,sure,111322.64
+2026-03-08,SBI,out,10000.0,10000.0,expense,cash,Patara Pata,,,,,punjab,Patara,Cash from ATM,ATM,sure,101322.64
+2026-03-08,PNB,in,1100.0,1100.0,income,received,Ojas,Ojas,,,,,,UPI in,UPI,guess,27088.91
+2026-03-08,PNB,out,10000.0,10000.0,expense,cash,Patara,,,,,punjab,Patara,Cash from ATM,ATM,sure,17088.91
+2026-03-08,PNB,out,10000.0,10000.0,expense,cash,Patara,,,,,punjab,Patara,Cash from ATM,ATM,sure,7088.91
+2026-03-10,PNB,out,6000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,1088.91
+2026-03-12,PNB,out,300.0,300.0,expense,people,Inaya K,Inaya K,,,,,,UPI to a person,UPI,guess,788.91
+2026-03-12,PNB,out,349.0,349.0,expense,bills,Jio recharge,,,,,,,UPI payment,UPI,likely,439.91
+2026-03-14,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,91322.64
+2026-03-14,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10439.91
+2026-03-14,PNB,in,2500.0,2500.0,income,received,Parth D,Parth D,,,,,,UPI in,UPI,guess,12939.91
+2026-03-14,PNB,out,299.0,299.0,expense,shops,Dotpe,,,,,,,Shop QR / merchant handle,UPI,guess,12640.91
+2026-03-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,81322.64
+2026-03-15,PNB,out,10.0,10.0,expense,people,Uma,Uma,,,,,,UPI to a person,UPI,guess,12630.91
+2026-03-15,PNB,out,1000.0,1000.0,expense,people,Uma,Uma,,,,,,UPI to a person,UPI,guess,11630.91
+2026-03-17,PNB,out,1800.0,1800.0,expense,people,Manya B,Manya B,,,,,,UPI to a person,UPI,guess,9830.91
+2026-03-17,PNB,out,912.5,912.5,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,8918.41
+2026-03-17,PNB,out,2350.0,2350.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,6568.41
+2026-03-18,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,71322.64
+2026-03-18,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,16568.41
+2026-03-18,PNB,out,650.0,650.0,expense,people,Arjun,Arjun,,,,,,UPI to a person,UPI,guess,15918.41
+2026-03-22,PNB,out,2520.0,2520.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,13398.41
+2026-03-22,PNB,out,178.0,178.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,13220.41
+2026-03-22,PNB,in,178.0,178.0,income,refunds,Google I,,,,,,,Refund / cashback,UPI,likely,13398.41
+2026-03-23,PNB,out,374.0,374.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,13024.41
+2026-03-24,PNB,out,2000.0,2000.0,expense,people,Uma,Uma,,,,,,UPI to a person,UPI,guess,11024.41
+2026-03-24,PNB,out,226.0,226.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,10798.41
+2026-03-25,SBI,in,705.0,705.0,income,interest,SBI,,,,,,,Savings interest,Bank,sure,72027.64
+2026-03-25,PNB,out,400.0,400.0,expense,people,Kairav,Kairav,,,,,,UPI to a person,UPI,guess,10398.41
+2026-03-27,PNB,out,5000.0,699.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,5398.41
+2026-03-30,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,62027.64
+2026-03-30,PNB,out,1000.0,1000.0,expense,people,Uma,Uma,,,,,,UPI to a person,UPI,guess,4398.41
+2026-03-30,PNB,out,2000.0,2000.0,expense,people,Amaya,Amaya,,,,,,UPI to a person,UPI,guess,2398.41
+2026-03-30,PNB,out,1500.0,1500.0,expense,shops,Anurag G,,,,,,,Shop QR / merchant handle,UPI,guess,898.41
+2026-03-30,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10898.41
+2026-03-31,SBI,out,5000.0,5000.0,expense,cash,Punjab Sind Bank Kapu,,,,,punjab,Kapurthala,Cash from ATM,ATM,sure,57027.64
+2026-03-31,PNB,out,5000.0,5000.0,pass,seva,Punjab Sind Bank,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,5898.41
+2026-04-02,SBI,in,56959.0,56959.0,income,pension,Pension,,,,,,,Mar 2026,Pension,sure,113986.64
+2026-04-02,PNB,out,13.0,13.0,expense,shops,Tahir Sh,,,,,,,Shop QR / merchant handle,UPI,guess,5885.41
+2026-04-03,PNB,out,744.0,744.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,5141.41
+2026-04-03,PNB,out,389.0,389.0,expense,groceries,Amazon Grocery,,,,,,,UPI payment,UPI,likely,4752.41
+2026-04-03,PNB,out,2000.0,2000.0,expense,people,Jai,Jai,,,,,,UPI to a person,UPI,guess,2752.41
+2026-04-03,PNB,out,70.0,70.0,expense,people,Jai,Jai,,,,,,UPI to a person,UPI,guess,2682.41
+2026-04-03,PNB,out,1260.0,1260.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,1422.41
+2026-04-04,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,88986.64
+2026-04-04,SBI,out,5360.0,5360.0,expense,home,Bhairav Residency,,,,,,,IMPS · “Bill Pay”,IMPS,likely,83626.64
+2026-04-04,PNB,out,631.11,631.11,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,791.3
+2026-04-04,PNB,out,388.0,388.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,403.3
+2026-04-04,PNB,out,237.0,237.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,166.3
+2026-04-04,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,25166.3
+2026-04-04,PNB,out,400.0,400.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,24766.3
+2026-04-04,PNB,in,100.0,100.0,income,refunds,Meesho,,,,,,,Refund / cashback,UPI,likely,24866.3
+2026-04-04,PNB,out,213.0,213.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,24653.3
+2026-04-04,PNB,out,311.0,311.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,24342.3
+2026-04-04,PNB,out,5160.0,5160.0,expense,groceries,Sna Milk,,,,,,,UPI payment,UPI,likely,19182.3
+2026-04-04,PNB,in,5530.0,5530.0,income,other-credit,PNB,,,,,,,Bank adjustment (RCRADJ) — purpose unclear,Bank,guess,24712.3
+2026-04-04,PNB,out,1850.0,1850.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,22862.3
+2026-04-04,PNB,out,219.0,219.0,expense,apps,Google P,,,,,,,UPI payment,UPI,likely,22643.3
+2026-04-05,PNB,out,492.0,492.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,22151.3
+2026-04-05,PNB,out,1034.0,1034.0,expense,groceries,Amazon Grocery,,,,,,,UPI payment,UPI,likely,21117.3
+2026-04-05,PNB,out,273.0,273.0,expense,people,Diya V,Diya V,,,,,,UPI to a person,UPI,guess,20844.3
+2026-04-06,PNB,out,1003.0,1003.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,19841.3
+2026-04-06,PNB,out,300.0,300.0,expense,shops,Surat Si,,,,,,,Shop QR / merchant handle,UPI,guess,19541.3
+2026-04-06,PNB,out,500.0,500.0,expense,people,Shree Sa,Shree Sa,,,,,,UPI to a person,UPI,guess,19041.3
+2026-04-06,PNB,in,500.0,0.0,income,received,Pooja,Pooja,,,,,,UPI in,UPI,guess,19541.3
+2026-04-07,PNB,out,160.0,160.0,expense,people,Hira S,Hira S,,,,,,UPI to a person,UPI,guess,19381.3
+2026-04-08,PNB,out,531.0,531.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,18850.3
+2026-04-08,PNB,out,1600.0,1600.0,expense,people,Amaya,Amaya,,,,,,UPI to a person,UPI,guess,17250.3
+2026-04-08,PNB,out,198.0,198.0,expense,people,Heer N,Heer N,,,,,,UPI to a person,UPI,guess,17052.3
+2026-04-08,PNB,out,173.75,173.75,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,16878.55
+2026-04-09,SBI,out,10000.0,10000.0,expense,cash,Mira Road East Naya Than,,,,,,,Cash from ATM,ATM,sure,73626.64
+2026-04-09,PNB,out,234.0,234.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,16644.55
+2026-04-09,PNB,out,1475.0,1475.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,15169.55
+2026-04-09,PNB,out,695.0,695.0,expense,shops,Aaa Mega,,,,,,,Shop QR / merchant handle,UPI,guess,14474.55
+2026-04-10,PNB,out,504.33,504.33,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,13970.22
+2026-04-10,PNB,out,401.0,401.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,13569.22
+2026-04-10,PNB,out,60.0,60.0,expense,people,O Womani,O Womani,,,,,,UPI to a person,UPI,guess,13509.22
+2026-04-10,PNB,out,341.0,341.0,expense,people,Eshal M,Eshal M,,,,,,UPI to a person,UPI,guess,13168.22
+2026-04-11,PNB,out,17.7,17.7,expense,fees,PNB,,,,,,,SMS charge,Bank,sure,13150.52
+2026-04-11,PNB,out,1460.0,1460.0,expense,people,Family K,Family K,,,,,,UPI to a person,UPI,guess,11690.52
+2026-04-11,PNB,out,280.0,280.0,expense,people,Bela,Bela,,,,,,UPI to a person,UPI,guess,11410.52
+2026-04-11,PNB,out,280.0,280.0,expense,people,Rohan,Rohan,,,,,,UPI to a person,UPI,guess,11130.52
+2026-04-12,PNB,out,610.0,610.0,expense,shops,Godwa,,,,,,,Shop QR / merchant handle,UPI,guess,10520.52
+2026-04-12,PNB,in,1500.0,1500.0,income,received,Darsh V,Darsh V,,,,,,UPI in,UPI,guess,12020.52
+2026-04-13,PNB,out,550.0,550.0,expense,shops,Godwa,,,,,,,Shop QR / merchant handle,UPI,guess,11470.52
+2026-04-13,PNB,out,300.0,300.0,expense,people,Garv,Garv,,,,,,UPI to a person,UPI,guess,11170.52
+2026-04-13,PNB,out,239.94,239.94,expense,travel,Uber,,,,,,,UPI payment,UPI,likely,10930.58
+2026-04-14,PNB,out,719.0,719.0,expense,shops,Deepak V,,,,,,,Shop QR / merchant handle,UPI,guess,10211.58
+2026-04-14,PNB,out,1470.0,1470.0,expense,people,Family K,Family K,,,,,,UPI to a person,UPI,guess,8741.58
+2026-04-14,PNB,out,700.0,700.0,expense,people,Oviya,Oviya,,,,,,UPI to a person,UPI,guess,8041.58
+2026-04-14,PNB,out,700.0,700.0,expense,people,Oviya,Oviya,,,,,,UPI to a person,UPI,guess,7341.58
+2026-04-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,63626.64
+2026-04-15,PNB,out,589.83,589.83,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,6751.75
+2026-04-15,PNB,out,910.0,910.0,expense,people,Family K,Family K,,,,,,UPI to a person,UPI,guess,5841.75
+2026-04-15,PNB,out,173.0,173.0,expense,people,Zara S,Zara S,,,,,,UPI to a person,UPI,guess,5668.75
+2026-04-16,SBI,out,5360.0,5360.0,expense,home,Bhairav Residency,,,,,,,IMPS · “Bill Pay”,IMPS,likely,58266.64
+2026-04-19,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,48266.64
+2026-04-19,PNB,out,1410.0,1410.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,4258.75
+2026-04-19,PNB,out,162.0,162.0,expense,shops,Love Loc,,,,,,,Shop QR / merchant handle,UPI,guess,4096.75
+2026-04-19,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,14096.75
+2026-04-19,PNB,out,6000.0,6000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,8096.75
+2026-04-20,PNB,out,500.0,500.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,7596.75
+2026-04-21,PNB,out,333.86,333.86,expense,food,Magicpin,,,,,,,UPI payment,UPI,likely,7262.89
+2026-04-23,PNB,out,500.0,500.0,expense,people,Lakshya,Lakshya,,,,,,UPI to a person,UPI,guess,6762.89
+2026-04-23,PNB,out,70.0,70.0,expense,people,Mr Ila,Mr Ila,,,,,,UPI to a person,UPI,guess,6692.89
+2026-04-24,PNB,out,707.0,707.0,expense,people,Bani S,Bani S,,,,,,UPI to a person,UPI,guess,5985.89
+2026-04-24,PNB,out,275.0,275.0,expense,shops,Love Loc,,,,,,,Shop QR / merchant handle,UPI,guess,5710.89
+2026-04-24,PNB,out,1500.0,1500.0,expense,people,Falak K,Falak K,,,,,,UPI to a person,UPI,guess,4210.89
+2026-04-25,PNB,out,465.51,465.51,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,3745.38
+2026-04-26,PNB,out,1285.0,1285.0,expense,groceries,Jiomart,,,,,,,UPI payment,UPI,likely,2460.38
+2026-04-26,PNB,out,937.0,937.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,1523.38
+2026-04-27,SBI,in,56959.0,56959.0,income,pension,Pension,,,,,,,Apr 2026,Pension,sure,105225.64
+2026-04-27,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,95225.64
+2026-04-27,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,11523.38
+2026-04-27,PNB,out,2520.0,2520.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,9003.38
+2026-04-27,PNB,out,1596.0,1596.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,7407.38
+2026-04-27,PNB,out,2000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,5407.38
+2026-04-29,SBI,out,20000.0,20000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,75225.64
+2026-04-29,PNB,out,2274.0,2274.0,expense,people,Uday,Uday,,,,,,UPI to a person,UPI,guess,3133.38
+2026-04-29,PNB,in,2274.0,0.0,income,received,Uday,Uday,,,,,,UPI in,UPI,guess,5407.38
+2026-04-29,PNB,in,20000.0,20000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,25407.38
+2026-04-29,PNB,out,20147.0,20147.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,5260.38
+2026-04-30,PNB,out,177.0,177.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,5083.38
+2026-05-01,PNB,out,497.0,497.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,4586.38
+2026-05-01,PNB,out,2000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,2586.38
+2026-05-01,PNB,out,110.0,110.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,2476.38
+2026-05-02,PNB,in,227226.43,32226.43,income,abroad,Wise Pay,Kabir,Children,,,,,International transfer (Wise),IMPS,likely,229702.81
+2026-05-02,PNB,out,2300.0,2300.0,expense,shops,Kotwal L,,,,,,,Shop QR / merchant handle,UPI,guess,227402.81
+2026-05-03,PNB,out,960.0,960.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,226442.81
+2026-05-03,PNB,out,600.0,600.0,expense,people,Veda S,Veda S,,,,,,UPI to a person,UPI,guess,225842.81
+2026-05-03,PNB,out,160.0,160.0,expense,shops,Amber Sw,,,,,,,Shop QR / merchant handle,UPI,guess,225682.81
+2026-05-03,PNB,in,20.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,225702.81
+2026-05-03,PNB,out,9000.0,9000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,216702.81
+2026-05-04,SBI,in,721.0,721.0,income,pension,Pension,,,,,,,Jan 2026 · DAR add-on,Pension,sure,75946.64
+2026-05-04,SBI,in,721.0,721.0,income,pension,Pension,,,,,,,Feb 2026 · DAR add-on,Pension,sure,76667.64
+2026-05-04,SBI,in,721.0,721.0,income,pension,Pension,,,,,,,Mar 2026 · DAR add-on,Pension,sure,77388.64
+2026-05-04,SBI,in,721.0,721.0,income,pension,Pension,,,,,,,Apr 2026 · DAR add-on,Pension,sure,78109.64
+2026-05-04,PNB,out,219.0,219.0,expense,apps,Google P,,,,,,,UPI payment,UPI,likely,216483.81
+2026-05-06,PNB,out,65.0,65.0,expense,people,Mitul H,Mitul H,,,,,,UPI to a person,UPI,guess,216418.81
+2026-05-07,PNB,out,159.0,159.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,216259.81
+2026-05-07,PNB,out,2340.0,2340.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,213919.81
+2026-05-07,PNB,in,110.0,110.0,income,refunds,Meesho,,,,,,,Refund / cashback,UPI,likely,214029.81
+2026-05-07,PNB,out,57.0,57.0,expense,people,Brij,Brij,,,,,,UPI to a person,UPI,guess,213972.81
+2026-05-07,PNB,out,60.0,60.0,expense,people,Usha,Usha,,,,,,UPI to a person,UPI,guess,213912.81
+2026-05-07,PNB,in,370.0,370.0,income,received,Zubin K,Zubin K,,,,,,UPI in,UPI,guess,214282.81
+2026-05-09,PNB,out,1600.0,1600.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,212682.81
+2026-05-10,PNB,out,500.58,500.58,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,212182.23
+2026-05-10,PNB,out,370.0,370.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,211812.23
+2026-05-11,PNB,out,390.0,390.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,211422.23
+2026-05-12,PNB,out,1380.0,1380.0,expense,people,Mrs Yamini,Mrs Yamini,,,,,,UPI to a person,UPI,guess,210042.23
+2026-05-12,PNB,out,225.48,225.48,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,209816.75
+2026-05-12,PNB,out,903.0,903.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,208913.75
+2026-05-13,PNB,out,483.0,483.0,expense,shops,Rajubhai,,,,,,,Shop QR / merchant handle,UPI,guess,208430.75
+2026-05-14,PNB,out,893.0,893.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,207537.75
+2026-05-14,PNB,out,237.7,237.7,expense,shops,Love Loc,,,,,,,Shop QR / merchant handle,UPI,guess,207300.05
+2026-05-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,68109.64
+2026-05-15,PNB,out,870.0,870.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,206430.05
+2026-05-15,PNB,out,6385.0,6385.0,expense,bills,Mahanagar Gas,,,,,,,UPI payment,UPI,likely,200045.05
+2026-05-15,PNB,out,221.0,221.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,199824.05
+2026-05-16,PNB,out,210.0,210.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,199614.05
+2026-05-16,PNB,in,465.0,465.0,income,received,Mr Omi,Mr Omi,,,,,,UPI in,UPI,guess,200079.05
+2026-05-17,PNB,out,91.0,91.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,199988.05
+2026-05-17,PNB,out,136.0,136.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,199852.05
+2026-05-18,PNB,out,999.0,999.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,198853.05
+2026-05-18,PNB,out,173.0,173.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,198680.05
+2026-05-18,PNB,out,307.0,307.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,198373.05
+2026-05-18,PNB,out,655.0,655.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,197718.05
+2026-05-18,PNB,out,661.0,661.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,197057.05
+2026-05-19,PNB,out,5000.0,5000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,192057.05
+2026-05-20,PNB,out,899.0,899.0,expense,bills,Jio recharge,,,,,,,UPI payment,UPI,likely,191158.05
+2026-05-21,PNB,out,2520.0,2520.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,188638.05
+2026-05-21,PNB,out,1299.0,1299.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,187339.05
+2026-05-21,PNB,out,315.0,315.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,187024.05
+2026-05-23,PNB,out,170.0,170.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,186854.05
+2026-05-25,PNB,out,912.5,912.5,expense,bills,BPCL,,,,,,,UPI payment,UPI,likely,185941.55
+2026-05-26,SBI,in,57680.0,57680.0,income,pension,Pension,,,,,,,May 2026,Pension,sure,125789.64
+2026-05-26,PNB,out,918.0,918.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,185023.55
+2026-05-26,PNB,in,15.0,15.0,income,received,PayU,PayU,,,,,,UPI in,UPI,guess,185038.55
+2026-05-26,PNB,in,1.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,185039.55
+2026-05-26,PNB,in,9.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,185048.55
+2026-05-27,PNB,out,1850.0,1850.0,expense,people,Elina R,Elina R,,,,,,UPI to a person,UPI,guess,183198.55
+2026-05-28,PNB,out,393.0,393.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,182805.55
+2026-05-28,PNB,out,20000.0,20000.0,expense,shops,Jain Dec,,,,,,,Shop QR / merchant handle,UPI,guess,162805.55
+2026-05-28,PNB,out,283.0,283.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,162522.55
+2026-05-29,PNB,out,382.0,382.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,162140.55
+2026-05-29,PNB,out,4600.0,4600.0,expense,people,Sahil,Sahil,,,,,,UPI to a person,UPI,guess,157540.55
+2026-05-29,PNB,in,100.0,100.0,income,received,Qadir G,Qadir G,,,,,,UPI in,UPI,guess,157640.55
+2026-05-31,PNB,out,198.0,198.0,expense,people,Gunjan,Gunjan,,,,,,UPI to a person,UPI,guess,157442.55
+2026-05-31,PNB,out,221.0,221.0,expense,people,Nirav,Nirav,,,,,,UPI to a person,UPI,guess,157221.55
+2026-06-01,PNB,out,543.0,543.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,156678.55
+2026-06-01,PNB,out,1800.0,1800.0,expense,people,Dummy Na,Dummy Na,,,,,,UPI to a person,UPI,guess,154878.55
+2026-06-02,PNB,out,1200.0,1200.0,expense,clothes,Shoe Lan,,,,,,,UPI payment,UPI,likely,153678.55
+2026-06-03,PNB,in,450.0,450.0,income,interest,PNB,,,,,,,Interest 01-03 → 31-05,Bank,sure,154128.55
+2026-06-03,PNB,out,650.0,650.0,expense,shops,Shri Mat,,,,,,,Shop QR / merchant handle,UPI,guess,153478.55
+2026-06-04,PNB,out,141.0,141.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,153337.55
+2026-06-04,PNB,out,880.0,880.0,expense,people,Elina R,Elina R,,,,,,UPI to a person,UPI,guess,152457.55
+2026-06-04,PNB,out,9660.0,9660.0,expense,shops,Salt,,,,,,,Shop QR / merchant handle,UPI,guess,142797.55
+2026-06-05,SBI,out,100000.0,0.0,expense,family-out,Kabir,Kabir,Children,,,,,IMPS · “Transfer”,IMPS,likely,25789.64
+2026-06-05,PNB,out,396.0,396.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,142401.55
+2026-06-05,PNB,out,1300.0,1300.0,expense,people,Xavi A,Xavi A,,,,,,UPI to a person,UPI,guess,141101.55
+2026-06-05,PNB,out,95000.0,0.0,expense,family-out,Kabir,Kabir,Children,,,,,UPI payment,UPI,likely,46101.55
+2026-06-05,PNB,out,485.0,485.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,45616.55
+2026-06-06,PNB,out,329.0,329.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,45287.55
+2026-06-06,PNB,out,480.0,480.0,expense,shops,Salt,,,,,,,Shop QR / merchant handle,UPI,guess,44807.55
+2026-06-06,PNB,out,75.0,75.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,44732.55
+2026-06-06,PNB,in,550.0,550.0,income,received,Quincy J,Quincy J,,,,,,UPI in,UPI,guess,45282.55
+2026-06-06,PNB,out,290.0,290.0,expense,people,Vanya,Vanya,,,,,,UPI to a person,UPI,guess,44992.55
+2026-06-09,PNB,out,670.0,670.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,44322.55
+2026-06-09,PNB,in,12.34,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,44334.89
+2026-06-09,PNB,in,10.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,44344.89
+2026-06-11,PNB,out,418.0,418.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,43926.89
+2026-06-11,PNB,out,22000.0,22000.0,expense,people,Suhana K,Suhana K,,,,,,UPI to a person,UPI,guess,21926.89
+2026-06-12,PNB,out,613.98,613.98,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,21312.91
+2026-06-12,PNB,out,150.0,150.0,expense,people,Xavi A,Xavi A,,,,,,UPI to a person,UPI,guess,21162.91
+2026-06-12,PNB,in,167.0,167.0,income,refunds,Flipkart,,,,,,,Refund / cashback,UPI,likely,21329.91
+2026-06-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,15789.64
+2026-06-15,PNB,out,1028.0,1028.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,20301.91
+2026-06-15,PNB,out,1500.0,1500.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,18801.91
+2026-06-17,PNB,out,180.0,180.0,expense,people,Utkarsh,Utkarsh,,,,,,UPI to a person,UPI,guess,18621.91
+2026-06-17,PNB,out,1300.0,1300.0,expense,people,Laksh S,Laksh S,,,,,,UPI to a person,UPI,guess,17321.91
+2026-06-18,PNB,out,294.0,294.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,17027.91
+2026-06-18,PNB,out,995.0,995.0,expense,shops,Aaa Mega,,,,,,,Shop QR / merchant handle,UPI,guess,16032.91
+2026-06-19,PNB,out,794.0,794.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,15238.91
+2026-06-20,PNB,out,1000.0,1000.0,expense,people,Isha G,Isha G,,,,,,UPI to a person,UPI,guess,14238.91
+2026-06-20,PNB,out,238.0,238.0,expense,shops,Ibrar Ah,,,,,,,Shop QR / merchant handle,UPI,guess,14000.91
+2026-06-21,SBI,out,5000.0,5000.0,expense,cash,Mira Road Beverly Pamira,,,,,,,Cash from ATM,ATM,sure,10789.64
+2026-06-21,PNB,out,1302.0,1302.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,12698.91
+2026-06-22,SBI,out,2000.0,2000.0,expense,cash,Mira Road Beverly Pamira,,,,,,,Cash from ATM,ATM,sure,8789.64
+2026-06-22,PNB,out,535.0,535.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,12163.91
+2026-06-23,SBI,in,103359.0,103359.0,saving,deposits,Deposit,,,,0.0,,,Deposit matured,Deposit,likely,112148.64
+2026-06-23,PNB,out,3100.0,3100.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,9063.91
+2026-06-23,PNB,in,2000.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,11063.91
+2026-06-24,SBI,out,50000.0,50000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,62148.64
+2026-06-24,SBI,out,50000.0,50000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,12148.64
+2026-06-24,PNB,out,1200.0,1200.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,9863.91
+2026-06-24,PNB,in,50000.0,50000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,59863.91
+2026-06-24,PNB,in,50000.0,50000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,109863.91
+2026-06-24,PNB,out,185.0,185.0,expense,online-shopping,Snapdeal,,,,,,,UPI payment,UPI,likely,109678.91
+2026-06-25,SBI,in,57680.0,57680.0,income,pension,Pension,,,,,,,Jun 2026,Pension,sure,69828.64
+2026-06-25,SBI,in,423.0,423.0,income,interest,SBI,,,,,,,Savings interest,Bank,sure,70251.64
+2026-06-25,PNB,out,593.0,593.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,109085.91
+2026-06-25,PNB,out,50000.0,50000.0,pass,loan,Indrajee,,,,,,,"UPI to a person · lent for a few months from the matured FD, paid back on 14 Sep",UPI,sure,59085.91
+2026-06-25,PNB,out,2520.0,2520.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,56565.91
+2026-06-26,PNB,out,1524.0,1524.0,expense,clothes,Fashion,,,,,,,UPI payment,UPI,likely,55041.91
+2026-06-27,PNB,out,703.0,703.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,54338.91
+2026-06-27,PNB,in,100.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,54438.91
+2026-06-30,PNB,out,500.0,500.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,53938.91
+2026-07-01,PNB,out,1863.0,1863.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,52075.91
+2026-07-02,PNB,out,64642.7,64642.7,expense,gap,"Missing week, 01 Jul – 08 Jul",,,,,,,"PNB's export skips these days. The balance fell by ₹39,642.70 and ₹25,000 came in from SBI, so ₹64,642.70 went out: what on is not known",,likely,
+2026-07-02,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,Credit that fell inside the missing PNB week: put back from the SBI debit,IMPS,sure,
+2026-07-06,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,45251.64
+2026-07-06,SBI,out,5360.0,5360.0,expense,home,Bhairav Residency,,,,,,,IMPS · “Bill Pay”,IMPS,likely,39891.64
+2026-07-08,PNB,out,4100.0,4100.0,expense,shops,Aman Kha,,,,,,,Shop QR / merchant handle,UPI,guess,8333.21
+2026-07-08,PNB,out,468.03,468.03,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,7865.18
+2026-07-08,PNB,out,325.0,325.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,7540.18
+2026-07-09,SBI,in,8420.0,8420.0,income,tax-refund,Income Tax Dept,,,,,,,Refund 2026-27,Govt,sure,48311.64
+2026-07-09,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,38311.64
+2026-07-09,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,17540.18
+2026-07-09,PNB,out,2000.0,2000.0,expense,shops,Salt,,,,,,,Shop QR / merchant handle,UPI,guess,15540.18
+2026-07-09,PNB,out,899.0,899.0,expense,people,Jatin,Jatin,,,,,,UPI to a person,UPI,guess,14641.18
+2026-07-09,PNB,out,1100.0,1100.0,expense,shops,Amit Pal,,,,,,,Shop QR / merchant handle,UPI,guess,13541.18
+2026-07-09,PNB,out,556.0,556.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,12985.18
+2026-07-10,PNB,out,82.45,82.45,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,12902.73
+2026-07-11,PNB,out,792.0,792.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,12110.73
+2026-07-12,PNB,out,856.0,856.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,11254.73
+2026-07-12,PNB,out,4400.0,4400.0,expense,people,Zehra,Zehra,,,,,,UPI to a person,UPI,guess,6854.73
+2026-07-12,PNB,out,225.0,225.0,expense,people,Yug,Yug,,,,,,UPI to a person,UPI,guess,6629.73
+2026-07-13,PNB,out,699.0,699.0,expense,online-shopping,40 Plus,,,,,,,Online checkout,UPI,guess,5930.73
+2026-07-14,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,33311.64
+2026-07-14,PNB,out,2890.0,2890.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,3040.73
+2026-07-14,PNB,out,819.0,819.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2221.73
+2026-07-14,PNB,out,1199.0,1199.0,expense,online-shopping,Courier,,,,,,,UPI payment,UPI,likely,1022.73
+2026-07-14,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,6022.73
+2026-07-14,PNB,out,1469.02,1469.02,expense,people,Tweensin,Tweensin,,,,,,UPI to a person,UPI,guess,4553.71
+2026-07-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,23311.64
+2026-07-15,PNB,out,344.0,344.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,4209.71
+2026-07-15,PNB,out,608.0,608.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3601.71
+2026-07-16,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,18311.64
+2026-07-16,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,8601.71
+2026-07-16,PNB,out,3000.0,3000.0,expense,shops,Arshad C,,,,,,,Shop QR / merchant handle,UPI,guess,5601.71
+2026-07-16,PNB,out,1250.0,1250.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,4351.71
+2026-07-16,PNB,out,2000.0,2000.0,expense,people,Yashvi,Yashvi,,,,,,UPI to a person,UPI,guess,2351.71
+2026-07-16,PNB,out,1840.0,1840.0,expense,people,Yashvi,Yashvi,,,,,,UPI to a person,UPI,guess,511.71
+2026-07-17,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,8311.64
+2026-07-17,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10511.71
+2026-07-17,PNB,out,3000.0,3000.0,expense,people,Jash,Jash,,,,,,UPI to a person,UPI,guess,7511.71
+2026-07-18,PNB,out,683.0,683.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,6828.71
+2026-07-19,PNB,out,604.08,604.08,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,6224.63
+2026-07-20,PNB,out,470.0,470.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,5754.63
+2026-07-20,PNB,out,500.0,500.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,5254.63
+2026-07-24,PNB,out,250.0,250.0,expense,shops,Zubin K,,,,,,,Shop QR / merchant handle,UPI,guess,5004.63
+2026-07-25,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,3311.64
+2026-07-25,PNB,out,3000.0,3000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,2004.63
+2026-07-25,PNB,out,430.0,430.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,1574.63
+2026-07-25,PNB,out,350.0,350.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,1224.63
+2026-07-25,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,6224.63
+2026-07-25,PNB,out,2500.0,2500.0,expense,shops,Murshid,,,,,,,Shop QR / merchant handle,UPI,guess,3724.63
+2026-07-25,PNB,out,600.0,600.0,expense,shops,Murshid,,,,,,,Shop QR / merchant handle,UPI,guess,3124.63
+2026-07-25,PNB,out,750.0,750.0,expense,shops,Eshaan,,,,,,,Shop QR / merchant handle,UPI,guess,2374.63
+2026-07-25,PNB,out,500.0,500.0,expense,shops,Eshaan,,,,,,,Shop QR / merchant handle,UPI,guess,1874.63
+2026-07-27,SBI,out,3000.0,3000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,311.64
+2026-07-27,PNB,out,87.32,87.32,expense,apps,Tagmango,,,,,,,UPI payment,UPI,likely,1787.31
+2026-07-27,PNB,out,1405.0,1405.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,382.31
+2026-07-27,PNB,in,3000.0,3000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,3382.31
+2026-07-27,PNB,out,500.0,500.0,expense,people,Eklavya,Eklavya,,,,,,UPI to a person,UPI,guess,2882.31
+2026-07-28,SBI,in,57680.0,57680.0,income,pension,Pension,,,,,,,Jul 2026,Pension,sure,57991.64
+2026-07-28,PNB,out,627.3,627.3,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,2255.01
+2026-07-28,PNB,out,487.0,487.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1768.01
+2026-07-28,PNB,out,587.0,587.0,expense,people,Kriti,Kriti,,,,,,UPI to a person,UPI,guess,1181.01
+2026-07-29,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Loan Rep”,IMPS,sure,47991.64
+2026-07-29,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,11181.01
+2026-07-29,PNB,out,250.0,250.0,expense,shops,Chandan,,,,,,,Shop QR / merchant handle,UPI,guess,10931.01
+2026-07-29,PNB,out,2000.0,2000.0,expense,people,Girish,Girish,,,,,,UPI to a person,UPI,guess,8931.01
+2026-07-29,PNB,out,150.0,150.0,expense,shops,Kheteshw,,,,,,,Shop QR / merchant handle,UPI,guess,8781.01
+2026-07-29,PNB,out,750.0,750.0,expense,shops,Sai Lugg,,,,,,,Shop QR / merchant handle,UPI,guess,8031.01
+2026-07-29,PNB,out,3130.0,3130.0,expense,shops,Aaa Mega,,,,,,,Shop QR / merchant handle,UPI,guess,4901.01
+2026-07-29,PNB,out,400.0,400.0,expense,shops,Lucky Un,,,,,,,Shop QR / merchant handle,UPI,guess,4501.01
+2026-07-30,PNB,out,500.0,500.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,4001.01
+2026-07-30,PNB,out,304.0,304.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3697.01
+2026-07-30,PNB,out,202.0,202.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3495.01
+2026-07-31,SBI,out,5000.0,5000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,42991.64
+2026-07-31,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,37991.64
+2026-07-31,PNB,out,500.0,500.0,expense,people,Eklavya,Eklavya,,,,,,UPI to a person,UPI,guess,2995.01
+2026-07-31,PNB,out,266.0,266.0,expense,people,Mr Urvi,Mr Urvi,,,,,,UPI to a person,UPI,guess,2729.01
+2026-07-31,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,7729.01
+2026-07-31,PNB,out,1100.0,1100.0,expense,people,Veda S,Veda S,,,,,,UPI to a person,UPI,guess,6629.01
+2026-08-01,PNB,out,544.68,544.68,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,6084.33
+2026-08-02,PNB,out,331.0,331.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,5753.33
+2026-08-02,PNB,out,800.0,800.0,expense,people,Firoz R,Firoz R,,,,,,UPI to a person,UPI,guess,4953.33
+2026-08-02,PNB,out,1500.0,1500.0,expense,people,Waqar K,Waqar K,,,,,,UPI to a person,UPI,guess,3453.33
+2026-08-03,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Loan Rep”,IMPS,sure,32991.64
+2026-08-03,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,27991.64
+2026-08-03,PNB,out,255.0,255.0,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,3198.33
+2026-08-03,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,8198.33
+2026-08-03,PNB,out,3200.0,3200.0,expense,people,Girish,Girish,,,,,,UPI to a person,UPI,guess,4998.33
+2026-08-03,PNB,out,3500.0,3500.0,expense,people,Yash M,Yash M,,,,,,UPI to a person,UPI,guess,1498.33
+2026-08-03,PNB,out,725.0,725.0,expense,people,Warkhand,Warkhand,,,,,,UPI to a person,UPI,guess,773.33
+2026-08-03,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5773.33
+2026-08-03,PNB,out,2140.0,2140.0,expense,shops,Ishan Ra,,,,,,,Shop QR / merchant handle,UPI,guess,3633.33
+2026-08-03,PNB,out,175.0,175.0,expense,shops,Ishan Ra,,,,,,,Shop QR / merchant handle,UPI,guess,3458.33
+2026-08-03,PNB,out,550.0,50.0,expense,people,Pooja,Pooja,,,,,,UPI to a person,UPI,guess,2908.33
+2026-08-04,PNB,out,717.0,717.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2191.33
+2026-08-04,PNB,in,42.0,42.0,income,received,PayU,PayU,,,,,,UPI in,UPI,guess,2233.33
+2026-08-04,PNB,out,152.0,152.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2081.33
+2026-08-04,PNB,out,161.7,161.7,expense,shops,Love Loc,,,,,,,Shop QR / merchant handle,UPI,guess,1919.63
+2026-08-05,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,17991.64
+2026-08-05,PNB,out,494.0,494.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1425.63
+2026-08-05,PNB,out,75.0,75.0,expense,bills,UIDAI (Aadhaar),,,,,,,UPI payment,UPI,likely,1350.63
+2026-08-05,PNB,out,186.0,186.0,expense,people,Sana S,Sana S,,,,,,UPI to a person,UPI,guess,1164.63
+2026-08-05,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,11164.63
+2026-08-05,PNB,out,10000.0,10000.0,expense,people,Rudra F,Rudra F,,,,,,UPI to a person,UPI,guess,1164.63
+2026-08-05,PNB,out,192.0,192.0,expense,people,Fenil K,Fenil K,,,,,,UPI to a person,UPI,guess,972.63
+2026-08-05,PNB,in,1100.0,1100.0,income,received,Kavya,Kavya,,,,,,UPI in,UPI,guess,2072.63
+2026-08-06,PNB,in,7000.0,7000.0,income,received,Parth D,Parth D,,,,,,UPI in,UPI,guess,9072.63
+2026-08-06,PNB,in,5000.0,5000.0,income,received,Leela,Leela,,,,,,UPI in,UPI,guess,14072.63
+2026-08-07,PNB,in,23000.0,23000.0,income,received,Neel K,Neel K,,,,,,UPI in,UPI,guess,37072.63
+2026-08-07,PNB,out,5000.0,5000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,32072.63
+2026-08-08,SBI,in,10000.0,10000.0,pass,seva,Kabir,,,,,,,IMPS · “sewa” · sent to her to give on,IMPS,sure,27991.64
+2026-08-08,PNB,out,698.0,698.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,31374.63
+2026-08-08,PNB,in,5000.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,36374.63
+2026-08-08,PNB,out,88.0,88.0,expense,people,Eshaan,Eshaan,,,,,,UPI to a person,UPI,guess,36286.63
+2026-08-09,PNB,out,420.68,420.68,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,35865.95
+2026-08-09,PNB,out,194.0,194.0,expense,shops,Pqr.Aa1J,,,,,,,Shop QR / merchant handle,UPI,guess,35671.95
+2026-08-09,PNB,out,5000.0,5000.0,expense,people,Mira,Mira,,,,,,UPI to a person,UPI,guess,30671.95
+2026-08-09,PNB,out,4000.0,4000.0,expense,people,Aarav R,Aarav R,,,,,,UPI to a person,UPI,guess,26671.95
+2026-08-09,PNB,out,482.0,482.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,26189.95
+2026-08-09,PNB,out,202.0,202.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,25987.95
+2026-08-10,PNB,out,1040.0,1040.0,expense,people,Mrs Yamini,Mrs Yamini,,,,,,UPI to a person,UPI,guess,24947.95
+2026-08-10,PNB,out,268.0,268.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,24679.95
+2026-08-10,PNB,out,196.0,196.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,24483.95
+2026-08-10,PNB,out,480.0,480.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,24003.95
+2026-08-11,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,22991.64
+2026-08-11,SBI,in,20000.0,20000.0,pass,seva,Meera,,,,,,,IMPS · “Family” · sent to her to give on,IMPS,sure,42991.64
+2026-08-11,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,29003.95
+2026-08-11,PNB,out,743.0,743.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,28260.95
+2026-08-11,PNB,out,1100.0,1100.0,expense,shops,Salt,,,,,,,Shop QR / merchant handle,UPI,guess,27160.95
+2026-08-12,PNB,out,194.0,194.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,26966.95
+2026-08-12,PNB,out,2625.0,2625.0,expense,shops,Indore C,,,,,,,Shop QR / merchant handle,UPI,guess,24341.95
+2026-08-12,PNB,out,250.0,250.0,expense,people,Oorja,Oorja,,,,,,UPI to a person,UPI,guess,24091.95
+2026-08-13,PNB,out,87.0,87.0,expense,people,Daksh,Daksh,,,,,,UPI to a person,UPI,guess,24004.95
+2026-08-13,PNB,out,138.0,138.0,expense,people,Mr Jivika,Mr Jivika,,,,,,UPI to a person,UPI,guess,23866.95
+2026-08-14,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,32991.64
+2026-08-14,PNB,out,83.0,83.0,expense,people,Gauri V,Gauri V,,,,,,UPI to a person,UPI,guess,23783.95
+2026-08-14,PNB,out,910.0,910.0,expense,people,Omkar,Omkar,,,,,,UPI to a person,UPI,guess,22873.95
+2026-08-14,PNB,in,250.0,250.0,income,received,Vritti S,Vritti S,,,,,,UPI in,UPI,guess,23123.95
+2026-08-14,PNB,out,383.0,383.0,expense,people,Hetal K,Hetal K,,,,,,UPI to a person,UPI,guess,22740.95
+2026-08-14,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,32740.95
+2026-08-14,PNB,out,290.0,290.0,expense,shops,Kkbeeran,,,,,,,Shop QR / merchant handle,UPI,guess,32450.95
+2026-08-14,PNB,out,589.0,589.0,expense,shops,Pqr.Mw6B,,,,,,,Shop QR / merchant handle,UPI,guess,31861.95
+2026-08-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,22991.64
+2026-08-15,PNB,out,72.0,72.0,expense,shops,System S,,,,,,,Shop QR / merchant handle,UPI,guess,31789.95
+2026-08-15,PNB,in,200.0,200.0,income,received,Vritti S,Vritti S,,,,,,UPI in,UPI,guess,31989.95
+2026-08-16,PNB,out,309.0,309.0,expense,people,Bhavna K,Bhavna K,,,,,,UPI to a person,UPI,guess,31680.95
+2026-08-16,PNB,out,459.96,459.96,expense,travel,Uber,,,,,,,UPI payment,UPI,likely,31220.99
+2026-08-16,PNB,out,4400.0,4400.0,expense,people,Zehra,Zehra,,,,,,UPI to a person,UPI,guess,26820.99
+2026-08-16,PNB,out,707.0,707.0,expense,shops,Sanjayku,,,,,,,Shop QR / merchant handle,UPI,guess,26113.99
+2026-08-16,PNB,out,156.0,156.0,expense,shops,Jhanvi K,,,,,,,Shop QR / merchant handle,UPI,guess,25957.99
+2026-08-17,PNB,out,10000.0,10000.0,expense,people,Rudra F,Rudra F,,,,,,UPI to a person,UPI,guess,15957.99
+2026-08-17,PNB,out,190.77,190.77,expense,travel,Uber,,,,,,,UPI payment,UPI,likely,15767.22
+2026-08-17,PNB,out,989.0,989.0,expense,astro,Maskyeti,,,,,,,UPI payment,UPI,likely,14778.22
+2026-08-18,PNB,out,360.0,360.0,expense,people,Disha A,Disha A,,,,,,UPI to a person,UPI,guess,14418.22
+2026-08-19,PNB,out,707.43,707.43,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,13710.79
+2026-08-19,PNB,in,707.43,707.43,income,refunds,Zomato,,,,,,,Refund / cashback,UPI,likely,14418.22
+2026-08-19,PNB,out,773.28,773.28,expense,food,Zomato,,,,,,,UPI payment,UPI,likely,13644.94
+2026-08-20,PNB,out,569.0,569.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,13075.94
+2026-08-20,PNB,out,333.0,333.0,expense,people,Ishaan,Ishaan,,,,,,UPI to a person,UPI,guess,12742.94
+2026-08-21,PNB,out,2000.0,2000.0,expense,people,Eshaan,Eshaan,,,,,,UPI to a person,UPI,guess,10742.94
+2026-08-21,PNB,out,1000.0,1000.0,expense,groceries,Reliance,,,,,,,UPI payment,UPI,likely,9742.94
+2026-08-22,PNB,out,2360.0,2360.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,7382.94
+2026-08-23,SBI,out,5360.0,5360.0,expense,home,Bhairav Residency,,,,,,,IMPS · “Bill Pay”,IMPS,likely,17631.64
+2026-08-23,PNB,out,466.0,466.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,6916.94
+2026-08-23,PNB,out,335.0,335.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,6581.94
+2026-08-24,PNB,out,1358.46,1358.46,expense,groceries,BigBasket,,,,,,,UPI payment,UPI,likely,5223.48
+2026-08-24,PNB,out,900.9,900.9,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,4322.58
+2026-08-24,PNB,out,309.0,309.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,4013.58
+2026-08-24,PNB,out,1040.0,1040.0,expense,bills,Mahanagar Gas,,,,,,,UPI payment,UPI,likely,2973.58
+2026-08-26,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,7631.64
+2026-08-26,PNB,out,439.2,439.2,expense,online-shopping,Damn Goo,,,,,,,Online checkout,UPI,guess,2534.38
+2026-08-26,PNB,out,21.0,21.0,expense,people,Om Sai C,Om Sai C,,,,,,UPI to a person,UPI,guess,2513.38
+2026-08-26,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,12513.38
+2026-08-27,SBI,in,57680.0,57680.0,income,pension,Pension,,,,,,,Aug 2026,Pension,sure,65311.64
+2026-08-27,SBI,out,10000.0,10000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,55311.64
+2026-08-27,SBI,out,5000.0,5000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,50311.64
+2026-08-27,PNB,out,1234.0,1234.0,expense,shops,Mahadev,,,,,,,Shop QR / merchant handle,UPI,guess,11279.38
+2026-08-28,PNB,out,51.0,51.0,expense,astro,Instaast,,,,,,,UPI payment,UPI,likely,11228.38
+2026-08-28,PNB,out,618.0,618.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10610.38
+2026-08-29,PNB,out,447.0,447.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10163.38
+2026-08-29,PNB,out,118.0,118.0,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,10045.38
+2026-08-29,PNB,out,59.0,59.0,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,9986.38
+2026-08-29,PNB,out,118.0,118.0,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,9868.38
+2026-08-29,PNB,out,129.81,129.81,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,9738.57
+2026-08-29,PNB,out,106.21,106.21,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,9632.36
+2026-08-31,PNB,out,226.0,226.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,9406.36
+2026-08-31,PNB,in,20.0,20.0,income,received,Npci Bhi,Npci Bhi,,,,,,UPI in,UPI,guess,9426.36
+2026-09-01,PNB,out,960.0,960.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,8466.36
+2026-09-01,PNB,out,1500.0,1500.0,expense,shops,Osama Sh,,,,,,,Shop QR / merchant handle,UPI,guess,6966.36
+2026-09-01,PNB,out,545.0,545.0,expense,shops,Maharaja,,,,,,,Shop QR / merchant handle,UPI,guess,6421.36
+2026-09-02,PNB,out,118.0,118.0,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,6303.36
+2026-09-02,PNB,out,59.0,59.0,expense,astro,Astrotal,,,,,,,UPI payment,UPI,likely,6244.36
+2026-09-02,PNB,out,2388.6,2388.6,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,3855.76
+2026-09-02,PNB,out,2388.6,2388.6,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,1467.16
+2026-09-02,PNB,out,944.05,944.05,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,523.11
+2026-09-03,PNB,out,284.0,284.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,239.11
+2026-09-03,PNB,in,159.0,159.0,income,interest,PNB,,,,,,,Interest 01-06 → 31-08,Bank,sure,398.11
+2026-09-03,PNB,in,2300.0,2300.0,own,own,Own account,,,,,,,UPI in,UPI,likely,2698.11
+2026-09-05,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,45311.64
+2026-09-05,PNB,out,1300.0,1300.0,expense,shops,Zehra,,,,,,,Shop QR / merchant handle,UPI,guess,1398.11
+2026-09-05,PNB,out,400.0,400.0,expense,shops,Sanjayku,,,,,,,Shop QR / merchant handle,UPI,guess,998.11
+2026-09-05,PNB,out,192.0,192.0,expense,people,Nisha K,Nisha K,,,,,,UPI to a person,UPI,guess,806.11
+2026-09-05,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5806.11
+2026-09-05,PNB,out,1000.0,1000.0,expense,groceries,Reliance,,,,,,,UPI payment,UPI,likely,4806.11
+2026-09-06,PNB,out,699.0,699.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,4107.11
+2026-09-06,PNB,out,209.94,209.94,expense,travel,Uber,,,,,,,UPI payment,UPI,likely,3897.17
+2026-09-06,PNB,out,170.0,170.0,expense,people,Tanvi K,Tanvi K,,,,,,UPI to a person,UPI,guess,3727.17
+2026-09-06,PNB,out,1500.0,1500.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,2227.17
+2026-09-07,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,35311.64
+2026-09-07,PNB,out,499.0,499.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,1728.17
+2026-09-07,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,11728.17
+2026-09-07,PNB,out,45.0,45.0,expense,people,Ruhi,Ruhi,,,,,,UPI to a person,UPI,guess,11683.17
+2026-09-08,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,30311.64
+2026-09-08,PNB,out,249.0,249.0,expense,shops,Love Loc,,,,,,,Shop QR / merchant handle,UPI,guess,11434.17
+2026-09-08,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,16434.17
+2026-09-08,PNB,out,14575.0,14575.0,expense,people,Boman M,Boman M,,,,,,UPI payment,UPI,sure,1859.17
+2026-09-09,SBI,out,2000.0,2000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,28311.64
+2026-09-09,PNB,out,520.0,520.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1339.17
+2026-09-09,PNB,out,1000.0,1000.0,expense,people,Yash M,Yash M,,,,,,UPI to a person,UPI,guess,339.17
+2026-09-09,PNB,out,300.0,300.0,expense,shops,Maharaja,,,,,,,Shop QR / merchant handle,UPI,guess,39.17
+2026-09-09,PNB,in,2000.0,2000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,2039.17
+2026-09-09,PNB,out,874.25,874.25,expense,astro,Maskyeti,,,,,,,UPI payment,UPI,likely,1164.92
+2026-09-10,PNB,out,980.0,980.0,expense,shops,Abs Xero,,,,,,,Shop QR / merchant handle,UPI,guess,184.92
+2026-09-11,SBI,out,2000.0,2000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,26311.64
+2026-09-11,PNB,out,158.0,158.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,26.92
+2026-09-11,PNB,in,2000.0,2000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,2026.92
+2026-09-11,PNB,out,634.0,634.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1392.92
+2026-09-11,PNB,out,24.25,24.25,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,1368.67
+2026-09-11,PNB,out,177.0,177.0,expense,people,Mr Reyansh,Mr Reyansh,,,,,,UPI to a person,UPI,guess,1191.67
+2026-09-12,PNB,out,590.0,590.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,601.67
+2026-09-13,SBI,out,2000.0,2000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Rent”,IMPS,sure,24311.64
+2026-09-13,SBI,out,2000.0,2000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,22311.64
+2026-09-13,PNB,in,2000.0,2000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,2601.67
+2026-09-13,PNB,in,2000.0,2000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,4601.67
+2026-09-13,PNB,out,2680.0,2680.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,1921.67
+2026-09-13,PNB,in,25200.0,25200.0,income,received,Chetan,Chetan,,,,,,UPI in,UPI,guess,27121.67
+2026-09-13,PNB,out,5040.0,5040.0,expense,learning,Classplus (Bunch Micro),,,,,,,UPI payment,UPI,likely,22081.67
+2026-09-14,PNB,out,498.0,498.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,21583.67
+2026-09-14,PNB,out,300.0,300.0,expense,shops,Aman Kha,,,,,,,Shop QR / merchant handle,UPI,guess,21283.67
+2026-09-14,PNB,out,161.0,161.0,expense,people,Hemant K,Hemant K,,,,,,UPI to a person,UPI,guess,21122.67
+2026-09-14,PNB,in,50000.0,50000.0,pass,loan,Indrajee,,,,,,,UPI in · the loan paid back,UPI,sure,71122.67
+2026-09-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,12311.64
+2026-09-15,PNB,out,2280.0,2280.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,68842.67
+2026-09-15,PNB,out,165.0,165.0,expense,people,Mr Tanay,Mr Tanay,,,,,,UPI to a person,UPI,guess,68677.67
+2026-09-16,SBI,out,10000.0,10000.0,expense,cash,Beverly Park Mira Rdbrthan,,,,,,,Cash from ATM,ATM,sure,2311.64
+2026-09-16,PNB,out,60.0,60.0,expense,shops,Salt,,,,,,,Shop QR / merchant handle,UPI,guess,68617.67
+2026-09-16,PNB,out,1427.0,1427.0,expense,shops,Mahadev,,,,,,,Shop QR / merchant handle,UPI,guess,67190.67
+2026-09-17,PNB,out,1000.0,1000.0,own,own,Own account,,,,,,,UPI payment,UPI,likely,66190.67
+2026-09-18,SBI,in,10000.0,10000.0,pass,seva,Kabir,,,,,,,IMPS · “Satsang” · sent to her to give on,IMPS,sure,12311.64
+2026-09-19,PNB,out,86.0,86.0,expense,travel,Delhi Metro,,,,,,,UPI payment,UPI,likely,66104.67
+2026-09-20,PNB,in,150.0,150.0,income,received,Taran S,Taran S,,,,,,UPI in,UPI,guess,66254.67
+2026-09-20,PNB,in,400.0,400.0,income,received,Dhruv J,Dhruv J,,,,,,UPI in,UPI,guess,66654.67
+2026-09-22,PNB,out,10000.0,10000.0,pass,seva,G T Road Phagwara,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,56654.67
+2026-09-22,PNB,out,10000.0,10000.0,pass,seva,G T Road Phagwara,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,46654.67
+2026-09-23,PNB,out,6900.0,6900.0,expense,people,Wren,Wren,,,,,,UPI to a person,UPI,guess,39754.67
+2026-09-24,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,2311.64
+2026-09-24,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,49754.67
+2026-09-24,PNB,out,5000.0,5000.0,pass,seva,Pnb Hospital Garha Road Jalan,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,44754.67
+2026-09-24,PNB,out,5000.0,5000.0,pass,seva,Pnb Hospital Garha Road Jalan,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,39754.67
+2026-09-24,PNB,out,5000.0,5000.0,pass,seva,Pnb Hospital Garha Road Jalan,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,34754.67
+2026-09-24,PNB,out,5000.0,5000.0,pass,seva,Pnb Hospital Garha Road Jalan,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,29754.67
+2026-09-24,PNB,out,5000.0,5000.0,pass,seva,Pnb Hospital Garha Road Jalan,,,,,,,"Cash from ATM · cash she took out in Punjab (mostly Garha Road, Jalandhar) to give on for sewa and satsang",ATM,sure,24754.67
+2026-09-24,PNB,in,12000.0,0.0,income,received,Vikram,Vikram,,,,,,UPI in,UPI,guess,36754.67
+2026-09-25,SBI,in,57680.0,57680.0,income,pension,Pension,,,,,,,Sep 2026,Pension,sure,59991.64
+2026-09-25,SBI,in,202.0,202.0,income,interest,SBI,,,,,,,Savings interest,Bank,sure,60193.64
+2026-09-25,PNB,out,2480.0,2480.0,expense,people,Jai,Jai,,,,,,UPI to a person,UPI,guess,34274.67
+2026-09-25,PNB,out,1700.0,1700.0,expense,people,Varun D,Varun D,,,,,,UPI to a person,UPI,guess,32574.67
+2026-09-25,PNB,out,1350.0,1350.0,expense,shops,Spixx,,,,,,,Shop QR / merchant handle,UPI,guess,31224.67
+2026-09-25,PNB,out,1500.0,1500.0,expense,shops,Tinku si,,,,,,,Shop QR / merchant handle,UPI,guess,29724.67
+2026-09-25,PNB,out,230.0,230.0,expense,shops,Puneet B,,,,,,,Shop QR / merchant handle,UPI,guess,29494.67
+2026-09-25,PNB,out,640.0,640.0,expense,shops,Arun Kum,,,,,,,Shop QR / merchant handle,UPI,guess,28854.67
+2026-09-25,PNB,out,400.0,400.0,expense,shops,Arun Kum,,,,,,,Shop QR / merchant handle,UPI,guess,28454.67
+2026-09-26,SBI,out,10000.0,10000.0,expense,cash,Rama Mandi Hosiarpur Rdjala,,,,,punjab,Hoshiarpur,Cash from ATM,ATM,sure,50193.64
+2026-09-26,PNB,in,5000.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,33454.67
+2026-09-26,PNB,out,10000.0,10000.0,expense,cash,Rama Mandi Hosiarpur R,,,,,punjab,Hoshiarpur,Cash from ATM,ATM,sure,23454.67
+2026-09-26,PNB,out,10000.0,10000.0,expense,cash,Rama Mandi Hosiarpur R,,,,,punjab,Hoshiarpur,Cash from ATM,ATM,sure,13454.67
+2026-09-26,PNB,out,650.0,650.0,expense,people,Zain S,Zain S,,,,,,UPI to a person,UPI,guess,12804.67
+2026-09-26,PNB,in,5000.0,5000.0,income,received,Parth D,Parth D,,,,,,UPI in,UPI,guess,17804.67
+2026-09-27,PNB,in,51.0,51.0,income,interest,PNB,,,,,,,Interest 01-09 → 25-09,Bank,sure,17855.67
+2026-09-28,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,40193.64
+2026-09-28,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,27855.67
+2026-09-28,PNB,out,860.0,860.0,expense,shops,Lekh Raj,,,,,,,Shop QR / merchant handle,UPI,guess,26995.67
+2026-09-28,PNB,out,600.0,600.0,expense,shops,Guru Kir,,,,,,,Shop QR / merchant handle,UPI,guess,26395.67
+2026-09-28,PNB,out,2350.0,2350.0,expense,people,Jai,Jai,,,,,,UPI to a person,UPI,guess,24045.67
+2026-09-28,PNB,out,2000.0,2000.0,expense,cash,Phagwara,,,,,punjab,Phagwara,Cash from ATM,ATM,sure,22045.67
+2026-09-28,PNB,out,405.0,405.0,expense,shops,Nayyar F,,,,,,,Shop QR / merchant handle,UPI,guess,21640.67
+2026-09-28,PNB,out,770.0,770.0,expense,shops,Phone_Do,,,,,,,Shop QR / merchant handle,UPI,guess,20870.67
+2026-09-28,PNB,out,1260.0,1260.0,expense,shops,Mohan Da,,,,,,,Shop QR / merchant handle,UPI,guess,19610.67
+2026-09-30,PNB,out,978.0,978.0,expense,groceries,Reliance,,,,,,,UPI payment,UPI,likely,18632.67
+2026-10-01,PNB,out,530.0,530.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,18102.67
+2026-10-02,PNB,out,489.0,489.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,17613.67
+2026-10-02,PNB,out,265.0,265.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,17348.67
+2026-10-02,PNB,out,191.0,191.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,17157.67
+2026-10-02,PNB,out,159.0,159.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,16998.67
+2026-10-03,PNB,out,385.0,385.0,expense,people,Pooja,Pooja,,,,,,UPI to a person,UPI,guess,16613.67
+2026-10-04,PNB,out,17.7,17.7,expense,fees,PNB,,,,,,,SMS charge,Bank,sure,16595.97
+2026-10-05,PNB,out,496.0,496.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,16099.97
+2026-10-05,PNB,out,999.0,999.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,15100.97
+2026-10-05,PNB,out,2625.0,2625.0,expense,people,89683322,89683322,,,,,,UPI to a person,UPI,guess,12475.97
+2026-10-05,PNB,out,503.28,503.28,expense,online-shopping,Inlabs L,,,,,,,Online checkout,UPI,guess,11972.69
+2026-10-06,PNB,out,539.0,539.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,11433.69
+2026-10-07,SBI,in,50000.0,50000.0,pass,ac,Meera,,,,,,,IMPS · “Family” · sent to cover it,IMPS,sure,90193.64
+2026-10-07,PNB,out,1083.0,1083.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10350.69
+2026-10-07,PNB,out,200.0,200.0,expense,people,Zeel A,Zeel A,,,,,,UPI to a person,UPI,guess,10150.69
+2026-10-07,PNB,out,5000.0,5000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,5150.69
+2026-10-07,PNB,out,299.0,299.0,expense,people,Anaya,Anaya,,,,,,UPI to a person,UPI,guess,4851.69
+2026-10-07,PNB,in,40000.0,40000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,44851.69
+2026-10-07,PNB,in,25000.0,25000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,69851.69
+2026-10-07,PNB,out,30000.0,30000.0,pass,ac,Tara,,,,,,,UPI to a person · paid for by her children,UPI,sure,39851.69
+2026-10-07,PNB,out,5000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,34851.69
+2026-10-08,SBI,out,40000.0,40000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,50193.64
+2026-10-08,SBI,out,25000.0,25000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,25193.64
+2026-10-08,SBI,in,12000.0,12000.0,pass,ac,Kabir,,,,,,,IMPS · “AC” · sent to cover it,IMPS,sure,37193.64
+2026-10-08,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Rent”,IMPS,sure,27193.64
+2026-10-08,PNB,out,29995.0,29995.0,pass,ac,Rhea S,,,,,,,UPI to a person · paid for by her children,UPI,sure,4856.69
+2026-10-08,PNB,in,2482.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,7338.69
+2026-10-08,PNB,in,594.0,594.0,own,own,Own account,,,,,,,UPI in,UPI,likely,7932.69
+2026-10-08,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,17932.69
+2026-10-08,PNB,out,9670.0,9670.0,expense,people,Boman M,Boman M,,,,,,UPI payment,UPI,sure,8262.69
+2026-10-09,PNB,out,400.0,400.0,expense,shops,Indore C,,,,,,,Shop QR / merchant handle,UPI,guess,7862.69
+2026-10-09,PNB,out,300.0,300.0,expense,shops,Indore C,,,,,,,Shop QR / merchant handle,UPI,guess,7562.69
+2026-10-09,PNB,out,900.0,900.0,expense,shops,Munni Be,,,,,,,Shop QR / merchant handle,UPI,guess,6662.69
+2026-10-09,PNB,out,800.0,800.0,expense,shops,Shree Fa,,,,,,,Shop QR / merchant handle,UPI,guess,5862.69
+2026-10-09,PNB,out,330.0,330.0,expense,shops,Maharaja,,,,,,,Shop QR / merchant handle,UPI,guess,5532.69
+2026-10-10,PNB,out,396.0,396.0,expense,online-shopping,Ekart,,,,,,,UPI payment,UPI,likely,5136.69
+2026-10-11,PNB,out,2500.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,2636.69
+2026-10-11,PNB,out,369.0,369.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2267.69
+2026-10-11,PNB,out,200.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,2067.69
+2026-10-12,SBI,out,5360.0,5360.0,expense,home,Bhairav Residency,,,,,,,IMPS · “Bill Pay”,IMPS,likely,21833.64
+2026-10-12,PNB,out,828.0,828.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,1239.69
+2026-10-12,PNB,out,850.0,850.0,expense,people,Nikhil,Nikhil,,,,,,UPI to a person,UPI,guess,389.69
+2026-10-13,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,16833.64
+2026-10-13,SBI,in,8000.0,8000.0,pass,ac,Kabir,,,,,,,IMPS · “Air condi” · sent to cover it,IMPS,sure,24833.64
+2026-10-13,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,19833.64
+2026-10-13,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5389.69
+2026-10-13,PNB,out,2400.0,2400.0,expense,people,Kiran,Kiran,,,,,,UPI to a person,UPI,guess,2989.69
+2026-10-13,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,7989.69
+2026-10-13,PNB,out,3000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,4989.69
+2026-10-13,PNB,in,362.81,362.81,income,refunds,BigBasket,,,,,,,Refund / cashback,UPI,likely,5352.5
+2026-10-14,PNB,out,5000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,352.5
+2026-10-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,9833.64
+2026-10-15,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,8833.64
+2026-10-15,SBI,out,2000.0,2000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,6833.64
+2026-10-15,SBI,in,5140.0,5140.0,pass,ac,Kabir,,,,,,,IMPS · “Air condi” · sent to cover it,IMPS,sure,11973.64
+2026-10-15,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1352.5
+2026-10-15,PNB,out,323.0,323.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1029.5
+2026-10-15,PNB,in,2000.0,2000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,3029.5
+2026-10-17,PNB,out,4.85,4.85,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,3024.65
+2026-10-17,PNB,out,240.0,240.0,expense,people,Iraj R,Iraj R,,,,,,UPI to a person,UPI,guess,2784.65
+2026-10-18,PNB,out,496.0,496.0,expense,groceries,Reliance,,,,,,,UPI payment,UPI,likely,2288.65
+2026-10-18,PNB,out,226.0,226.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2062.65
+2026-10-18,PNB,out,435.0,435.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1627.65
+2026-10-19,SBI,out,5000.0,5000.0,expense,cash,Mira Road Ramdev Park Than,,,,,,,Cash from ATM,ATM,sure,6973.64
+2026-10-19,PNB,out,312.0,312.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1315.65
+2026-10-20,PNB,out,128.0,128.0,expense,shops,Jaykaran,,,,,,,Shop QR / merchant handle,UPI,guess,1187.65
+2026-10-21,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,5973.64
+2026-10-21,PNB,out,1159.0,1159.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,28.65
+2026-10-21,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1028.65
+2026-10-21,PNB,out,305.0,305.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,723.65
+2026-10-21,PNB,in,2000.0,2000.0,income,received,Vritti S,Vritti S,,,,,,UPI in,UPI,guess,2723.65
+2026-10-21,PNB,in,2000.0,2000.0,income,received,Vritti S,Vritti S,,,,,,UPI in,UPI,guess,4723.65
+2026-10-21,PNB,out,796.0,796.0,expense,health,Doctor V,,,,,,,UPI payment,UPI,likely,3927.65
+2026-10-23,PNB,out,360.0,360.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3567.65
+2026-10-23,PNB,out,555.0,555.0,expense,people,Rebel Ma,Rebel Ma,,,,,,UPI to a person,UPI,guess,3012.65
+2026-10-25,PNB,out,500.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,2512.65
+2026-10-25,PNB,out,300.0,300.0,expense,shops,Chandan,,,,,,,Shop QR / merchant handle,UPI,guess,2212.65
+2026-10-25,PNB,out,19.4,19.4,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,2193.25
+2026-10-26,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,973.64
+2026-10-26,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,7193.25
+2026-10-27,SBI,out,500.0,500.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,473.64
+2026-10-27,PNB,out,857.0,857.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,6336.25
+2026-10-27,PNB,out,20.0,20.0,expense,shops,Manohar,,,,,,,Shop QR / merchant handle,UPI,guess,6316.25
+2026-10-27,PNB,out,20.0,20.0,expense,shops,Manohar,,,,,,,Shop QR / merchant handle,UPI,guess,6296.25
+2026-10-27,PNB,out,1000.0,1000.0,expense,home,Bhairav Residency,,,,,,,UPI payment,UPI,likely,5296.25
+2026-10-27,PNB,out,500.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,4796.25
+2026-10-27,PNB,out,20.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,4776.25
+2026-10-27,PNB,in,20.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,4796.25
+2026-10-27,PNB,out,1.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,4795.25
+2026-10-27,PNB,in,1.0,0.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,4796.25
+2026-10-27,PNB,out,1.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,4795.25
+2026-10-27,PNB,in,500.0,500.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5295.25
+2026-10-27,PNB,out,142.0,142.0,expense,people,Fateh B,Fateh B,,,,,,UPI to a person,UPI,guess,5153.25
+2026-10-28,SBI,in,57680.0,57680.0,income,pension,Pension,,,,,,,Oct 2026,Pension,sure,58153.64
+2026-10-28,SBI,out,20000.0,20000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,38153.64
+2026-10-28,PNB,out,771.0,771.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,4382.25
+2026-10-28,PNB,out,60.0,60.0,expense,shops,Salt,,,,,,,Shop QR / merchant handle,UPI,guess,4322.25
+2026-10-28,PNB,out,2310.0,2310.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,2012.25
+2026-10-28,PNB,out,992.0,992.0,expense,groceries,Reliance,,,,,,,UPI payment,UPI,likely,1020.25
+2026-10-28,PNB,in,20000.0,20000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,21020.25
+2026-10-28,PNB,out,3450.0,3450.0,expense,people,Laksh S,Laksh S,,,,,,UPI to a person,UPI,guess,17570.25
+2026-10-28,PNB,out,5000.0,5000.0,expense,people,Zoya C,Zoya C,,,,,,UPI to a person,UPI,guess,12570.25
+2026-10-28,PNB,out,500.0,500.0,expense,people,Samar G,Samar G,,,,,,UPI to a person,UPI,guess,12070.25
+2026-10-28,PNB,out,500.0,500.0,expense,people,Yash M,Yash M,,,,,,UPI to a person,UPI,guess,11570.25
+2026-10-28,PNB,out,595.0,595.0,expense,shops,Sri Sami,,,,,,,Shop QR / merchant handle,UPI,guess,10975.25
+2026-10-28,PNB,out,350.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,10625.25
+2026-10-29,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,28153.64
+2026-10-29,PNB,out,265.0,265.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10360.25
+2026-10-29,PNB,out,200.0,200.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,10160.25
+2026-10-29,PNB,out,10000.0,10000.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,160.25
+2026-10-29,PNB,in,250.0,250.0,income,received,Mr Vihaan,Mr Vihaan,,,,,,UPI in,UPI,guess,410.25
+2026-10-29,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10410.25
+2026-10-29,PNB,out,2070.0,2070.0,expense,people,Omkar,Omkar,,,,,,UPI to a person,UPI,guess,8340.25
+2026-10-30,PNB,out,900.0,900.0,expense,shops,Saheb Me,,,,,,,Shop QR / merchant handle,UPI,guess,7440.25
+2026-10-31,PNB,in,500.0,500.0,income,received,Tarun,Tarun,,,,,,UPI in,UPI,guess,7940.25
+2026-10-31,PNB,out,244.0,244.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,7696.25
+2026-10-31,PNB,out,240.0,240.0,expense,shops,Pqr.Pg2O,,,,,,,Shop QR / merchant handle,UPI,guess,7456.25
+2026-10-31,PNB,out,78.0,78.0,expense,people,Yami S,Yami S,,,,,,UPI to a person,UPI,guess,7378.25
+2026-10-31,PNB,out,70.0,70.0,expense,people,Ujjwal C,Ujjwal C,,,,,,UPI to a person,UPI,guess,7308.25
+2026-11-01,PNB,in,2000.0,2000.0,income,received,Kush P,Kush P,,,,,,UPI in,UPI,guess,9308.25
+2026-11-01,PNB,out,150.0,150.0,expense,people,Mr Kunal,Mr Kunal,,,,,,UPI to a person,UPI,guess,9158.25
+2026-11-01,PNB,out,240.0,240.0,expense,people,Ovi,Ovi,,,,,,UPI to a person,UPI,guess,8918.25
+2026-11-01,PNB,out,350.0,350.0,expense,people,Chirag G,Chirag G,,,,,,UPI to a person,UPI,guess,8568.25
+2026-11-02,PNB,out,750.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,7818.25
+2026-11-03,PNB,out,300.0,300.0,expense,people,Manchamb,Manchamb,,,,,,UPI to a person,UPI,guess,7518.25
+2026-11-04,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,23153.64
+2026-11-04,PNB,out,1747.0,1747.0,expense,people,Dev,Dev,,,,,,UPI to a person,UPI,guess,5771.25
+2026-11-04,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10771.25
+2026-11-04,PNB,out,10000.0,10000.0,expense,people,Boman M,Boman M,,,,,,UPI payment,UPI,sure,771.25
+2026-11-05,PNB,out,644.0,644.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,127.25
+2026-11-07,SBI,in,1082.0,1082.0,income,pension,Pension,,,,,,,Jul 2026 · DAR add-on,Pension,sure,24235.64
+2026-11-07,SBI,in,1082.0,1082.0,income,pension,Pension,,,,,,,Aug 2026 · DAR add-on,Pension,sure,25317.64
+2026-11-07,SBI,in,1082.0,1082.0,income,pension,Pension,,,,,,,Sep 2026 · DAR add-on,Pension,sure,26399.64
+2026-11-07,SBI,in,1082.0,1082.0,income,pension,Pension,,,,,,,Oct 2026 · DAR add-on,Pension,sure,27481.64
+2026-11-07,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,26481.64
+2026-11-07,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1127.25
+2026-11-07,PNB,out,199.0,199.0,expense,people,Thewools,Thewools,,,,,,UPI to a person,UPI,guess,928.25
+2026-11-08,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,25481.64
+2026-11-08,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1928.25
+2026-11-08,PNB,out,1105.0,1105.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,823.25
+2026-11-08,PNB,out,199.0,199.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,624.25
+2026-11-09,PNB,out,603.0,603.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,21.25
+2026-11-11,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,24481.64
+2026-11-11,SBI,out,4000.0,4000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Loan Rep”,IMPS,sure,20481.64
+2026-11-11,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1021.25
+2026-11-11,PNB,in,4000.0,4000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5021.25
+2026-11-11,PNB,out,2000.0,2000.0,expense,shops,Nisha Ra,,,,,,,Shop QR / merchant handle,UPI,guess,3021.25
+2026-11-11,PNB,out,520.0,520.0,expense,shops,Nisha Ra,,,,,,,Shop QR / merchant handle,UPI,guess,2501.25
+2026-11-11,PNB,out,4.85,4.85,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,2496.4
+2026-11-11,PNB,out,800.0,800.0,expense,shops,Zehra,,,,,,,Shop QR / merchant handle,UPI,guess,1696.4
+2026-11-11,PNB,out,237.0,237.0,expense,shops,Yadav Ma,,,,,,,Shop QR / merchant handle,UPI,guess,1459.4
+2026-11-11,PNB,out,198.0,198.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1261.4
+2026-11-12,PNB,in,350.0,350.0,income,received,Madhav,Madhav,,,,,,UPI in,UPI,guess,1611.4
+2026-11-13,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,15481.64
+2026-11-13,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,6611.4
+2026-11-13,PNB,out,3665.0,3665.0,expense,shops,Rifat Ja,,,,,,,Shop QR / merchant handle,UPI,guess,2946.4
+2026-11-14,PNB,out,4.85,4.85,expense,travel,Indian Railways / IRCTC,,,,,,,UPI payment,UPI,likely,2941.55
+2026-11-14,PNB,out,210.0,210.0,expense,people,Aadi,Aadi,,,,,,UPI to a person,UPI,guess,2731.55
+2026-11-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,5481.64
+2026-11-15,PNB,out,352.0,352.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,2379.55
+2026-11-15,PNB,out,946.0,946.0,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,1433.55
+2026-11-15,PNB,out,500.0,500.0,expense,people,Vikram,Vikram,,,,,,UPI to a person,UPI,guess,933.55
+2026-11-15,PNB,out,62.0,62.0,expense,people,Indu,Indu,,,,,,UPI to a person,UPI,guess,871.55
+2026-11-15,PNB,out,500.0,500.0,expense,groceries,Milkbask,,,,,,,UPI payment,UPI,likely,371.55
+2026-11-16,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,4481.64
+2026-11-16,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1371.55
+2026-11-16,PNB,out,414.0,414.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,957.55
+2026-11-16,PNB,in,1100.0,1100.0,income,received,Yashvi,Yashvi,,,,,,UPI in,UPI,guess,2057.55
+2026-11-17,PNB,out,700.0,700.0,expense,people,Mr Prisha,Mr Prisha,,,,,,UPI to a person,UPI,guess,1357.55
+2026-11-18,PNB,out,441.0,441.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,916.55
+2026-11-20,SBI,out,4000.0,4000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,481.64
+2026-11-20,PNB,out,62.16,62.16,expense,food,Magicpin,,,,,,,UPI payment,UPI,likely,854.39
+2026-11-20,PNB,in,4000.0,4000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,4854.39
+2026-11-20,PNB,out,2500.0,2500.0,expense,people,Raghav C,Raghav C,,,,,,UPI to a person,UPI,guess,2354.39
+2026-11-20,PNB,out,43.0,43.0,expense,people,Advik K,Advik K,,,,,,UPI to a person,UPI,guess,2311.39
+2026-11-20,PNB,out,1450.0,1450.0,expense,shops,New Salm,,,,,,,Shop QR / merchant handle,UPI,guess,861.39
+2026-11-20,PNB,out,27.0,27.0,expense,people,Gita,Gita,,,,,,UPI to a person,UPI,guess,834.39
+2026-11-20,PNB,out,350.0,350.0,expense,shops,Sbibhim.,,,,,,,Shop QR / merchant handle,UPI,guess,484.39
+2026-11-21,SBI,out,450.0,450.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,31.64
+2026-11-21,PNB,in,450.0,450.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,934.39
+2026-11-21,PNB,in,5000.0,5000.0,income,received,Chhavi J,Chhavi J,,,,,,UPI in,UPI,guess,5934.39
+2026-11-23,SBI,in,10000.0,10000.0,income,from-family,Meera,Meera,Children,,,,,IMPS · “Family”,IMPS,likely,10031.64
+2026-11-23,PNB,out,896.0,896.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,5038.39
+2026-11-23,PNB,out,350.9,350.9,expense,bills,Bill pay (GPay/Paytm),,,,,,,UPI payment,UPI,likely,4687.49
+2026-11-23,PNB,out,1300.0,1300.0,expense,shops,Arshad c,,,,,,,Shop QR / merchant handle,UPI,guess,3387.49
+2026-11-23,PNB,out,70.0,70.0,expense,shops,Arshad c,,,,,,,Shop QR / merchant handle,UPI,guess,3317.49
+2026-11-23,PNB,out,255.0,255.0,expense,shops,Gupta Bh,,,,,,,Shop QR / merchant handle,UPI,guess,3062.49
+2026-11-23,PNB,out,350.0,350.0,expense,shops,Pal Coll,,,,,,,Shop QR / merchant handle,UPI,guess,2712.49
+2026-11-23,PNB,out,400.0,400.0,expense,shops,Surat Si,,,,,,,Shop QR / merchant handle,UPI,guess,2312.49
+2026-11-23,PNB,out,495.0,495.0,expense,groceries,Milkbask,,,,,,,UPI payment,UPI,likely,1817.49
+2026-11-23,PNB,out,422.0,422.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,1395.49
+2026-11-24,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,5031.64
+2026-11-24,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,4031.64
+2026-11-24,PNB,out,924.0,924.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,471.49
+2026-11-24,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5471.49
+2026-11-24,PNB,out,59.0,59.0,expense,astro,AstroSag,,,,,,,UPI payment,UPI,likely,5412.49
+2026-11-24,PNB,out,1100.0,1100.0,expense,shops,Eshaan,,,,,,,Shop QR / merchant handle,UPI,guess,4312.49
+2026-11-24,PNB,out,700.0,700.0,expense,people,Raghav C,Raghav C,,,,,,UPI to a person,UPI,guess,3612.49
+2026-11-24,PNB,out,600.0,600.0,expense,people,Raghav C,Raghav C,,,,,,UPI to a person,UPI,guess,3012.49
+2026-11-24,PNB,out,1900.0,1900.0,expense,shops,Mohammed,,,,,,,Shop QR / merchant handle,UPI,guess,1112.49
+2026-11-24,PNB,out,300.0,300.0,expense,shops,Mohammed,,,,,,,Shop QR / merchant handle,UPI,guess,812.49
+2026-11-24,PNB,out,500.0,500.0,expense,shops,Khalid C,,,,,,,Shop QR / merchant handle,UPI,guess,312.49
+2026-11-24,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1312.49
+2026-11-24,PNB,out,1000.0,1000.0,expense,shops,M S Tail,,,,,,,Shop QR / merchant handle,UPI,guess,312.49
+2026-11-26,SBI,out,2000.0,2000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,2031.64
+2026-11-26,SBI,in,58762.0,58762.0,income,pension,Pension,,,,,,,Nov 2026,Pension,sure,60793.64
+2026-11-26,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,50793.64
+2026-11-26,PNB,in,2000.0,2000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,2312.49
+2026-11-26,PNB,out,448.0,448.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,1864.49
+2026-11-26,PNB,out,300.0,300.0,expense,shops,Rifat Ja,,,,,,,Shop QR / merchant handle,UPI,guess,1564.49
+2026-11-26,PNB,out,150.0,150.0,expense,shops,Arshad c,,,,,,,Shop QR / merchant handle,UPI,guess,1414.49
+2026-11-26,PNB,out,500.0,500.0,expense,shops,Arshad c,,,,,,,Shop QR / merchant handle,UPI,guess,914.49
+2026-11-26,PNB,out,850.0,850.0,expense,shops,Saniya L,,,,,,,Shop QR / merchant handle,UPI,guess,64.49
+2026-11-26,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,10064.49
+2026-11-27,PNB,out,836.07,836.07,expense,people,Flickaco,Flickaco,,,,,,UPI to a person,UPI,guess,9228.42
+2026-11-27,PNB,out,450.0,450.0,expense,people,Deepa,Deepa,,,,,,UPI to a person,UPI,guess,8778.42
+2026-11-27,PNB,out,420.0,420.0,expense,people,Mr Sia,Mr Sia,,,,,,UPI to a person,UPI,guess,8358.42
+2026-11-27,PNB,out,320.0,320.0,expense,shops,Tayyab M,,,,,,,Shop QR / merchant handle,UPI,guess,8038.42
+2026-11-27,PNB,out,100.0,100.0,expense,shops,Tauqir A,,,,,,,Shop QR / merchant handle,UPI,guess,7938.42
+2026-11-27,PNB,out,300.0,300.0,expense,shops,New Salm,,,,,,,Shop QR / merchant handle,UPI,guess,7638.42
+2026-11-27,PNB,out,883.65,883.65,expense,food,Dominos,,,,,,,UPI payment,UPI,likely,6754.77
+2026-11-27,PNB,out,636.0,636.0,expense,online-shopping,Genxlead,,,,,,,Online checkout,UPI,guess,6118.77
+2026-11-28,SBI,out,5000.0,5000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,45793.64
+2026-11-28,PNB,out,937.0,937.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,5181.77
+2026-11-28,PNB,out,2650.0,2650.0,expense,people,Mr Nandini,Mr Nandini,,,,,,UPI to a person,UPI,guess,2531.77
+2026-11-28,PNB,out,315.0,315.0,expense,shops,Tayyab M,,,,,,,Shop QR / merchant handle,UPI,guess,2216.77
+2026-11-29,PNB,out,661.0,661.0,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,1555.77
+2026-11-30,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,11555.77
+2026-11-30,PNB,out,7500.0,7500.0,expense,travel,Pooja (travel),,,,,,,UPI · travel,UPI,sure,4055.77
+2026-11-30,PNB,out,1176.0,1176.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,2879.77
+2026-12-01,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Bill Pay”,IMPS,sure,35793.64
+2026-12-01,PNB,out,153.0,153.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,2726.77
+2026-12-01,PNB,out,194.0,194.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,2532.77
+2026-12-01,PNB,in,153.0,153.0,income,refunds,Google I,,,,,,,Refund / cashback,UPI,likely,2685.77
+2026-12-01,PNB,out,299.0,299.0,expense,astro,Astrorak,,,,,,,UPI payment,UPI,likely,2386.77
+2026-12-01,PNB,out,880.0,880.0,expense,shops,Tirupati,,,,,,,Shop QR / merchant handle,UPI,guess,1506.77
+2026-12-01,PNB,out,1000.0,1000.0,expense,shops,M S Tail,,,,,,,Shop QR / merchant handle,UPI,guess,506.77
+2026-12-01,PNB,out,50.0,50.0,expense,people,Eira H,Eira H,,,,,,UPI to a person,UPI,guess,456.77
+2026-12-02,SBI,out,1000.0,1000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,34793.64
+2026-12-02,PNB,out,429.0,429.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,27.77
+2026-12-02,PNB,in,1000.0,1000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,1027.77
+2026-12-02,PNB,out,512.0,512.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,515.77
+2026-12-02,PNB,in,7500.0,1333.34,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,8015.77
+2026-12-02,PNB,out,4820.0,4820.0,expense,people,Pari,Pari,,,,,,UPI to a person,UPI,guess,3195.77
+2026-12-02,PNB,out,1300.0,1300.0,expense,shops,Arshad c,,,,,,,Shop QR / merchant handle,UPI,guess,1895.77
+2026-12-02,PNB,out,240.0,240.0,expense,shops,Maharaja,,,,,,,Shop QR / merchant handle,UPI,guess,1655.77
+2026-12-02,PNB,out,540.0,540.0,expense,food,The Cake,,,,,,,UPI payment,UPI,likely,1115.77
+2026-12-02,PNB,out,470.0,470.0,expense,shops,Kapish E,,,,,,,Shop QR / merchant handle,UPI,guess,645.77
+2026-12-02,PNB,out,100.0,100.0,expense,shops,Kapish E,,,,,,,Shop QR / merchant handle,UPI,guess,545.77
+2026-12-03,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,29793.64
+2026-12-03,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5545.77
+2026-12-03,PNB,out,2889.0,2889.0,expense,people,Pranav D,Pranav D,,,,,,UPI to a person,UPI,guess,2656.77
+2026-12-03,PNB,out,650.0,650.0,expense,people,Vedant K,Vedant K,,,,,,UPI to a person,UPI,guess,2006.77
+2026-12-03,PNB,out,361.0,361.0,expense,home,MR DIY,,,,,,,UPI payment,UPI,likely,1645.77
+2026-12-03,PNB,out,343.0,343.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1302.77
+2026-12-03,PNB,out,496.0,496.0,expense,groceries,Milkbask,,,,,,,UPI payment,UPI,likely,806.77
+2026-12-04,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,NEFT to PNB,NEFT,sure,24793.64
+2026-12-04,SBI,out,5000.0,5000.0,expense,cash,Mira Road Ramdev Park Than,,,,,,,Cash from ATM,ATM,sure,19793.64
+2026-12-04,PNB,out,800.0,800.0,expense,people,Raghav C,Raghav C,,,,,,UPI to a person,UPI,guess,6.77
+2026-12-04,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,NEFT from SBI,NEFT,sure,5006.77
+2026-12-04,PNB,out,31.0,31.0,expense,food,Cuisines,,,,,,,UPI payment,UPI,likely,4975.77
+2026-12-04,PNB,out,200.0,200.0,expense,people,Tejas,Tejas,,,,,,UPI to a person,UPI,guess,4775.77
+2026-12-05,PNB,out,500.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,4275.77
+2026-12-06,PNB,in,194.0,194.0,own,own,Own account,,,,,,,UPI in,UPI,likely,4469.77
+2026-12-06,PNB,in,91.0,91.0,income,refunds,Google I,,,,,,,Refund / cashback,UPI,likely,4560.77
+2026-12-07,PNB,out,492.0,492.0,expense,online-shopping,Meesho,,,,,,,UPI payment,UPI,likely,4068.77
+2026-12-08,PNB,in,194.0,194.0,own,own,Own account,,,,,,,UPI in,UPI,likely,4262.77
+2026-12-09,SBI,in,477284.0,477284.0,saving,deposits,Deposit,,,,80207.0,,,Deposit matured,Deposit,likely,497077.64
+2026-12-09,PNB,out,150.0,150.0,expense,people,Aerozaik,Aerozaik,,,,,,UPI to a person,UPI,guess,4112.77
+2026-12-09,PNB,out,59.0,59.0,expense,travel,Uber,,,,,,,UPI payment,UPI,likely,4053.77
+2026-12-09,PNB,out,931.66,931.66,expense,online-shopping,Amazon,,,,,,,UPI payment,UPI,likely,3122.11
+2026-12-10,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,492077.64
+2026-12-10,PNB,out,402.0,402.0,expense,food,Swiggy,,,,,,,UPI payment,UPI,likely,2720.11
+2026-12-10,PNB,in,166.0,166.0,own,own,Own account,,,,,,,UPI in,UPI,likely,2886.11
+2026-12-10,PNB,in,207.0,207.0,income,refunds,Google I,,,,,,,Refund / cashback,UPI,likely,3093.11
+2026-12-10,PNB,out,1199.0,1199.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1894.11
+2026-12-10,PNB,out,689.0,689.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,1205.11
+2026-12-10,PNB,out,699.0,699.0,expense,people,Lipi A,Lipi A,,,,,,UPI to a person,UPI,guess,506.11
+2026-12-10,PNB,out,499.0,499.0,expense,online-shopping,Earlycav,,,,,,,Online checkout,UPI,guess,7.11
+2026-12-10,PNB,in,166.0,166.0,income,refunds,Flipkart,,,,,,,Refund / cashback,UPI,likely,173.11
+2026-12-10,PNB,in,162.0,162.0,income,refunds,Flipkart,,,,,,,Refund / cashback,UPI,likely,335.11
+2026-12-10,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5335.11
+2026-12-10,PNB,in,2000.0,2000.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,7335.11
+2026-12-10,PNB,out,6667.0,6667.0,expense,clothes,Zudio,,,,,,,UPI payment,UPI,likely,668.11
+2026-12-10,PNB,in,1500.0,1500.0,income,received,Tara,Tara,Children,,,,,UPI in,UPI,guess,2168.11
+2026-12-10,PNB,out,1100.0,1100.0,expense,people,Laksh S,Laksh S,,,,,,UPI to a person,UPI,guess,1068.11
+2026-12-11,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,487077.64
+2026-12-11,SBI,out,5000.0,5000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,482077.64
+2026-12-11,PNB,out,657.0,657.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,411.11
+2026-12-11,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,5411.11
+2026-12-11,PNB,in,300.0,300.0,income,received,Lavanya S,Lavanya S,,,,,,UPI in,UPI,guess,5711.11
+2026-12-11,PNB,in,200.0,200.0,income,received,Rishi,Rishi,,,,,,UPI in,UPI,guess,5911.11
+2026-12-11,PNB,out,1000.0,1000.0,expense,shops,Surat Si,,,,,,,Shop QR / merchant handle,UPI,guess,4911.11
+2026-12-11,PNB,out,1100.0,1100.0,expense,shops,Mazhar,,,,,,,Shop QR / merchant handle,UPI,guess,3811.11
+2026-12-11,PNB,in,5000.0,5000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,8811.11
+2026-12-11,PNB,out,6500.0,6500.0,expense,people,Mr Mehul,Mr Mehul,,,,,,UPI to a person,UPI,guess,2311.11
+2026-12-12,SBI,out,50000.0,50000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,432077.64
+2026-12-12,PNB,in,50000.0,50000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,52311.11
+2026-12-12,PNB,out,47235.0,47235.0,expense,travel,Forex agent,,,,,,,UPI payment,UPI,likely,5076.11
+2026-12-13,SBI,out,10000.0,10000.0,own,own,Own PNB account,,,,,,,IMPS to PNB · “Transfer”,IMPS,sure,422077.64
+2026-12-13,PNB,out,100.0,100.0,expense,groceries,Milkbask,,,,,,,UPI payment,UPI,likely,4976.11
+2026-12-13,PNB,out,551.0,551.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,4425.11
+2026-12-13,PNB,out,934.0,934.0,expense,online-shopping,Flipkart,,,,,,,UPI payment,UPI,likely,3491.11
+2026-12-13,PNB,in,10000.0,10000.0,own,own,Own SBI account,,,,,,,IMPS from SBI,IMPS,sure,13491.11
+2026-12-13,PNB,out,2060.0,2060.0,expense,shops,Saniya L,,,,,,,Shop QR / merchant handle,UPI,guess,11431.11
+2026-12-13,PNB,out,3000.0,0.0,expense,people,Tara,Tara,Children,,,,,UPI to a person,UPI,guess,8431.11
+2026-12-14,SBI,out,10000.0,10000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,412077.64
+2026-12-14,SBI,out,5000.0,5000.0,expense,cash,Beverly Park Mira Rd Than,,,,,,,Cash from ATM,ATM,sure,407077.64
+2026-12-14,PNB,out,19.0,19.0,expense,groceries,Milkbask,,,,,,,UPI payment,UPI,likely,8412.11
+2026-12-15,SBI,out,10000.0,10000.0,saving,deposits,Recurring deposit,,,,,,,RD instalment,Deposit,likely,397077.64
+2026-12-15,SBI,out,397077.0,397077.0,saving,deposits,New deposit,,,,,,,Year-end balance moved into a deposit,Deposit,likely,0.64
+2026-12-15,PNB,in,160.0,160.0,income,received,Ahana,Ahana,,,,,,UPI in,UPI,guess,8572.11

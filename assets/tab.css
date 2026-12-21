@@ -1,0 +1,24 @@
+/* The one pill-tab style. Used by the wiki's Case Study 1 / 2 switcher and by the
+   Raw data / Where it went tabs inside the case study, so the two can never drift apart.
+   Self-contained: it only falls back on the design tokens if a page doesn't define them. */
+a.tab {
+  display: inline-block;
+  border: 1px solid var(--ink, #111111);
+  border-radius: 999px;
+  padding: 11px 26px;
+  background: var(--paper, #ffffff);
+  color: var(--ink, #111111);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 160ms ease-out;
+}
+a.tab:hover { background: var(--wash, #f4f4f4); color: var(--ink, #111111); }
+a.tab[aria-current="page"] { background: var(--ink, #111111); color: var(--paper, #ffffff); }
+a.tab[aria-current="page"]:hover { background: #333333; color: var(--paper, #ffffff); }
+@media (max-width: 520px) { a.tab { padding: 8px 16px; font-size: 10px; letter-spacing: 0.08em; } }

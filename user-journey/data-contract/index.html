@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="The small payloads that cross each arrow of the loop, how an older saved state is brought forward, the 20 guided-plan steps, and what to do in the unusual cases."><meta name="robots" content="noindex"><title>Data contract · Lokhi wiki</title><link rel="icon" type="image/png" href="/lokhi-wiki/logo/lokhi-mark.png"><meta property="og:title" content="Data contract · Lokhi wiki"><meta property="og:description" content="The small payloads that cross each arrow of the loop, how an older saved state is brought forward, the 20 guided-plan steps, and what to do in the unusual cases."><meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/lokhi-wiki/_astro/Hairline.DXC4Xo4j.css"><link rel="stylesheet" href="/lokhi-wiki/_astro/_..CJnH_taK.css"></head><body><main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/lokhi-wiki/">Lokhi wiki</a></li><li><a href="/lokhi-wiki/user-journey">User journey</a></li><li><span aria-current="page">Data contract</span></li></ol></nav><header class="jhead"><span class="s">User journey</span><h1>Data contract</h1><p class="lede">The small payloads that cross each arrow of the loop, how an older saved state is brought forward, the 20 guided-plan steps, and what to do in the unusual cases.</p></header><nav class="jnav" aria-label="User journey pages"><ul><li><a class="jpill" href="/lokhi-wiki/user-journey">Overview</a></li><li><a class="jpill" href="/lokhi-wiki/user-journey/journey">The journey</a></li><li><a class="jpill" href="/lokhi-wiki/user-journey/voice">Voice</a></li><li><a class="jpill" href="/lokhi-wiki/user-journey/seams">Seams &amp; fixes</a></li><li><a class="jpill" href="/lokhi-wiki/user-journey/data-contract" aria-current="page">Data contract</a></li><li><a class="jpill" href="/lokhi-wiki/user-journey/simulator">Simulator</a></li></ul></nav><div class="md"><h2 id="principles">Principles</h2>
+<ul>
+<li><strong>Small on purpose.</strong> Each arrow carries only what the next screen needs.</li>
+<li><strong>No score, no clock.</strong> <code>health_score</code> and <code>as_of_date</code> are not in any loop payload, so nobody meets a grade or a timestamp on the way into a dream. The migration removes them if an older state has them.</li>
+<li><strong>Honest about certainty.</strong> Every money payload carries <code>provenance</code>: <code>verified</code>, <code>imported</code>, <code>gentle_estimate</code> or <code>unverified</code>. The person sees two words: “confirmed” and “estimate”.</li>
+<li><strong>Whole yen.</strong> Money is an integer number of yen in fields ending <code>_jpy</code>. Display formatting never changes the stored value.</li>
+</ul>
+<h2 id="what-crosses-each-arrow">What crosses each arrow</h2>
+<table>
+<thead>
+<tr>
+<th>From → to</th>
+<th>Fields</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home → Dream Lab</strong></td>
+<td><code>monthly_surplus_jpy</code>, <code>liquid_savings_jpy</code>, <code>provenance</code></td>
+<td>Surplus may be negative. That is a tighter month.</td>
+</tr>
+<tr>
+<td><strong>Dream Lab → loop state</strong></td>
+<td><code>active_dream_id</code>, <code>target_jpy</code>, <code>target_date</code>, <code>monthly_gap_jpy</code>, <code>selected_scenario_id</code>, <code>provenance</code></td>
+<td><code>monthly_gap_jpy</code> is <code>0</code> when the dream is already covered.</td>
+</tr>
+<tr>
+<td><strong>Optimize / Grow → Home &amp; Dream Lab</strong></td>
+<td><code>action_id</code>, <code>source</code>, <code>estimated_monthly_delta_jpy</code>, <code>completed_at</code>, <code>xp_awarded</code>, <code>provenance</code></td>
+<td><code>completed_at</code> is <code>null</code> and <code>xp_awarded</code> is <code>0</code> until the action is confirmed.</td>
+</tr>
+</tbody>
+</table>
+<p>The complete TypeScript is printed below, straight from <code>src/lib/journey/types.ts</code>.</p>
+<h2 id="the-gap-exactly">The gap, exactly</h2>
+<p>The math is deliberately plain. With <code>remaining = max(0, target − saved)</code> and <code>months</code> rounded up to at least one:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>monthly_gap_jpy = ceil(remaining / months)</span></span>
+<span class="line"><span>available_jpy   = max(0, monthly_surplus_jpy + pledged_or_confirmed_extra)</span></span>
+<span class="line"><span>headroom_jpy    = available_jpy − monthly_gap_jpy       // positive: room to spare</span></span></code></pre>
+<p>When <code>headroom_jpy</code> is zero or more, the line reads <em>“Saving ¥X/month closes this gap, and you already have ¥Y surplus.”</em> When it is below zero, the line gives the same <code>¥X/month</code> and says how much more room would close it, then points to one small action. The code is below and the <a href="../simulator/">simulator</a> runs it.</p>
+<h2 id="bringing-lokhi_dreamlab_state-forward">Bringing <code>lokhi_dreamlab_state</code> forward</h2>
+<p>The Dream Lab keeps its state under <code>lokhi_dreamlab_state</code> in <code>localStorage</code>. Version 2 adds the loop, the Home snapshot and the single ledger. The migration is read-only toward anything it does not understand: unknown keys are kept under <code>ui</code>, so pinned task cards and expedition positions survive.</p>
+<table>
+<thead>
+<tr>
+<th>Older state</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dream with <code>status</code> not in <code>exploring / active / completed / retired</code></td>
+<td><code>exploring</code>, so nothing is lost or hidden</td>
+</tr>
+<tr>
+<td>Dream <code>target</code> or <code>target_jpy</code></td>
+<td><code>target_jpy</code>, <code>null</code> if missing</td>
+</tr>
+<tr>
+<td>Per-dream or top-level <code>coins</code></td>
+<td>One <code>migrated_coins</code> entry on the ledger at <strong>1 coin = 1 XP</strong> (<code>COINS_TO_XP</code>), so the visible total does not drop</td>
+</tr>
+<tr>
+<td><code>health_score</code>, <code>as_of_date</code>, anywhere in the tree</td>
+<td><strong>Removed</strong>, always</td>
+</tr>
+<tr>
+<td>Anything else (<code>board</code>, positions, pinned cards)</td>
+<td>Kept as it is under <code>ui</code></td>
+</tr>
+<tr>
+<td>No saved state, or something unreadable</td>
+<td>A fresh, empty v2 state; no error is shown</td>
+</tr>
+</tbody>
+</table>
+<p>Rules for the code that reads it:</p>
+<ol>
+<li>Never throw on bad input. Fall back to a fresh state.</li>
+<li>Write the migrated state back only after the page has loaded and the person has acted, never on first read.</li>
+<li>Keep <code>lokhi_dreamlab_state</code> separate from <code>lokhi_state</code> (Home) and <code>lokhi_guided_journey</code>. The wiki simulator uses its own <code>lokhi_journey_sim_v1</code>, so a demo can never touch a real plan.</li>
+</ol>
+<h2 id="the-guided-plan-step-by-step">The guided plan, step by step</h2>
+<p>The 20 steps below are the app’s own <code>guidedPlanJourney</code> (title, phase, type, XP), with a proposed deep link, the COM-B levers each leans on, the pattern it meets, and a copy hook. Hooks are written to be kind by default.</p>
+<h2 id="unusual-cases">Unusual cases</h2>
+<p>These are ordinary moments, handled gently. In each, the math stays exact and only the words change.</p>
+<h3 id="a-tighter-month-monthly_surplus_jpy-below-zero">A tighter month (<code>monthly_surplus_jpy</code> below zero)</h3>
+<ul>
+<li>Store the value as it is. Never clamp it, since the number is true.</li>
+<li>Say “a tighter month”, never “deficit” or “shortfall”. The owl adds one sentence: “This month is tighter. That’s information, not a mistake.”</li>
+<li>Treat room as <code>0</code> for the gap bridge. Show the <code>¥X/month</code> the dream needs, and offer one Optimize action as the first step. No other dream or rank is shown.</li>
+<li>Home does not turn a colour. If a colour is needed it is the soft rose wash, with ink saying the same thing first.</li>
+</ul>
+<h3 id="retiring-a-dream">Retiring a dream</h3>
+<ul>
+<li>Status becomes <code>retired</code>. The dream, its notes and its XP stay on record.</li>
+<li>It leaves the Home strip, and its share of the surplus returns to the others.</li>
+<li>Retiring can be undone at any time, and there is no countdown on it.</li>
+<li>Copy: “Set this one down for now. It is still here if you want it back.”</li>
+</ul>
+<h3 id="undoing-an-unconfirmed-action">Undoing an unconfirmed action</h3>
+<ul>
+<li>A plan that was never confirmed is simply removed. It earned nothing, so the ledger has nothing to take back.</li>
+<li>The estimate leaves the gap bridge at once and the dream strip returns to where it was.</li>
+<li>Copy: “Taken off the plan. Nothing else changes.”</li>
+</ul>
+<h3 id="undoing-a-confirmed-action">Undoing a confirmed action</h3>
+<ul>
+<li>XP that was awarded stays. Effort that happened is not subtracted, and the balance only goes up.</li>
+<li>The entry gets a note (“action undone; the XP stays”), and the monthly delta is removed from the bridge.</li>
+<li>Copy: “Undone. The XP you earned stays with you.”</li>
+</ul>
+<h3 id="missing-or-seasonal-expense-tags">Missing or seasonal expense tags</h3>
+<ul>
+<li>Without a tag, treat the month as ordinary and use the trailing average for the baseline, with <code>provenance: gentle_estimate</code>.</li>
+<li>A <code>festive</code> or <code>seasonal</code> tag moves that spend out of the ordinary baseline into its own line, so a festival month does not distort the steady figure.</li>
+<li>Show “estimate” beside the number, and let the person add the tag whenever they like. A tag only changes the picture. It never changes the stored transactions.</li>
+<li>Copy: “We’ve treated this as a usual month for now. Tell us if it was a festive one.”</li>
+</ul>
+<h3 id="missing-baseline-inputs">Missing baseline inputs</h3>
+<ul>
+<li>Use <code>gentle_estimate</code> from what we do have, and say so in words. Do not hide the number.</li>
+<li>Never block the loop on a missing input. A rough gap is more useful than none, and it improves as inputs arrive.</li>
+</ul>
+<h3 id="dream-already-covered">Dream already covered</h3>
+<ul>
+<li><code>monthly_gap_jpy</code> is <code>0</code>. The line reads “This dream is already funded.” There is nothing to do, so no action is pushed.</li>
+</ul>
+</div><div class="after-widgets"><figure class="code"><figcaption class="s">src/lib/journey/types.ts</figcaption><pre tabindex="0"><code>// Lokhi loop data contract. This file is the source of truth: the wiki&#39;s Data contract page renders it as written.
+// Everything is in whole yen. Money fields end in `_jpy`. Nothing here carries a score, a grade or a clock:
+// `health_score` and `as_of_date` are deliberately absent from every payload in the loop.
+
+/** How sure we are of a number. Shown to the user in plain words: &quot;estimate&quot; or &quot;confirmed&quot;. */
+export type Provenance = &#39;verified&#39; | &#39;imported&#39; | &#39;gentle_estimate&#39; | &#39;unverified&#39;;
+
+/** Home to Dream Lab. What Home already knows, handed over as it is. */
+export interface HomeToDreamLab {
+  monthly_surplus_jpy: number; // may be negative: that is a tighter month, not an error
+  liquid_savings_jpy: number;
+  provenance: Provenance;
+}
+
+/** Dream Lab to the loop. Where the chosen dream stands against real numbers. */
+export interface DreamLabLoopState {
+  active_dream_id: string;
+  target_jpy: number;
+  target_date: string; // YYYY-MM-DD
+  monthly_gap_jpy: number; // what it takes per month to arrive on target_date; 0 when already covered
+  selected_scenario_id: string | null;
+  provenance: Provenance;
+}
+
+/** Optimize or Grow back to Home and Dream Lab. One small action, with its honest size. */
+export interface ActionResult {
+  action_id: string;
+  source: &#39;optimize&#39; | &#39;grow&#39;;
+  estimated_monthly_delta_jpy: number; // positive = more room per month
+  completed_at: string | null; // null while it is only a plan
+  xp_awarded: number; // 0 until the action is confirmed
+  provenance: Provenance;
+}
+
+export type XpSource = &#39;guided_step&#39; | &#39;quest&#39; | &#39;optimize&#39; | &#39;grow&#39; | &#39;streak&#39; | &#39;badge&#39; | &#39;migrated_coins&#39;;
+
+/** The one reward currency. No second wallet: `tag` is cosmetic only and never carries a balance. */
+export interface XpEntry {
+  id: string;
+  at: string; // ISO timestamp
+  source: XpSource;
+  amount: number; // always &gt;= 0: effort already made is never taken back
+  verified: boolean;
+  tag?: string;
+  note?: string; // e.g. &quot;action undone; the XP stays&quot;
+}
+
+export interface XpLedger {
+  entries: XpEntry[];
+}
+
+export type DreamStatus = &#39;exploring&#39; | &#39;active&#39; | &#39;completed&#39; | &#39;retired&#39;;
+
+/** `lokhi_dreamlab_state` after the migration. v1 is whatever the app wrote before, see migrate.ts. */
+export interface DreamLabStateV2 {
+  version: 2;
+  dreams: Record&lt;string, { id: string; title: string; status: DreamStatus; target_jpy: number | null; target_date: string | null }&gt;;
+  loop: DreamLabLoopState | null;
+  home: HomeToDreamLab | null;
+  ledger: XpLedger;
+  /** Free-form, untouched by the migration: pinned task cards, board, expedition positions. */
+  ui: Record&lt;string, unknown&gt;;
+}
+
+/** Keys that must never appear in a loop payload. The migration strips them if an older state carries them. */
+export const NEVER_IN_LOOP = [&#39;health_score&#39;, &#39;as_of_date&#39;] as const;
+
+export const STORAGE_KEYS = {
+  dreamLab: &#39;lokhi_dreamlab_state&#39;,
+  home: &#39;lokhi_state&#39;,
+  guided: &#39;lokhi_guided_journey&#39;,
+  /** The wiki simulator&#39;s own key: it never touches the app&#39;s keys. */
+  simulator: &#39;lokhi_journey_sim_v1&#39;,
+} as const;
+</code></pre></figure><figure class="code"><figcaption class="s">src/lib/journey/migrate.ts</figcaption><pre tabindex="0"><code>// Reading `lokhi_dreamlab_state` safely. Anything we do not understand is kept, not dropped.
+import { NEVER_IN_LOOP, type DreamLabStateV2, type DreamStatus, type XpEntry } from &#39;./types.ts&#39;;
+
+/** One Dream Lab coin becomes one XP, so the number a person already sees never goes down. */
+export const COINS_TO_XP = 1;
+
+const STATUSES: DreamStatus[] = [&#39;exploring&#39;, &#39;active&#39;, &#39;completed&#39;, &#39;retired&#39;];
+const isRecord = (x: unknown): x is Record&lt;string, unknown&gt; =&gt; typeof x === &#39;object&#39; &amp;&amp; x !== null &amp;&amp; !Array.isArray(x);
+
+export interface MigrationReport {
+  state: DreamLabStateV2;
+  /** Plain-language notes for a quiet log line. Never shown as a warning to the user. */
+  notes: string[];
+}
+
+/** Removes the keys a loop payload must never carry, wherever they sit. */
+export function stripNeverInLoop&lt;T&gt;(value: T): T {
+  if (Array.isArray(value)) return value.map(stripNeverInLoop) as unknown as T;
+  if (!isRecord(value)) return value;
+  const out: Record&lt;string, unknown&gt; = {};
+  for (const [k, v] of Object.entries(value)) {
+    if ((NEVER_IN_LOOP as readonly string[]).includes(k)) continue;
+    out[k] = stripNeverInLoop(v);
+  }
+  return out as T;
+}
+
+export function migrateDreamLabState(raw: unknown, now: string = new Date().toISOString()): MigrationReport {
+  const notes: string[] = [];
+  const empty: DreamLabStateV2 = { version: 2, dreams: {}, loop: null, home: null, ledger: { entries: [] }, ui: {} };
+  if (!isRecord(raw)) return { state: empty, notes: [&#39;no saved state: starting fresh&#39;] };
+
+  const src = stripNeverInLoop(raw) as Record&lt;string, unknown&gt;;
+  if (src.version === 2) return { state: { ...empty, ...(src as Partial&lt;DreamLabStateV2&gt;), version: 2 }, notes };
+
+  const dreams: DreamLabStateV2[&#39;dreams&#39;] = {};
+  let coins = 0;
+  const oldDreams = isRecord(src.dreams) ? src.dreams : {};
+  for (const [id, d] of Object.entries(oldDreams)) {
+    if (!isRecord(d)) continue;
+    const status = STATUSES.includes(d.status as DreamStatus) ? (d.status as DreamStatus) : &#39;exploring&#39;;
+    dreams[id] = {
+      id,
+      title: typeof d.title === &#39;string&#39; ? d.title : id,
+      status,
+      target_jpy: typeof d.target === &#39;number&#39; ? d.target : typeof d.target_jpy === &#39;number&#39; ? d.target_jpy : null,
+      target_date: typeof d.target_date === &#39;string&#39; ? d.target_date : null,
+    };
+    if (typeof d.coins === &#39;number&#39;) coins += Math.max(0, d.coins);
+  }
+  if (typeof src.coins === &#39;number&#39;) coins += Math.max(0, src.coins);
+
+  const entries: XpEntry[] = [];
+  if (coins &gt; 0) {
+    entries.push({ id: &#39;migrated-coins&#39;, at: now, source: &#39;migrated_coins&#39;, amount: Math.round(coins * COINS_TO_XP), verified: true, tag: &#39;dream-lab&#39;, note: &#39;carried over from Dream Lab coins&#39; });
+    notes.push(`carried ${coins} coins over as ${Math.round(coins * COINS_TO_XP)} XP`);
+  }
+
+  // Everything else the old state held (pinned cards, board, expedition positions) is kept as it is.
+  const known = new Set([&#39;dreams&#39;, &#39;coins&#39;, &#39;version&#39;]);
+  const ui: Record&lt;string, unknown&gt; = {};
+  for (const [k, v] of Object.entries(src)) if (!known.has(k)) ui[k] = v;
+
+  return { state: { ...empty, dreams, ledger: { entries }, ui }, notes };
+}
+
+/** The only shape that leaves the loop. Picks the allowed fields by name, so nothing extra can ride along. */
+export function toLoopPayload&lt;T extends Record&lt;string, unknown&gt;&gt;(x: T, allowed: ReadonlyArray&lt;keyof T&gt;): Partial&lt;T&gt; {
+  const out: Partial&lt;T&gt; = {};
+  for (const k of allowed) if (k in x) out[k] = x[k];
+  return out;
+}
+</code></pre></figure><div class="tablewrap" role="region" aria-label="guidedPlanJourney steps 1 to 20" tabindex="0"><table class="dtable steps"><caption class="sr-only">guidedPlanJourney, steps 1 to 20, with the loop stage, proposed deep link, COM-B levers and a kind copy hook</caption><thead><tr><th scope="col">#</th><th scope="col">Step in the app</th><th scope="col">Type · XP</th><th scope="col">Lands in</th><th scope="col">Proposed deep link</th><th scope="col">COM-B</th><th scope="col">Meets</th><th scope="col">Copy hook</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="s">Understand</span><br>Welcome, Megha</td><td>info · 0</td><td>Visualize &amp; Analyze</td><td><code>/home#guided-plan</code></td><td>Automatic Motivation + Psychological Capability</td><td>Avoidance before starting</td><td>Take your time. You can pause anywhere and we will hold your place.</td></tr><tr><th scope="row">2</th><td><span class="s">Understand</span><br>Here&#39;s your starting picture</td><td>info · 10</td><td>Visualize &amp; Analyze</td><td><code>/home#snapshot</code></td><td>Psychological Capability + Automatic Motivation</td><td>Digit shock</td><td>Show ~¥8M saved first, the exact figure on tap. &quot;A very common place to start from.&quot;</td></tr><tr><th scope="row">3</th><td><span class="s">Understand</span><br>What does &#39;financial freedom&#39; mean to you?</td><td>input · 15</td><td>Dream</td><td><code>/dream-lab/new</code></td><td>Reflective Motivation</td><td>Self-doubt about wanting things</td><td>There are no wrong answers, and you can change this later.</td></tr><tr><th scope="row">4</th><td><span class="s">Protect</span><br>Every plan starts with a floor</td><td>info · 0</td><td>Visualize &amp; Analyze</td><td><code>/home#floor</code></td><td>Automatic Motivation</td><td>Worry about a bad month</td><td>A floor is there so a hard month lands softly.</td></tr><tr><th scope="row">5</th><td><span class="s">Protect</span><br>Your emergency fund</td><td>info · 20</td><td>Visualize &amp; Analyze</td><td><code>/home#emergency-fund</code></td><td>Psychological Capability</td><td>Comparing against a target</td><td>&quot;Half way there&quot; leads. The remaining amount follows.</td></tr><tr><th scope="row">6</th><td><span class="s">Protect</span><br>Set your emergency fund pace</td><td>simulate · 25</td><td>Dream</td><td><code>/dream-lab/emergency-fund</code></td><td>Physical Opportunity + Reflective Motivation</td><td>Not knowing what is realistic</td><td>Slide until it feels easy. The close date moves with you.</td></tr><tr><th scope="row">7</th><td><span class="s">Plan</span><br>Where your money goes each month</td><td>info · 15</td><td>Visualize &amp; Analyze</td><td><code>/home#monthly-flow</code></td><td>Psychological Capability</td><td>Fear of seeing spending</td><td>Start with what came in, then the shape of what went out. No verdicts.</td></tr><tr><th scope="row">8</th><td><span class="s">Plan</span><br>Give every yen a job</td><td>input · 25</td><td>Dream</td><td><code>/dream-lab/surplus-bridge</code></td><td>Reflective Motivation + Physical Opportunity</td><td>Idle money with no purpose attached</td><td>Jobs are suggestions you can move. Nothing is locked.</td></tr><tr><th scope="row">9</th><td><span class="s">NISA Ninja</span><br>Tax-free growth, explained</td><td>info · 15</td><td>Grow Wealth</td><td><code>/grow/nisa</code></td><td>Psychological Capability</td><td>Jargon that makes people step back</td><td>One idea, one example, then a pause.</td></tr><tr><th scope="row">10</th><td><span class="s">NISA Ninja</span><br>Your NISA room this year</td><td>info · 20</td><td>Grow Wealth</td><td><code>/grow/nisa#room</code></td><td>Psychological Capability + Reflective Motivation</td><td>Reading unused room as a failing</td><td>Unused room is room still open to you.</td></tr><tr><th scope="row">11</th><td><span class="s">NISA Ninja</span><br>Set your NISA contribution</td><td>simulate · 40</td><td>Grow Wealth</td><td><code>/grow/nisa#contribution</code></td><td>Physical Opportunity + Reflective Motivation</td><td>All-or-nothing thinking</td><td>Try three small amounts side by side. Any of them counts.</td></tr><tr><th scope="row">12</th><td><span class="s">Build</span><br>What to do with remaining cash</td><td>info · 15</td><td>Identify Opportunities</td><td><code>/optimize/idle-cash</code></td><td>Psychological Capability</td><td>Guilt about money sitting still</td><td>Cash that waited was also keeping you safe.</td></tr><tr><th scope="row">13</th><td><span class="s">Build</span><br>Set a cash-to-invest glide path</td><td>simulate · 30</td><td>Grow Wealth</td><td><code>/grow/glide-path</code></td><td>Physical Opportunity + Psychological Capability</td><td>Fear of a single wrong moment</td><td>Gradual means no single moment has to be right.</td></tr><tr><th scope="row">14</th><td><span class="s">Grow</span><br>A taxable strategy alongside NISA</td><td>info · 20</td><td>Grow Wealth</td><td><code>/grow/taxable</code></td><td>Psychological Capability</td><td>Complexity overload</td><td>Only what comes next. The rest waits.</td></tr><tr><th scope="row">15</th><td><span class="s">Grow</span><br>Shape your portfolio</td><td>input · 35</td><td>Grow Wealth</td><td><code>/grow/portfolio</code></td><td>Reflective Motivation</td><td>Feeling unqualified to choose</td><td>Here is a starting mix. Change any part of it.</td></tr><tr><th scope="row">16</th><td><span class="s">Grow</span><br>See it compound</td><td>simulate · 30</td><td>Grow Wealth</td><td><code>/grow/compound</code></td><td>Psychological Capability + Reflective Motivation</td><td>Short horizons</td><td>Show this year and next year together: the second-order view.</td></tr><tr><th scope="row">17</th><td><span class="s">Optimize</span><br>A quick protection check</td><td>input · 20</td><td>Identify Opportunities</td><td><code>/optimize/protection</code></td><td>Physical Opportunity + Automatic Motivation</td><td>Anxiety about gaps</td><td>Covered items first. Open ones are phrased as options.</td></tr><tr><th scope="row">18</th><td><span class="s">Optimize</span><br>Two more opportunities found</td><td>info · 25</td><td>Identify Opportunities</td><td><code>/optimize/opportunities</code></td><td>Physical Opportunity</td><td>Leaks that are hard to see</td><td>Pick one that feels easy. None is urgent.</td></tr><tr><th scope="row">19</th><td><span class="s">Financial Freedom</span><br>Before and after</td><td>info · 40</td><td>Visualize &amp; Analyze</td><td><code>/home#before-after</code></td><td>Automatic Motivation + Reflective Motivation</td><td>Not noticing progress</td><td>Lead with what moved. Starting point shown as a place, not a score.</td></tr><tr><th scope="row">20</th><td><span class="s">Financial Freedom</span><br>Your plan is live</td><td>info · 200</td><td>Visualize &amp; Analyze</td><td><code>/home#journey-map</code></td><td>Reflective Motivation + Social Opportunity</td><td>Ending on a verdict</td><td>Lands on Home with the dream strip moving. Lokhi checks in; the owl stays close.</td></tr></tbody><tfoot><tr><td colspan="8">The 20 steps add up to 600 XP.</td></tr></tfoot></table></div></div><nav class="jpn" aria-label="Previous and next"><a href="/lokhi-wiki/user-journey/seams">← Seams &amp; fixes</a><a href="/lokhi-wiki/user-journey/simulator">Simulator →</a></nav></main></body></html>

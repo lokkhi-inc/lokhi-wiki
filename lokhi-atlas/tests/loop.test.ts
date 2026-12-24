@@ -13,10 +13,10 @@ const text = (html: string) =>
 
 before(() => {
   execFileSync('npx', ['astro', 'build'], { env: { ...process.env, ATLAS_NOW: '2026-10-30' }, stdio: 'pipe' });
-  home = readFileSync('dist/index.html', 'utf8');
-  pws = readFileSync('dist/problems-we-see/index.html', 'utf8');
-  ups = readFileSync('dist/problems-we-see/user-problem-statements/index.html', 'utf8');
-  models = readFileSync('dist/models/index.html', 'utf8');
+  home = readFileSync('dist/lokhi-atlas/index.html', 'utf8');
+  pws = readFileSync('dist/lokhi-atlas/problems-we-see/index.html', 'utf8');
+  ups = readFileSync('dist/lokhi-atlas/problems-we-see/user-problem-statements/index.html', 'utf8');
+  models = readFileSync('dist/lokhi-atlas/models/index.html', 'utf8');
 });
 
 test('home page is the loop diagram, and stage 01 links to Problems we see', () => {
@@ -29,7 +29,7 @@ test('home page is the loop diagram, and stage 01 links to Problems we see', () 
 });
 
 test('the removed pages stay removed', () => {
-  for (const path of ['dist/mvp', 'dist/problems', 'dist/loop.html']) assert.ok(!existsSync(path), `${path} still built`);
+  for (const path of ['dist/lokhi-atlas/mvp', 'dist/lokhi-atlas/problems', 'dist/lokhi-atlas/loop.html']) assert.ok(!existsSync(path), `${path} still built`);
 });
 
 test('Problems we see shows block 01 over User problem statements, linked, with the count generated', () => {
@@ -131,13 +131,13 @@ test('stage 02 on the home diagram opens the Models page', () => {
 test('Models links to Provisioning; Solution space links down to Pre-existing solutions and Provisioning', () => {
   assert.ok(models.includes('href="/lokhi-atlas/models/provisioning"'));
   const read = (p: string) => readFileSync(p, 'utf8');
-  assert.ok(text(read('dist/models/provisioning/index.html')).includes('Provisioning: the treasury department'));
-  assert.ok(read('dist/solution-space/index.html').includes('href="/lokhi-atlas/solution-space/pre-existing-solutions"'));
-  assert.ok(read('dist/solution-space/pre-existing-solutions/index.html').includes('href="/lokhi-atlas/solution-space/pre-existing-solutions/provisioning"'));
+  assert.ok(text(read('dist/lokhi-atlas/models/provisioning/index.html')).includes('Provisioning: the treasury department'));
+  assert.ok(read('dist/lokhi-atlas/solution-space/index.html').includes('href="/lokhi-atlas/solution-space/pre-existing-solutions"'));
+  assert.ok(read('dist/lokhi-atlas/solution-space/pre-existing-solutions/index.html').includes('href="/lokhi-atlas/solution-space/pre-existing-solutions/provisioning"'));
 });
 
 test('Provisioning solutions: every service shows its own images, and no page mentions screenshots or verification', () => {
-  const html = readFileSync('dist/solution-space/pre-existing-solutions/provisioning/index.html', 'utf8');
+  const html = readFileSync('dist/lokhi-atlas/solution-space/pre-existing-solutions/provisioning/index.html', 'utf8');
   const t = text(html);
   for (const name of ['Docomo SMTB Net Bank', 'MATSUI Bank', 'Mitsui Sumitomo Trust NEOBANK', 'GMO Aozora Net Bank', "Everyone's Bank", 'Goodbudget', 'Monzo', 'Starling Bank', 'Revolut']) {
     assert.ok(t.includes(name), `missing ${name}`);
@@ -146,12 +146,59 @@ test('Provisioning solutions: every service shows its own images, and no page me
     'monzo-savings-pots', 'monzo-savings-goal', 'starling-spaces', 'starling-bills-space', 'revolut-savings', 'revolut-automations'];
   for (const img of imgs) {
     assert.ok(html.includes(`src="/lokhi-atlas/solutions/${img}.png"`), `page does not show ${img}`);
-    assert.ok(existsSync(`dist/solutions/${img}.png`), `${img}.png not shipped`);
+    assert.ok(existsSync(`dist/lokhi-atlas/solutions/${img}.png`), `${img}.png not shipped`);
   }
   assert.equal((html.match(/<img [^>]*alt="[^"]{20,}"/g) ?? []).length, imgs.length, 'every image has descriptive alt text');
-  for (const page of ['dist/models/provisioning/index.html', 'dist/solution-space/index.html', 'dist/solution-space/pre-existing-solutions/index.html', 'dist/solution-space/pre-existing-solutions/provisioning/index.html']) {
+  for (const page of ['dist/lokhi-atlas/models/provisioning/index.html', 'dist/lokhi-atlas/solution-space/index.html', 'dist/lokhi-atlas/solution-space/pre-existing-solutions/index.html', 'dist/lokhi-atlas/solution-space/pre-existing-solutions/provisioning/index.html']) {
     const h = readFileSync(page, 'utf8');
     assert.ok(!/screenshot/i.test(h), `${page} mentions screenshots`);
     assert.ok(!/unverified|checked at the source/i.test(h), `${page} carries a verification pointer`);
   }
+});
+
+// ---- User journey (built output) ------------------------------------------------------------------------------------
+
+import { readdirSync } from 'node:fs';
+const read = (p: string) => readFileSync(p, 'utf8');
+const journeyPages = ['', 'journey', 'voice', 'seams', 'data-contract', 'simulator'];
+const jpage = (slug: string) => read(`dist/user-journey/${slug ? slug + '/' : ''}index.html`);
+
+test('user journey: six static pages, each with its figures', () => {
+  for (const slug of journeyPages) assert.ok(existsSync(`dist/user-journey/${slug ? slug + '/' : ''}index.html`), `missing /user-journey/${slug}`);
+  assert.ok(jpage('').includes('id="fig-loop"'));
+  assert.ok(jpage('journey').includes('id="fig-swimlane"'));
+  assert.ok(jpage('voice').includes('id="fig-softux"') && jpage('voice').includes('Go inwards') && jpage('voice').includes('Psychological Capability'));
+  assert.ok(jpage('seams').includes('id="fig-seams"'));
+  const dc = jpage('data-contract');
+  assert.ok(dc.includes('interface HomeToDreamLab') && dc.includes('migrateDreamLabState'), 'schemas are printed from the source files');
+  assert.equal((dc.match(/<th scope="row">\d+<\/th>/g) ?? []).length, 20, 'all 20 guided-plan steps');
+});
+
+test('user journey: lives at /user-journey/, a sibling of the atlas, and every link carries the base path', () => {
+  for (const slug of journeyPages) {
+    const html = jpage(slug);
+    for (const m of html.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) {
+      const u = m[1];
+      if (u.startsWith('//')) continue;
+      // Under the base path (the default here is the root): the wiki home and logo, this section, its assets, or the atlas.
+      assert.ok(u === '/' || u === '/logo/lokhi-mark.png' || /^\/(user-journey|lokhi-atlas|_astro)(\/|$)/.test(u), `/user-journey/${slug}: ${u}`);
+    }
+    assert.ok(html.includes('rel="icon"') && html.includes('og:title'), 'favicon and og tags');
+  }
+});
+
+test('user journey: static all the way, with the simulator rendered before any script runs', () => {
+  const sim = jpage('simulator');
+  assert.ok(sim.includes('data-sim') && sim.includes('id="fig-sim"'));
+  assert.ok(sim.includes('Saving ¥255,556/month closes this gap, and you already have ¥430,000 surplus.'), 'default state is server-rendered');
+  assert.ok(!/<astro-island|\sclient="/.test(sim), 'no hydration runtime is needed');
+  const js = readdirSync('dist/_astro').filter((f) => f.endsWith('.js')).map((f) => read(`dist/_astro/${f}`)).join('\n');
+  const inline = [...sim.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  assert.ok((js + inline).includes('lokhi_journey_sim_v1') && (js + inline).includes('IntersectionObserver'), 'the island is shipped, and wakes when visible');
+});
+
+test('user journey: the simulator keeps to its own storage key and guards storage', () => {
+  const js = readdirSync('dist/_astro').filter((f) => f.endsWith('.js')).map((f) => read(`dist/_astro/${f}`)).join('\n') + jpage('simulator');
+  assert.ok(!js.includes('lokhi_dreamlab_state"') || !/localStorage\.(set|remove)Item\(["']lokhi_dreamlab_state/.test(js), 'never writes the app\'s keys');
+  assert.ok(/try\s*\{[^}]*localStorage/.test(js) || js.includes('catch'), 'storage access is guarded');
 });

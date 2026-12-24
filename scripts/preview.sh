@@ -6,6 +6,28 @@ cd "$(dirname "$0")/.."
 BASE="${1:-}"; PORT="${2:-8000}"
 [[ -f _site/index.html ]] || { echo "error: _site/ is empty; run 'make build' first." >&2; exit 1; }
 
+# If the port is taken (often an earlier preview still running), use the next free one and say so.
+free_port() {
+  python3 - "$1" <<'PY'
+import socket, sys
+start = int(sys.argv[1])
+for port in range(start, start + 20):
+    with socket.socket() as s:
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            s.bind(("", port))
+        except OSError:
+            continue
+        print(port)
+        break
+else:
+    sys.exit(1)
+PY
+}
+WANT="$PORT"
+PORT="$(free_port "$WANT")" || { echo "error: no free port between $WANT and $((WANT + 19)). Stop other servers or pass PORT=<n>." >&2; exit 1; }
+[[ "$PORT" == "$WANT" ]] || echo "Port $WANT is busy (an earlier preview may still be running); using $PORT instead."
+
 ROOT="$PWD/_site"
 if [[ -n "$BASE" ]]; then
   TMP="$(mktemp -d "${TMPDIR:-/tmp}/lokhi-preview.XXXXXX")"

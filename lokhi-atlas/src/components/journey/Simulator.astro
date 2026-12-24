@@ -1,0 +1,191 @@
+---
+// The Loop & Gap Simulator. Fully rendered at build time from the same functions the browser uses, so it reads
+// correctly with JavaScript off. A small script then makes it interactive once it scrolls into view.
+// (No UI framework is installed, so Astro's `client:visible` is not available here; the script does the same job.)
+import { ACTIONS, PRESETS, computeView, initialState } from '../../lib/journey/sim.ts';
+import { STAGES } from '../../lib/journey/stages.ts';
+import { formatExact } from '../../lib/journey/gap.ts';
+import Owl from './Owl.astro';
+const s0 = initialState('home-deposit');
+const v0 = computeView(s0);
+---
+<figure class="fig sim" id="fig-sim" data-sim>
+  <div class="sim-head">
+    <p class="s">Loop &amp; Gap Simulator · a model, not advice</p>
+    <p class="sim-note">These are made-up numbers, in the spirit of the app's mock data. Nothing you set here is saved anywhere but this browser.</p>
+  </div>
+
+  <div class="sim-grid">
+    <div class="sim-col">
+      <div role="tablist" aria-label="Lokhi's voice by stage" class="sim-tabs">
+        {STAGES.map((st, i) => <button type="button" role="tab" class="jpill" data-stage={st.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{st.n} {st.name.split(' ')[0]}</button>)}
+      </div>
+
+      <label class="ctl"><span class="s">A dream to look at</span>
+        <select data-in="preset">{PRESETS.map((p) => <option value={p.id} selected={p.id === s0.presetId}>{p.title}</option>)}</select>
+      </label>
+      <label class="ctl"><span class="s">What Home says is left each month <output data-out-val="surplus">{formatExact(s0.surplus_jpy)}</output></span>
+        <input type="range" data-in="surplus" min="-100000" max="600000" step="10000" value={s0.surplus_jpy} />
+      </label>
+      <label class="ctl"><span class="s">Already set aside for it <output data-out-val="saved">{formatExact(s0.saved_jpy)}</output></span>
+        <input type="range" data-in="saved" min="0" max="6000000" step="50000" value={s0.saved_jpy} />
+      </label>
+      <label class="ctl"><span class="s">Months to get there <output data-out-val="months">{s0.months}</output></span>
+        <input type="range" data-in="months" min="3" max="60" step="1" value={s0.months} />
+      </label>
+
+      <fieldset class="acts"><legend class="s">One small action (optional)</legend>
+        {ACTIONS.map((a) => (
+          <div class="act" data-act={a.id}>
+            <label><input type="checkbox" data-plan={a.id} /> <span>{a.label}</span></label>
+            <span class="s">{a.detail} · about +{formatExact(a.delta_jpy)}/month, an estimate</span>
+            <button type="button" class="ghost" data-confirm={a.id} disabled>Mark as done · +{a.xp} XP</button>
+          </div>
+        ))}
+      </fieldset>
+    </div>
+
+    <div class="sim-col out">
+      <p class="home" data-out="home">{v0.homeLine}</p>
+
+      <div class="bridge" aria-hidden="true">
+        <div class="brow"><span class="s">Gap</span><span class="track"><i class="fill gap" data-bar="gap" style={`--w:${v0.bridge.gapPct}%`}></i></span></div>
+        <div class="brow"><span class="s">Room</span><span class="track"><i class="fill room" data-bar="room" style={`--w:${v0.bridge.availablePct}%`}></i></span></div>
+      </div>
+      <p class="aha" data-out="aha" aria-live="polite">{v0.aha}</p>
+      <p class="s"><span class="chip" data-out="prov">{v0.provenance === 'verified' ? 'confirmed' : 'estimate'}</span> <span data-out="close"></span></p>
+
+      <div class="deeplink">
+        <p class="s">Opens in the app</p>
+        <p class="route"><code data-out="route">{v0.route}</code></p>
+        <p><span class="pill">Back to Home · dream strip <b data-out="strip">{v0.strip.from}% → {v0.strip.to}%</b></span></p>
+      </div>
+
+      <div class="voices">
+        <p class="lokhi"><span class="s">Lokhi</span><span data-out="lokhi">{v0.lokhi}</span></p>
+        <p class="owlp"><Owl size={36} /><span data-out="owl">{v0.owl}</span></p>
+      </div>
+
+      <div class="xp">
+        <p class="s">One XP ledger</p>
+        <p class="xpn"><span data-out="xp">{v0.xp}</span> <span class="s">XP</span></p>
+        <ul data-out="xplines" class="xplines"></ul>
+        <button type="button" class="ghost" data-reset>Start over</button>
+      </div>
+    </div>
+  </div>
+  <figcaption class="s">Figure 5. Home baseline → monthly gap → one small action → Home moves. Copy and owl follow the stage you pick.</figcaption>
+</figure>
+
+<script>
+  import { ACTIONS, computeView, confirmAction, initialState, presetById, togglePlan, type SimState } from '../../lib/journey/sim.ts';
+  import { STAGES, type StageId } from '../../lib/journey/stages.ts';
+  import { formatExact } from '../../lib/journey/gap.ts';
+  import { STORAGE_KEYS } from '../../lib/journey/types.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-sim]');
+
+  const valid = (x: unknown): x is SimState => {
+    if (typeof x !== 'object' || x === null) return false;
+    const s = x as Partial<SimState>;
+    return typeof s.presetId === 'string' && typeof presetById(s.presetId).id === 'string'
+      && [s.surplus_jpy, s.saved_jpy, s.months].every((n) => typeof n === 'number' && Number.isFinite(n))
+      && STAGES.some((st) => st.id === s.stage) && !!s.pledged && !!s.done && !!s.ledger && Array.isArray(s.ledger.entries);
+  };
+  const load = (): SimState => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEYS.simulator);
+      const parsed: unknown = raw ? JSON.parse(raw) : null;
+      if (valid(parsed)) return parsed;
+    } catch { /* storage can be blocked: start from the default */ }
+    return initialState();
+  };
+  const save = (s: SimState) => { try { window.localStorage.setItem(STORAGE_KEYS.simulator, JSON.stringify(s)); } catch { /* fine without it */ } };
+
+  function init(el: HTMLElement) {
+    let state = load();
+    const q = <T extends HTMLElement>(sel: string) => el.querySelector<T>(sel);
+    const out = (k: string) => q<HTMLElement>(`[data-out="${k}"]`);
+
+    const paint = () => {
+      const v = computeView(state);
+      const p = presetById(state.presetId);
+      q<HTMLSelectElement>('[data-in="preset"]')!.value = p.id;
+      for (const [k, val] of [['surplus', state.surplus_jpy], ['saved', state.saved_jpy], ['months', state.months]] as const) {
+        const input = q<HTMLInputElement>(`[data-in="${k}"]`)!;
+        input.value = String(val);
+        const o = q<HTMLElement>(`[data-out-val="${k}"]`)!;
+        o.textContent = k === 'months' ? String(val) : formatExact(val);
+      }
+      out('home')!.textContent = v.homeLine;
+      out('aha')!.textContent = v.aha;
+      out('prov')!.textContent = v.provenance === 'verified' ? 'confirmed' : 'estimate';
+      out('close')!.textContent = v.gap.months_to_close === null ? '' : v.gap.months_to_close === 0 ? '' : `At this pace: about ${v.gap.months_to_close} months.`;
+      out('route')!.textContent = v.route;
+      out('strip')!.textContent = `${v.strip.from}% → ${v.strip.to}%`;
+      out('lokhi')!.textContent = v.lokhi;
+      out('owl')!.textContent = v.owl;
+      out('xp')!.textContent = String(v.xp);
+      q<HTMLElement>('[data-bar="gap"]')!.style.setProperty('--w', `${Math.min(100, v.bridge.gapPct)}%`);
+      q<HTMLElement>('[data-bar="room"]')!.style.setProperty('--w', `${Math.min(100, v.bridge.availablePct)}%`);
+      const list = out('xplines')!;
+      list.replaceChildren(...v.xpLines.map((l) => { const li = document.createElement('li'); li.textContent = l.text; return li; }));
+      for (const a of ACTIONS) {
+        const box = q<HTMLInputElement>(`[data-plan="${a.id}"]`)!;
+        const btn = q<HTMLButtonElement>(`[data-confirm="${a.id}"]`)!;
+        box.checked = state.pledged[a.id];
+        btn.disabled = !state.pledged[a.id] || state.done[a.id];
+        btn.textContent = state.done[a.id] ? 'Done · XP added' : `Mark as done · +${a.xp} XP`;
+      }
+      el.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach((b) => {
+        const on = b.dataset.stage === state.stage;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      save(state);
+    };
+
+    const set = (next: SimState) => { state = next; paint(); };
+    const now = () => new Date().toISOString();
+
+    el.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement | HTMLSelectElement;
+      const k = (t as HTMLElement).dataset.in;
+      if (k === 'preset') { const p = presetById(t.value); set({ ...state, presetId: p.id, surplus_jpy: p.surplus_jpy, saved_jpy: p.saved_jpy, months: p.months }); }
+      else if (k === 'surplus') set({ ...state, surplus_jpy: Number(t.value) });
+      else if (k === 'saved') set({ ...state, saved_jpy: Number(t.value) });
+      else if (k === 'months') set({ ...state, months: Number(t.value) });
+    });
+    el.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      const id = t.dataset.plan;
+      if (id === 'optimize' || id === 'grow') set(togglePlan(state, id, now()));
+    });
+    el.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-confirm],[data-stage],[data-reset]');
+      if (!t) return;
+      if (t.dataset.confirm === 'optimize' || t.dataset.confirm === 'grow') set(confirmAction(state, t.dataset.confirm, now()));
+      else if (t.dataset.stage) set({ ...state, stage: t.dataset.stage as StageId });
+      else if ('reset' in t.dataset) set(initialState());
+    });
+    el.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement;
+      if (!t.dataset.stage || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      const i = STAGES.findIndex((s) => s.id === state.stage);
+      const n = STAGES[(i + (e.key === 'ArrowRight' ? 1 : STAGES.length - 1)) % STAGES.length];
+      set({ ...state, stage: n.id });
+      el.querySelector<HTMLButtonElement>(`[data-stage="${n.id}"]`)?.focus();
+    });
+    paint();
+  }
+
+  // Wake up when it scrolls into view; fall back to starting straight away.
+  if (root) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); init(root); }
+      }, { rootMargin: '200px' });
+      io.observe(root);
+    } else init(root);
+  }
+</script>

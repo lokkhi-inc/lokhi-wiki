@@ -1,10 +1,13 @@
 ---
 import '../styles/hairline.css';
-import { url, wikiHome } from '../lib/url';
+import { site, url, wikiHome } from '../lib/url';
 
 interface Crumb { label: string; href?: string }
-interface Props { title: string; description?: string; crumbs?: Crumb[]; wide?: boolean }
-const { title, description = 'Lokhi atlas', crumbs = [], wide = false } = Astro.props;
+interface Props { title: string; description?: string; crumbs?: Crumb[]; wide?: boolean; root?: 'atlas' | 'journey' }
+const { title, description = 'Lokhi atlas', crumbs = [], wide = false, root = 'atlas' } = Astro.props;
+const siteName = root === 'journey' ? 'Lokhi wiki' : 'Lokhi atlas';
+// The wiki logo lives one level above the atlas; every link goes through the base-aware helpers.
+const icon = `${wikiHome()}logo/lokhi-mark.png`;
 ---
 
 <!doctype html>
@@ -14,7 +17,11 @@ const { title, description = 'Lokhi atlas', crumbs = [], wide = false } = Astro.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
-    <title>{title} · Lokhi atlas</title>
+    <title>{title} · {siteName}</title>
+    <link rel="icon" type="image/png" href={icon} />
+    <meta property="og:title" content={`${title} · ${siteName}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
@@ -24,7 +31,7 @@ const { title, description = 'Lokhi atlas', crumbs = [], wide = false } = Astro.
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href={wikiHome()}>Lokhi wiki</a></li>
-          <li><a href={url('/')}>Atlas loop</a></li>
+          {root === 'atlas' ? <li><a href={url('/')}>Atlas loop</a></li> : <li><a href={site('/user-journey')}>User journey</a></li>}
           {crumbs.map((c) => (
             <li>{c.href ? <a href={url(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
           ))}

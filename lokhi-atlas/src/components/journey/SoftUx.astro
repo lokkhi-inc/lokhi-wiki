@@ -1,0 +1,81 @@
+---
+// Scroll 1, 2, 7 and 8, before and after. "Before" pairs are the patterns we are moving away from, shown plainly;
+// every "after" keeps the exact math underneath and changes only what is said and how it looks.
+import { formatApprox, formatExact, heroSize } from '../../lib/journey/gap.ts';
+import Owl from './Owl.astro';
+const total = 959_590; // the figure that startled readers in Scroll 1
+const approx = formatApprox(total, 'INR');
+const exact = formatExact(total, 'INR');
+const size = heroSize(total);
+---
+<figure class="fig softux" id="fig-softux">
+  <div class="pair" id="scroll-1">
+    <div class="ux before" aria-label="Before, Scroll 1">
+      <span class="tag">BEFORE · SCROLL 1</span>
+      <p class="hero xl">{exact}</p>
+      <p class="s">spent this year</p>
+      <p class="note">Seven digits at 64px reads as a number to be afraid of, before it reads as anything else.</p>
+    </div>
+    <div class="ux after glow-amber" aria-label="After, Scroll 1">
+      <span class="tag">AFTER · SCROLL 1</span>
+      <p class="lead">You really focused on wellness this year.</p>
+      <p class="hero lg" data-size={size}>{approx}</p>
+      <details><summary class="s">Show the exact figure</summary><p class="exact">{exact}</p></details>
+      <p class="note">What the spending <em>shows</em> comes first. The number is smaller, softer, and the exact one is one tap away.</p>
+    </div>
+  </div>
+
+  <div class="pair" id="scroll-2">
+    <div class="ux before" aria-label="Before, Scroll 2">
+      <span class="tag">BEFORE · SCROLL 2</span>
+      <svg viewBox="0 0 240 130" role="img" aria-label="Rising vertical bars" focusable="false">
+        <path d="M10 120 H230" class="axis" />
+        {[28, 46, 70, 96, 118].map((h, i) => <rect x={22 + i * 42} y={120 - h} width="26" height={h} fill="none" class="bar" />)}
+      </svg>
+      <p class="note">Bars that climb read as mounting cost. Hard corners feel like a spreadsheet.</p>
+    </div>
+    <div class="ux after glow-rose" aria-label="After, Scroll 2">
+      <span class="tag">AFTER · SCROLL 2</span>
+      <svg viewBox="0 0 280 150" role="img" aria-label="Soft shapes sized by share of spending: home, wellness, family, everything else" focusable="false">
+        <path class="blob" fill="#ffe1a1" d="M20 60 C 18 22, 78 12, 112 30 C 146 48, 150 96, 112 112 C 74 128, 22 104, 20 60 Z" />
+        <path class="blob" fill="#ffb3c8" d="M130 40 C 140 12, 196 8, 214 34 C 232 60, 214 92, 182 98 C 150 104, 122 70, 130 40 Z" />
+        <path class="blob" fill="#b5dda4" d="M182 104 C 196 92, 244 94, 252 116 C 258 138, 214 146, 192 138 C 176 130, 172 114, 182 104 Z" />
+        <path class="blob" fill="#fff" d="M128 112 C 134 102, 160 102, 164 116 C 168 130, 138 138, 128 126 C 124 120, 124 116, 128 112 Z" />
+        <text x="66" y="74" class="bl">Home</text><text x="172" y="58" class="bl">Wellness</text><text x="216" y="122" class="bl">Family</text>
+      </svg>
+      <p class="note">Shapes sized by share, no axis to climb. The same colours as the rest of Lokhi; the numbers wait behind each one.</p>
+    </div>
+  </div>
+
+  <div class="pair" id="scroll-7">
+    <div class="ux before" aria-label="Before, Scroll 7">
+      <span class="tag">BEFORE · SCROLL 7</span>
+      <p class="lead">Beauty &amp; grooming</p>
+      <p class="hero md">₹45,000</p>
+      <p class="s">high spend</p>
+      <p class="note">A label like "high" lands on a category that already carries stigma.</p>
+    </div>
+    <div class="ux after glow-blush" aria-label="After, Scroll 7">
+      <span class="tag">AFTER · SCROLL 7</span>
+      <p class="lead">Glam-up &amp; self-care</p>
+      <p class="body">The festive season, feeling good. A lot of the joy went here.</p>
+      <div class="mock"><span class="mockbtn">Keep it as it is</span><span class="mockbtn">Make room another way</span></div>
+      <p class="note">Intent first. Adjusting is offered, never assumed.</p>
+    </div>
+  </div>
+
+  <div class="pair" id="scroll-8">
+    <div class="ux before" aria-label="Before, Scroll 8">
+      <span class="tag">BEFORE · SCROLL 8</span>
+      <p class="lead">You overspent by ₹28,400.</p>
+      <p class="note">A diagnosis, and nowhere to go. It is the last thing the person sees.</p>
+    </div>
+    <div class="ux after glow-amber" aria-label="After, Scroll 8">
+      <span class="tag">AFTER · SCROLL 8</span>
+      <div class="owlrow"><Owl size={48} /><p class="lead">This year ran about ₹28K tighter than it brought in. That is something we can work with.</p></div>
+      <div class="mock"><span class="mockbtn primary">Here's how you can streamline your expenses</span><span class="mockbtn">Here's how to change this</span></div>
+      <p class="note">Every summary ends on a clickable way forward into Optimize or Grow.</p>
+    </div>
+  </div>
+  <figcaption class="s">Figure 4. Scroll 1, 2, 7 and 8, before and after. Buttons here are illustrations, not links.</figcaption>
+</figure>

@@ -1,0 +1,25 @@
+---
+import { JOURNEY_STEPS, TOTAL_STEP_XP } from '../../lib/journey/steps.ts';
+import { stageById } from '../../lib/journey/stages.ts';
+---
+<div class="tablewrap" role="region" aria-label="guidedPlanJourney steps 1 to 20" tabindex="0">
+  <table class="dtable steps">
+    <caption class="sr-only">guidedPlanJourney, steps 1 to 20, with the loop stage, proposed deep link, COM-B levers and a kind copy hook</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Step in the app</th><th scope="col">Type · XP</th><th scope="col">Lands in</th><th scope="col">Proposed deep link</th><th scope="col">COM-B</th><th scope="col">Meets</th><th scope="col">Copy hook</th></tr></thead>
+    <tbody>
+      {JOURNEY_STEPS.map((s) => (
+        <tr>
+          <th scope="row">{s.id}</th>
+          <td><span class="s">{s.phase}</span><br />{s.title}</td>
+          <td>{s.actionType} · {s.xp}</td>
+          <td>{stageById(s.stage).name}</td>
+          <td><code>{s.route}</code></td>
+          <td>{s.comb.join(' + ')}</td>
+          <td>{s.weakness}</td>
+          <td>{s.hook}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot><tr><td colspan="8">The 20 steps add up to {TOTAL_STEP_XP} XP.</td></tr></tfoot>
+  </table>
+</div>

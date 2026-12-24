@@ -1,0 +1,20 @@
+---
+import { STAGES } from '../../lib/journey/stages.ts';
+---
+<div class="tablewrap" role="region" aria-label="Lokhi's four voices" tabindex="0">
+  <table class="dtable">
+    <caption class="sr-only">Lokhi's four voices: lens, roles, COM-B levers and the pattern each one meets</caption>
+    <thead><tr><th scope="col">Stage</th><th scope="col">Lens</th><th scope="col">Lokhi is…</th><th scope="col">Main COM-B levers</th><th scope="col">The pattern we meet</th></tr></thead>
+    <tbody>
+      {STAGES.map((s) => (
+        <tr>
+          <th scope="row"><span class="s">{s.n} · {s.surface}</span><br />{s.name}</th>
+          <td>"{s.lens}"</td>
+          <td>{s.roles.join(', ')}</td>
+          <td>{s.comb.join(' + ')}</td>
+          <td>{s.weakness}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

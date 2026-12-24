@@ -1,0 +1,14 @@
+---
+// Shows a source file exactly as it is, so the docs cannot drift from the code.
+import types from '../../lib/journey/types.ts?raw';
+import migrate from '../../lib/journey/migrate.ts?raw';
+import gap from '../../lib/journey/gap.ts?raw';
+interface Props { which: 'types' | 'migrate' | 'gap' }
+const { which } = Astro.props;
+const files = { types: ['src/lib/journey/types.ts', types], migrate: ['src/lib/journey/migrate.ts', migrate], gap: ['src/lib/journey/gap.ts', gap] } as const;
+const [name, code] = files[which];
+---
+<figure class="code">
+  <figcaption class="s">{name}</figcaption>
+  <pre tabindex="0"><code>{code}</code></pre>
+</figure>

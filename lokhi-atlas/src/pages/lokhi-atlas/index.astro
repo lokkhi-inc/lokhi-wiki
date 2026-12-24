@@ -2,8 +2,8 @@
 // The home page is the loop diagram. atlas-loop.html at the repo root is the single source.
 // Stage links point at the sub pages that exist; the rest keep the file's #part-N defaults.
 // Add a sub page, then put its path in the matching slot (stage 01 is first).
-import raw from '../../atlas-loop.html?raw';
-import { url, wikiHome } from '../lib/url';
+import raw from '../../../atlas-loop.html?raw';
+import { url, wikiHome } from '../../lib/url';
 
 const links = [url('/problems-we-see'), url('/models'), url('/solution-space'), null, null];
 const back = `<a class="wiki-back" href="${wikiHome()}">&larr; Lokhi wiki</a>`;

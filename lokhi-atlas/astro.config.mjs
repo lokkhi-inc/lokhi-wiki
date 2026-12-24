@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// The atlas is served as a subpath of the wiki: <wiki root>/lokhi-atlas/.
-// ATLAS_BASE overrides it (the Pages workflow sets /<repo>/lokhi-atlas).
+// One Astro project, two sibling sections of the wiki: /lokhi-atlas/ and /user-journey/.
+// WIKI_BASE is the path the whole wiki is hosted under: '' at the domain root, '/<repo>' on a GitHub Pages
+// project site. `make build` sets it from the git remote. Locally, `npm run dev` serves at the root.
+// Markdown pages use relative links (see CLAUDE.md), so no Markdown plugin or extra package is needed.
 export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
-  base: process.env.ATLAS_BASE || '/lokhi-atlas',
+  base: process.env.WIKI_BASE || '/',
 });

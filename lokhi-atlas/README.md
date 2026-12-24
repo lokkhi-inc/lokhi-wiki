@@ -5,7 +5,7 @@ sub pages. Problem cards live in `src/content/problems/` and are validated by `n
 
 ```sh
 npm install
-npm run dev          # http://localhost:4321
+npm run dev          # http://localhost:4321/lokhi-atlas/ and /user-journey/
 npm run check        # validate cards and types
 npm run new:problem -- <slug> --category budgeting
 ```

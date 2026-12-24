@@ -1,0 +1,21 @@
+---
+import { site } from '../../lib/url';
+interface Page { id: string; title: string }
+interface Props { pages: Page[]; current: string; part?: 'tabs' | 'pager' }
+const { pages, current, part = 'tabs' } = Astro.props;
+const href = (id: string) => site(id === 'index' ? '/user-journey' : `/user-journey/${id}`);
+const i = pages.findIndex((p) => p.id === current);
+const prev = i > 0 ? pages[i - 1] : null;
+const next = i >= 0 && i < pages.length - 1 ? pages[i + 1] : null;
+---
+{part === 'tabs' && <nav class="jnav" aria-label="User journey pages">
+  <ul>
+    {pages.map((p) => <li><a class="jpill" href={href(p.id)} aria-current={p.id === current ? 'page' : undefined}>{p.title}</a></li>)}
+  </ul>
+</nav>}
+{part === 'pager' && (prev || next) && (
+  <nav class="jpn" aria-label="Previous and next">
+    {prev ? <a href={href(prev.id)}>← {prev.title}</a> : <span />}
+    {next ? <a href={href(next.id)}>{next.title} →</a> : <span />}
+  </nav>
+)}

@@ -1,0 +1,24 @@
+---
+import { HORIZONS } from '../../lib/journey/horizons.ts';
+import { stageById } from '../../lib/journey/stages.ts';
+---
+<figure class="fig" id="fig-swimlane">
+  <div class="tablewrap" role="region" aria-label="Four-horizon swimlane" tabindex="0">
+    <table class="dtable swim">
+      <caption class="sr-only">Four time horizons across the rows: emotion, COM-B lever, Lokhi's voice, screens, data in and out, and XP</caption>
+      <thead>
+        <tr><td></td>{HORIZONS.map((h) => <th scope="col"><span class="s">{h.arc}</span><br />{h.name}</th>)}</tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Emotion</th>{HORIZONS.map((h) => <td>{h.emotion}</td>)}</tr>
+        <tr><th scope="row">COM-B lever</th>{HORIZONS.map((h) => <td>{h.comb.join(' + ')}</td>)}</tr>
+        <tr><th scope="row">Lokhi's voice</th>{HORIZONS.map((h) => <td class="voice">{h.voice.map((id, i) => <><span class="vchip">{stageById(id).name}</span>{i < h.voice.length - 1 ? <span class="varrow" aria-hidden="true"> → </span> : null}</>)}</td>)}</tr>
+        <tr><th scope="row">Screens</th>{HORIZONS.map((h) => <td><ul>{h.screens.map((x) => <li>{x}</li>)}</ul></td>)}</tr>
+        <tr><th scope="row">Data in</th>{HORIZONS.map((h) => <td><ul>{h.dataIn.map((x) => <li>{x}</li>)}</ul></td>)}</tr>
+        <tr><th scope="row">Data out</th>{HORIZONS.map((h) => <td><ul>{h.dataOut.map((x) => <li>{x}</li>)}</ul></td>)}</tr>
+        <tr><th scope="row">XP</th>{HORIZONS.map((h) => <td>{h.reward}</td>)}</tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="s">Figure 3. The four horizons, side by side. Nothing here is a deadline; each is just a place people tend to be.</figcaption>
+</figure>

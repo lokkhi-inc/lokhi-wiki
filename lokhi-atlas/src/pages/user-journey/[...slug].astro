@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import Hairline from '../../layouts/Hairline.astro';
+import '../../styles/journey.css';
+import JourneyNav from '../../components/journey/JourneyNav.astro';
+import LoopDiagram from '../../components/journey/LoopDiagram.astro';
+import SeamsMap from '../../components/journey/SeamsMap.astro';
+import Swimlane from '../../components/journey/Swimlane.astro';
+import SoftUx from '../../components/journey/SoftUx.astro';
+import Simulator from '../../components/journey/Simulator.astro';
+import StageTable from '../../components/journey/StageTable.astro';
+import CombGlossary from '../../components/journey/CombGlossary.astro';
+import StepsTable from '../../components/journey/StepsTable.astro';
+import CodeFromFile from '../../components/journey/CodeFromFile.astro';
+import type { FigureId } from '../../lib/journey/schema.ts';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+  const pages = entries.map((e) => ({ id: e.id, title: e.data.nav }));
+  return entries.map((entry) => ({
+    // The index page lives at /user-journey, the rest at /user-journey/<id>.
+    params: { slug: entry.id === 'index' ? undefined : entry.id },
+    props: { entry, pages },
+  }));
+}
+
+const { entry, pages } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, before, after } = entry.data;
+
+const figures: Record<FigureId, any> = {
+  loop: LoopDiagram, seams: SeamsMap, swimlane: Swimlane, softux: SoftUx, simulator: Simulator,
+  stages: StageTable, comb: CombGlossary, steps: StepsTable, types: CodeFromFile, migrate: CodeFromFile, gap: CodeFromFile,
+};
+const propsFor = (id: FigureId) => (id === 'types' || id === 'migrate' || id === 'gap' ? { which: id } : {});
+---
+
+<Hairline title={title} description={summary} root="journey" crumbs={entry.id === 'index' ? [] : [{ label: entry.data.nav }]}>
+  <header class="jhead">
+    <span class="s">User journey</span>
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+  </header>
+  <JourneyNav pages={pages} current={entry.id} />
+
+  {before.map((id) => { const C = figures[id]; return <C {...propsFor(id)} />; })}
+  <div class="md"><Content /></div>
+  <div class="after-widgets">{after.map((id) => { const C = figures[id]; return <C {...propsFor(id)} />; })}</div>
+
+  <JourneyNav pages={pages} current={entry.id} part="pager" />
+</Hairline>

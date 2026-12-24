@@ -1,0 +1,14 @@
+---
+import { COMB_GLOSSARY } from '../../lib/journey/stages.ts';
+---
+<div class="tablewrap" role="region" aria-label="COM-B vocabulary" tabindex="0">
+  <table class="dtable">
+    <caption class="sr-only">COM-B vocabulary in Lokhi's words</caption>
+    <thead><tr><th scope="col">Lever</th><th scope="col">What it means</th><th scope="col">What it looks like in Lokhi</th></tr></thead>
+    <tbody>
+      {COMB_GLOSSARY.map((t) => (
+        <tr><th scope="row"><span class="s">{t.group}</span><br />{t.lever}</th><td>{t.meaning}</td><td>{t.inLokhi}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>

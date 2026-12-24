@@ -6,8 +6,8 @@ A wiki-style guide and research hub for Lokhi, styled with the Hairline Almanac 
 | Path | What it is |
 |---|---|
 | `/` (`index.html`) | Landing hub: cards linking to each section |
-| `/lokhi-atlas/` | The Lokhi Atlas loop (Astro app in `lokhi-atlas/`, built into the site) |
-| `/user-journey/` | Placeholder for the user journey draft |
+| `/lokhi-atlas/` | The Lokhi Atlas loop |
+| `/user-journey/` | The user journey: overview, the loop and four time horizons, voice and COM-B guide, seams and fixes, data contract, and an interactive simulator. A section of its own, built by the same Astro project as the atlas |
 | `/visualization-capabilities/` | Case studies: buttons along the top switch between them; case study 1 (Mom's expenditures) is the default, 2 is TBD |
 | `/user-classification/` | TBD placeholder |
 | `logo/` | The wiki logo (`lokhi-logo.png`) and `lokhi-mark.png`, the square crop used in the header and as the favicon |
@@ -26,7 +26,7 @@ It uses the same Hairline Almanac tokens as the wiki; its sub-page styles live i
 | `make deploy` (alias `make deploy-all`) | Checks `origin` and `gh`, builds, then publishes `_site/` to the `gh-pages` branch and prints the site URL. |
 | `make clean` | Removes `_site/` and the atlas build output. |
 
-To work on the atlas alone: `cd lokhi-atlas && npm install && npm run dev` (http://localhost:4321/lokhi-atlas/), `npm test`.
+The atlas and the user journey are one Astro project in `lokhi-atlas/` that builds two sibling sections. To work on them: `cd lokhi-atlas && npm install && npm run dev`, then open http://localhost:4321/lokhi-atlas/ or http://localhost:4321/user-journey/. `npm test` runs the tests.
 
 ## Deploy with `make deploy`
 
@@ -56,7 +56,7 @@ The URL is read from the Pages API when available, otherwise derived from `origi
 ### Base path
 
 Nothing hardcodes the repo name. The wiki pages use relative links. The atlas takes its base from
-`ATLAS_BASE` (default `/lokhi-atlas`; `make build` sets `/<repo>/lokhi-atlas` from `origin`, override with `make build BASE=/name`) and builds every link
+`WIKI_BASE` (default `/`; `make build` sets `/<repo>` from `origin`, override with `make build BASE=/name`) and builds every link
 through `lokhi-atlas/src/lib/url.ts`. `scripts/check-links.mjs` fails the build if any internal
 link or asset is missing or ignores the base path. Renaming the repo or moving to a custom domain
 needs no changes.
@@ -64,6 +64,6 @@ needs no changes.
 ## Add a section
 
 Copy a `<a class="card">` block in `index.html`, change the link, label and copy, and create the
-page folder (copy `user-journey/index.html` as a starting point; use `../` paths). Keep one bloom
+page folder (copy `user-classification/index.html` as a starting point; use `../` paths). Keep one bloom
 card on the landing page and cycle `glow-rose`, `glow-amber`, `glow-blush` on the others. Quiet
 links (external research, docs) go in the rows list under "More to come".

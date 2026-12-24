@@ -1,0 +1,63 @@
+---
+// Before and after: four seams, drawn. Dashed = the seam is open today; solid = closed by the fix.
+// Each marker matches a row in the legend, so no label has to fit between two boxes.
+const legend = [
+  ['1', 'No shared snapshot', 'Home\'s numbers are typed again in Dream Lab', 'One snapshot flows into Dream Lab, with a provenance tag (RFC-2)'],
+  ['2', 'Actions do not return', 'A result stays where it was made', 'One action comes back to Home and Dream Lab, honestly sized'],
+  ['3', 'Two balances', 'Dream Lab coins and Home XP count one effort twice', 'One XP ledger (RFC-3)'],
+  ['4', 'The strip goes nowhere', 'The dream strip shows progress but does not open the dream', 'Taps open /dream-lab/<dreamId>, with a back-to-Home change (RFC-4)'],
+];
+---
+<figure class="fig" id="fig-seams">
+  <div class="figscroll" role="region" aria-label="Before and after diagram" tabindex="0">
+  <svg viewBox="0 0 1000 470" role="img" aria-labelledby="seam-t seam-d" class="jd" focusable="false">
+    <title id="seam-t">Four seams in the loop, before and after</title>
+    <desc id="seam-d">Before: Home, Dream Lab and Optimize or Grow do not share numbers, Dream Lab coins and Home XP are separate balances, and the dream strip does not open the dream. After: one snapshot flows from Home into Dream Lab, one XP ledger is shared, and the dream strip links straight to the dream.</desc>
+    <defs>
+      <marker id="sm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#111" stroke-width="1" /></marker>
+    </defs>
+
+    <text class="jd-n" x="20" y="28">BEFORE · FOUR OPEN SEAMS</text>
+    {[20, 400, 780].map((x) => <rect class="jd-card" x={x} y="50" width="200" height="86" rx="28" fill="#fff" />)}
+    <text class="jd-t" x="120" y="100" text-anchor="middle">Home</text>
+    <text class="jd-t" x="500" y="100" text-anchor="middle">Dream Lab</text>
+    <text class="jd-t" x="880" y="100" text-anchor="middle">Optimize / Grow</text>
+    <g class="jd-ln jd-dash" fill="none" marker-end="url(#sm-arrow)"><path d="M222 93 H396" /><path d="M602 93 H776" /></g>
+    <g class="jd-ln jd-dash" fill="none"><rect class="jd-card jd-dashed" x="62" y="164" width="116" height="40" rx="20" fill="#fff" /><rect class="jd-card jd-dashed" x="442" y="164" width="116" height="40" rx="20" fill="#fff" /></g>
+    <text class="jd-b" x="120" y="189" text-anchor="middle">XP</text>
+    <text class="jd-b" x="500" y="189" text-anchor="middle">COINS</text>
+    <text class="jd-c" x="310" y="82" text-anchor="middle">numbers typed again</text>
+    <text class="jd-c" x="690" y="82" text-anchor="middle">stays where it was made</text>
+    <text class="jd-c" x="310" y="189" text-anchor="middle">two balances, one effort</text>
+    <text class="jd-c" x="700" y="189" text-anchor="start">strip: progress, but no way in</text>
+    {[[310, 108, '1'], [690, 108, '2'], [310, 214, '3'], [690, 214, '4']].map(([cx, cy, n]) => (
+      <g><circle class="jd-badge" cx={cx} cy={cy} r="11" fill="#fff" /><text class="jd-b" x={cx} y={(cy as number) + 4} text-anchor="middle">{n}</text></g>
+    ))}
+
+    <path class="jd-ln" d="M20 250 H980" />
+    <path class="jd-diamond" d="M500 243 L507 250 L500 257 L493 250 Z" fill="#111" />
+
+    <text class="jd-n" x="20" y="288">AFTER · LOOP CLOSED</text>
+    {[20, 400, 780].map((x) => <rect class="jd-card" x={x} y="310" width="200" height="86" rx="28" fill="#fff" />)}
+    <text class="jd-t" x="120" y="360" text-anchor="middle">Home</text>
+    <text class="jd-t" x="500" y="360" text-anchor="middle">Dream Lab</text>
+    <text class="jd-t" x="880" y="360" text-anchor="middle">Optimize / Grow</text>
+    <g class="jd-ln" fill="none" marker-end="url(#sm-arrow)"><path d="M222 353 H396" /><path d="M602 353 H776" /></g>
+    <g class="jd-ln" fill="none" marker-end="url(#sm-arrow)"><path d="M880 398 V438 H120 V398" /></g>
+    <text class="jd-c" x="310" y="342" text-anchor="middle">one snapshot</text>
+    <text class="jd-c" x="690" y="342" text-anchor="middle">one honest action</text>
+    <text class="jd-c" x="500" y="458" text-anchor="middle">back to Home · one XP ledger · strip opens the dream</text>
+    {[[310, 372, '1'], [690, 372, '2'], [500, 438, '3'], [330, 438, '4']].map(([cx, cy, n]) => (
+      <g><circle class="jd-badge" cx={cx} cy={cy} r="11" fill="#fff" /><text class="jd-b" x={cx} y={(cy as number) + 4} text-anchor="middle">{n}</text></g>
+    ))}
+  </svg>
+  </div>
+  <div class="tablewrap" role="region" aria-label="What each marker means" tabindex="0">
+    <table class="dtable" style="min-width:640px">
+      <caption class="sr-only">The four seams, as they are today and as they would be</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">Seam</th><th scope="col">Today</th><th scope="col">After the fix</th></tr></thead>
+      <tbody>{legend.map(([n, seam, today, after]) => <tr><th scope="row">{n}</th><td>{seam}</td><td>{today}</td><td>{after}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <figcaption class="s">Figure 2. Before and after. Dashed means open today; solid means closed by the fix.</figcaption>
+</figure>

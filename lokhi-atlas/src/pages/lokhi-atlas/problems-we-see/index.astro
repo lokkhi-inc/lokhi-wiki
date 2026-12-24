@@ -1,8 +1,8 @@
 ---
-import { url } from '../../lib/url';
+import { url } from '../../../lib/url';
 import { getCollection } from 'astro:content';
-import Hairline from '../../layouts/Hairline.astro';
-import HairBox from '../../components/HairBox.astro';
+import Hairline from '../../../layouts/Hairline.astro';
+import HairBox from '../../../components/HairBox.astro';
 
 const statements = await getCollection('statements');
 const categories = await getCollection('statementCategories');

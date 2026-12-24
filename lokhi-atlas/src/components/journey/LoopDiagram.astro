@@ -1,0 +1,85 @@
+---
+// The supportive loop, drawn as inline SVG. Stage names, lenses and COM-B levers come from stages.ts.
+// The data crossing each arrow is a numbered legend under the figure, so no label has to fit between two boxes.
+import { stageById, type Stage } from '../../lib/journey/stages.ts';
+const v = stageById('visualize'), d = stageById('dream'), o = stageById('optimize'), g = stageById('grow');
+const short: Record<string, string> = {
+  'Psychological Capability': 'Psych. capability', 'Physical Capability': 'Phys. capability',
+  'Physical Opportunity': 'Phys. opportunity', 'Social Opportunity': 'Social opportunity',
+  'Reflective Motivation': 'Reflective motivation', 'Automatic Motivation': 'Automatic motivation',
+};
+const boxes: Array<[Stage, number, number, number]> = [[v, 10, 205, 230], [d, 310, 205, 240], [o, 730, 65, 260], [g, 730, 345, 260]];
+const glow = ['lg-rose', 'lg-amber', 'lg-blush', 'lg-rose'];
+const legend = [
+  ['1', 'Home → Dream Lab', 'monthly_surplus_jpy, liquid_savings_jpy'],
+  ['2', 'Dream Lab → the gap bridge', 'active_dream_id, target_jpy, target_date, monthly_gap_jpy, selected_scenario_id'],
+  ['3', 'The gap → one small action in Optimize or Grow', 'a choice, never a requirement'],
+  ['4', 'Back to Home and Dream Lab', 'action_id, estimated_monthly_delta_jpy, completed_at, xp_awarded'],
+];
+---
+<figure class="fig" id="fig-loop">
+  <div class="figscroll" role="region" aria-label="The supportive loop diagram" tabindex="0">
+  <svg viewBox="0 0 1000 600" role="img" aria-labelledby="loop-t loop-d" class="jd" focusable="false">
+    <title id="loop-t">The supportive loop</title>
+    <desc id="loop-d">See where you are on Home. Pick a dream in Dream Lab. See the monthly gap against real numbers. Take one small action in Optimize or Grow. Watch progress return to Home. Lokhi guides every stage and the owl stays beside the user.</desc>
+    <defs>
+      <radialGradient id="lg-rose" cx="0" cy="1.1" r="0.9"><stop offset="0" stop-color="#ff78b4" stop-opacity="0.45" /><stop offset="0.7" stop-color="#ff78b4" stop-opacity="0" /></radialGradient>
+      <radialGradient id="lg-amber" cx="1" cy="1.1" r="0.9"><stop offset="0" stop-color="#ffe1a1" /><stop offset="0.7" stop-color="#ffe1a1" stop-opacity="0" /></radialGradient>
+      <radialGradient id="lg-blush" cx="1" cy="1.1" r="0.9"><stop offset="0" stop-color="#ffb3c8" stop-opacity="0.7" /><stop offset="0.7" stop-color="#ffb3c8" stop-opacity="0" /></radialGradient>
+      <marker id="lp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#111" stroke-width="1" /></marker>
+    </defs>
+
+    {boxes.map(([s, x, y, w], i) => (
+      <g>
+        <rect class="jd-card" x={x} y={y} width={w} height="150" rx="28" fill="#fff" />
+        <rect x={x} y={y} width={w} height="150" rx="28" fill={`url(#${glow[i]})`} />
+        <rect class="jd-card" x={x} y={y} width={w} height="150" rx="28" fill="none" />
+        <text class="jd-n" x={x + 20} y={y + 28}>{s.n} · {s.surface.toUpperCase()}</text>
+        <text class="jd-t" x={x + 20} y={y + 60}>{s.name}</text>
+        <text class="jd-b" x={x + 20} y={y + 86}>“{s.lens}”</text>
+        <text class="jd-b" x={x + 20} y={y + 104}>{s.roles.join(' · ')}</text>
+        <text class="jd-c" x={x + 20} y={y + 124}>{short[s.comb[0]]}</text>
+        <text class="jd-c" x={x + 20} y={y + 138}>{short[s.comb[1]]}</text>
+      </g>
+    ))}
+
+    <!-- the gap bridge -->
+    <path class="jd-diamond" d="M630 280 L650 260 L670 280 L650 300 Z" fill="#fff" />
+    <text class="jd-b" x="650" y="326" text-anchor="middle">GAP BRIDGE</text>
+    <text class="jd-c" x="650" y="342" text-anchor="middle">¥X/month vs ¥Y surplus</text>
+
+    <!-- forward flow -->
+    <g class="jd-ln" fill="none" marker-end="url(#lp-arrow)">
+      <path d="M240 280 H308" />
+      <path d="M550 280 H628" />
+      <path d="M660 266 C 690 240 700 160 728 150" />
+      <path d="M660 294 C 690 320 700 410 728 420" />
+    </g>
+    <!-- return to Home -->
+    <g class="jd-ln" fill="none" marker-end="url(#lp-arrow)">
+      <path d="M860 65 V30 H125 V203" />
+      <path d="M860 495 V562 H125 V357" />
+    </g>
+
+    <!-- numbered markers, explained in the legend -->
+    {[[274, 262, '1'], [589, 262, '2'], [702, 196, '3'], [702, 364, '3'], [500, 30, '4'], [500, 562, '4']].map(([cx, cy, n]) => (
+      <g><circle class="jd-badge" cx={cx} cy={cy} r="11" fill="#fff" /><text class="jd-b" x={cx} y={(cy as number) + 4} text-anchor="middle">{n}</text></g>
+    ))}
+    <text class="jd-c" x="500" y="586" text-anchor="middle">the dream strip on Home moves, and XP arrives on one ledger</text>
+
+    <!-- companions -->
+    <g transform="translate(300 400)">
+      <rect class="jd-card" x="0" y="0" width="330" height="96" rx="28" fill="#fff" />
+      <path class="jd-diamond" d="M26 30 L34 22 L42 30 L34 38 Z" fill="#111" />
+      <text class="jd-b" x="56" y="34">LOKHI, THE FAIRY GODMOTHER</text>
+      <text class="jd-c" x="56" y="50">guides every stage; her voice shifts gently</text>
+      <text class="jd-b" x="26" y="78">OWL</text>
+      <text class="jd-c" x="66" y="78">calm and logical, beside every stage</text>
+    </g>
+  </svg>
+  </div>
+  <ol class="legend">
+    {legend.map(([n, what, fields]) => <li value={Number(n)}><span class="s">{what}</span> <code>{fields}</code></li>)}
+  </ol>
+  <figcaption class="s">Figure 1. The supportive loop with the COM-B levers, Lokhi's lens at each stage, and the data that crosses each arrow.</figcaption>
+</figure>

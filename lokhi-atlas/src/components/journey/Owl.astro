@@ -1,0 +1,13 @@
+---
+// The owl, drawn the way Design.md allows until the hand-drawn layer lands: 1px ink line, no fill.
+interface Props { size?: number; label?: string }
+const { size = 44, label } = Astro.props;
+---
+<svg class="owl" width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false">
+  <path d="M14 22 L20 10 L28 18 M50 22 L44 10 L36 18" />
+  <ellipse cx="32" cy="36" rx="20" ry="22" />
+  <circle cx="24" cy="30" r="6" /><circle cx="40" cy="30" r="6" />
+  <circle cx="24" cy="30" r="1.6" fill="currentColor" /><circle cx="40" cy="30" r="1.6" fill="currentColor" />
+  <path d="M29 38 L32 43 L35 38" />
+  <path d="M22 50 Q32 56 42 50" />
+</svg>

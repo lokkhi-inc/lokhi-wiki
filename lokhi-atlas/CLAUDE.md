@@ -1,5 +1,9 @@
 # lokhi-atlas
 
+This one Astro project builds two sibling sections of the Lokhi wiki: the atlas (`src/pages/lokhi-atlas/`, served at `/lokhi-atlas/`)
+and the user journey (`src/pages/user-journey/`, served at `/user-journey/`). `src/lib/url.ts` has `url()` for atlas paths and `site()` for
+wiki-level paths; both honour the base path (`WIKI_BASE`).
+
 Internal static site for Lokhi (our personal finance app). The home page is the loop diagram
 (`atlas-loop.html`): problems, models, solution space, implementation, output, and the feedback that
 flows back. Each block will get sub pages. Problem cards (the content model below) are kept and
@@ -8,7 +12,7 @@ Astro + TypeScript, Markdown with YAML frontmatter, zod-validated, no database, 
 
 ## Commands
 
-- `npm run dev` — dev server at http://localhost:4321
+- `npm run dev` — dev server at http://localhost:4321 (the atlas is at `/lokhi-atlas/`, the user journey at `/user-journey/`)
 - `npm run check` — validates every card, then type-checks. Must pass before committing.
 - `npm test` — tests for the validation rules and for the home page build
 - `npm run build` — check, then static build into `dist/`
@@ -142,3 +146,19 @@ Stats on the face are generated in `src/lib/face.ts`, never hand-written. Labels
 Calm and readable: serif headings, small monospace labels, sentence case, no emoji.
 Colours are tokens in `src/styles/global.css` with light and dark values. Meaning is never
 carried by colour alone (badges differ by border style and text).
+
+## User journey pages
+
+`/user-journey/*` (a section of the wiki, not part of the atlas) is the Lokhi user journey: six pages, written as Markdown in `src/content/journey/` and drawn by
+`src/pages/user-journey/[...slug].astro`. Nothing here needs a new package.
+
+- **Add or edit a page:** add `src/content/journey/<id>.md` with `title`, `nav`, `summary`, `order` and optional `before` / `after`
+  (figure ids from `src/lib/journey/schema.ts`). Figures are drawn above (`before`) or below (`after`) the text.
+- **Facts live in typed data, not prose:** the four voices (`stages.ts`), four horizons (`horizons.ts`), the 20 guided-plan steps
+  (`steps.ts`) and the data contract (`types.ts`) feed the diagrams and tables. Change the data and every figure follows.
+  `types.ts`, `migrate.ts` and `gap.ts` are printed on the pages as they are.
+- **Links in Markdown are relative** (`../voice/`, `../../../visualization-capabilities/`): the base path can never break them. Astro 7's
+  Markdown plugins need an extra package, so there is no link-rewriting plugin. `make build` checks every link.
+- **The simulator** (`components/journey/Simulator.astro`) is rendered at build time from `lib/journey/sim.ts` and made interactive by a
+  small script that wakes when it scrolls into view. No UI framework is installed, so `client:visible` is not available.
+- **Voice:** calm and non-judgmental everywhere, including tables and schemas. `tests/journey.test.ts` lints the pages for blame words.

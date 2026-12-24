@@ -269,10 +269,10 @@ test('design: the journey stylesheet follows the system (no shadows, nothing bol
   assert.ok(!/font-weight\s*:\s*(5|6|7|8|9)\d\d|font-weight\s*:\s*bold/.test(css), 'nothing above 400');
 });
 
-test('design: fenced code is restyled light, so no page shows pale text on a dark block', () => {
+test('design: code blocks use the page\'s own paper and ink, with no dark theme', () => {
   const css = readFileSync('src/styles/journey.css', 'utf8');
-  const rule = css.match(/\.md pre\.astro-code \{[^}]*\}/)?.[0] ?? '';
-  assert.match(rule, /background-color:\s*var\(--paper\)\s*!important/);
-  assert.match(rule, /color:\s*var\(--ink\)\s*!important/);
-  assert.match(css, /\.md pre\.astro-code span \{[^}]*color:\s*var\(--ink\)\s*!important/);
+  const rule = css.match(/\.md pre \{[^}]*\}/)?.[0] ?? '';
+  assert.match(rule, /background:\s*var\(--paper\)/);
+  assert.match(rule, /color:\s*var\(--ink\)/);
+  assert.match(readFileSync('astro.config.mjs', 'utf8'), /syntaxHighlight:\s*false/);
 });

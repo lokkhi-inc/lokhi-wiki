@@ -9,4 +9,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   base: process.env.WIKI_BASE || '/',
+  // No syntax-highlighting theme: Shiki paints code blocks dark with inline colours. Plain blocks take the page's own
+  // paper and ink (see `.md pre` in journey.css).
+  markdown: { syntaxHighlight: false },
 });

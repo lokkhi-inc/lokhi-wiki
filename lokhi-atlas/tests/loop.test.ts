@@ -202,3 +202,10 @@ test('user journey: the simulator keeps to its own storage key and guards storag
   assert.ok(!js.includes('lokhi_dreamlab_state"') || !/localStorage\.(set|remove)Item\(["']lokhi_dreamlab_state/.test(js), 'never writes the app\'s keys');
   assert.ok(/try\s*\{[^}]*localStorage/.test(js) || js.includes('catch'), 'storage access is guarded');
 });
+
+test('user journey: no page carries a dark code theme', () => {
+  for (const slug of journeyPages) {
+    const html = jpage(slug);
+    assert.ok(!/astro-code|#24292e|#e1e4e8|background-color:\s*#[0-9a-f]{3,6}/i.test(html.replace(/<style[\s\S]*?<\/style>/g, '')), `/user-journey/${slug} has an inline dark code theme`);
+  }
+});
